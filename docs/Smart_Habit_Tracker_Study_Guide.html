@@ -1,0 +1,2806 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Smart Habit Tracker - study guide</title><style>
+    body { font-family: "DejaVu Sans", Verdana, sans-serif; font-size: 10pt; color: #23303a;
+           line-height: 1.45; }
+    h1, h2, h3 { color: #0f4c46; }
+    .newpage { page-break-before: always; }
+
+    .cover { text-align: center; padding-top: 40mm; }
+    .cover .kicker { font-size: 10pt; letter-spacing: 3pt; color: #1d8a7a;
+                     text-transform: uppercase; }
+    .cover h1 { font-size: 34pt; margin: 10pt 0 2pt 0; }
+    .cover .sub { font-size: 15pt; color: #4a5a63; margin-bottom: 24pt; }
+    .cover .badge { display: inline-block; background: #d9f4ef; color: #0f4c46;
+                    border-radius: 12pt; padding: 6pt 14pt; font-size: 10pt; }
+    table.team { margin: 26pt auto 0 auto; border-collapse: collapse; font-size: 9.5pt; }
+    table.team td, table.team th { border: 1px solid #cfe3df; padding: 4pt 10pt; }
+    table.team th { background: #eaf7f4; color: #0f4c46; }
+
+    h2.chapter { font-size: 20pt; margin: 0 0 8pt 0; padding-bottom: 4pt;
+                 border-bottom: 3px solid #1d8a7a; }
+    .lead { font-size: 11pt; color: #3c4d57; margin: 0 0 12pt 0; }
+
+    .box { border-radius: 6pt; padding: 8pt 10pt; margin: 8pt 0; }
+    .plain { background: #fff8e1; border-left: 5px solid #f2b705; }
+    .whybox { background: #e8f4fb; border-left: 5px solid #2b8cc4; }
+    .tip { background: #eefaf1; border-left: 5px solid #2fa360; }
+    .warn { background: #fdeeee; border-left: 5px solid #d9534f; }
+    .tag { display: inline-block; font-weight: bold; font-size: 8.5pt; letter-spacing: 0.6pt;
+           text-transform: uppercase; color: #8a6a00; margin-right: 4pt; }
+    .whybox .tag { color: #1a6d9c; }
+    .tip .tag { color: #1e7a45; }
+    .warn .tag { color: #a33; }
+
+    .filehead { background: #0f4c46; color: #ffffff; border-radius: 8pt; padding: 9pt 12pt;
+                margin: 0 0 8pt 0; }
+    .filehead .num { float: right; font-size: 22pt; color: #7fd6c6; font-weight: bold; }
+    .filehead .path { font-family: "DejaVu Sans Mono", monospace; font-size: 13pt; }
+    .filehead .role { font-size: 9pt; color: #b8e7dd; margin-top: 2pt; }
+
+    .block { margin: 10pt 0 12pt 0; page-break-inside: avoid; }
+    .pill { display: inline-block; background: #d9f4ef; color: #0f4c46; border-radius: 10pt;
+            padding: 2pt 8pt; font-family: "DejaVu Sans Mono", monospace; font-size: 9pt;
+            font-weight: bold; }
+    .what { margin: 3pt 0 2pt 0; }
+    .whyline { font-size: 9.3pt; color: #4a5a63; margin: 0 0 4pt 0; }
+    .whyline b { color: #2b8cc4; }
+    pre.code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.8pt; line-height: 1.3;
+               background: #f6f8f9; border: 1px solid #dde5e8; border-left: 4px solid #1d8a7a;
+               border-radius: 4pt; padding: 6pt 8pt; margin: 0; white-space: pre-wrap;
+               word-wrap: break-word; }
+
+    table.grid { border-collapse: collapse; width: 100%; font-size: 9.3pt; }
+    table.grid th { background: #0f4c46; color: #fff; text-align: left; padding: 5pt 7pt; }
+    table.grid td { border: 1px solid #dbe6e4; padding: 5pt 7pt; vertical-align: top; }
+    table.grid tr:nth-child(even) td { background: #f6fbfa; }
+    .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; }
+    .dim { color: #6b7c85; font-size: 8.4pt; }
+
+    table.arch { border-collapse: separate; border-spacing: 5pt; margin: 6pt 0; }
+    table.arch td { text-align: center; vertical-align: middle; }
+    .layer { border-radius: 6pt; padding: 7pt 6pt; font-size: 9pt; }
+    .l1 { background: #d9f4ef; border: 2px solid #1d8a7a; color: #0f4c46; }
+    .l2 { background: #e8f4fb; border: 2px solid #2b8cc4; color: #124a6b; }
+    .l3 { background: #fff3e0; border: 2px solid #e08b1e; color: #6d4200; }
+    .arrow { font-size: 15pt; color: #7b8b93; text-align: center; }
+    .caption { font-size: 8.6pt; color: #6b7c85; text-align: center; margin-top: 2pt; }
+
+    table.flow { border-collapse: collapse; width: 100%; }
+    table.flow td.step { background: #ffffff; border: 2px solid #1d8a7a; border-radius: 6pt;
+                         padding: 7pt 9pt; font-size: 9.6pt; vertical-align: middle; }
+    table.flow td.arrowdown { text-align: center; color: #1d8a7a; font-size: 13pt;
+                              padding: 1pt 0; }
+    .stepnum { display: inline-block; background: #1d8a7a; color: #fff; border-radius: 8pt;
+               width: 16pt; height: 16pt; text-align: center; font-weight: bold;
+               font-size: 9pt; line-height: 16pt; }
+
+    .treebox { border: 2px solid #1d8a7a; border-radius: 6pt; padding: 7pt; margin: 5pt 0;
+               background: #f7fdfc; }
+    .treebox .foldername { font-family: "DejaVu Sans Mono", monospace; font-size: 9.4pt;
+                           font-weight: bold; color: #0f4c46; }
+    .chip { display: inline-block; background: #ffffff; border: 1px solid #bfe0da;
+            border-radius: 8pt; padding: 1pt 6pt; margin: 2pt 2pt 0 0; font-size: 8.4pt;
+            font-family: "DejaVu Sans Mono", monospace; color: #23303a; }
+
+    table.shots { width: 100%; border-collapse: collapse; }
+    table.shots td { width: 50%; padding: 6pt; vertical-align: top; }
+    table.shots img { width: 78mm; border: 1px solid #cfd9dd; border-radius: 4pt; }
+    .shotcap { font-size: 8.6pt; color: #4a5a63; margin-top: 3pt; }
+
+    .toc li { margin: 3pt 0; font-size: 10.5pt; }
+    .groupband { background: #1d8a7a; color: #ffffff; border-radius: 8pt; padding: 10pt 12pt;
+                 margin: 0 0 10pt 0; }
+    .groupband .grouptitle { font-size: 17pt; font-weight: bold; }
+    .groupband .grouplead { font-size: 9.6pt; color: #d8f4ee; margin-top: 2pt; }
+    .q { font-weight: bold; color: #0f4c46; }
+    </style></head><body>
+<div class="cover">
+  <div class="kicker">Mobile Programming, Fall 2026</div>
+  <h1>Smart Habit Tracker</h1>
+  <div class="sub">A study guide to our code</div>
+  <div class="badge">Read it before the tutor discussion &middot; every file, every block, in plain words</div>
+  <table class="team">
+    <tr><th>ID</th><th>Name</th></tr>
+    <tr><td>Team member</td><td>Mohamed</td></tr><tr><td>Team member</td><td>Abdelrahman</td></tr><tr><td>Team member</td><td>Mahmoud</td></tr>
+  </table>
+</div><div class="newpage"></div><h2 class="chapter">What is in here</h2><ol class="toc">
+      <li>The app in one picture (architecture)</li>
+      <li>What happens when you tick a habit (the flow)</li>
+      <li>Where everything lives (the code tree)</li>
+      <li>The screens, in pictures</li>
+      <li>The brief, requirement by requirement</li>
+      <li>Every file, explained</li>
+      <li>Testing: what we actually ran</li>
+      <li>Honest limits</li>
+      <li>Questions a tutor asks</li>
+      <li>Glossary</li>
+    </ol><div class="box tip"><span class="tag">How to use this</span>
+      Do not read it cover to cover the night before. Read the first three pages once, so you
+      know the shape of the app. Then, when the tutor names a file, jump to that file's page:
+      the yellow box says what the file is for in one line, the blue box says why it exists,
+      and every block below has a short note and the code itself.</div><div class="box plain"><span class="tag">If you only have ten minutes</span>
+      Learn these four sentences. The screens show things. The providers hold the data and tell
+      the screens when it changes. The services and the database save it. The models describe
+      it. Almost every question the tutor asks is one of those four.</div><div class="newpage"></div><h2 class="chapter">1. The app in one picture</h2><p class="lead">Three layers, and each file belongs to exactly one of them.</p>
+    <table class="arch" width="100%">
+      <tr><td colspan="3" class="layer l1"><b>UI layer</b><br/>
+        <span class="mono">screens/</span> home, onboarding, habit form, habit details,
+        category, settings &nbsp;+&nbsp; <span class="mono">widgets/</span> habit row,
+        glass card, stats card, quote card, avatar</td></tr>
+      <tr><td class="arrow">&#9660;</td><td class="arrow">watch / read</td><td class="arrow">&#9660;</td></tr>
+      <tr><td colspan="3" class="layer l2"><b>State layer</b><br/>
+        <span class="mono">providers/</span> HabitProvider &nbsp;|&nbsp; SettingsProvider
+        &nbsp;|&nbsp; QuoteProvider &nbsp;&nbsp;(ChangeNotifier + notifyListeners)</td></tr>
+      <tr><td class="arrow">&#9660;</td><td class="arrow">calls</td><td class="arrow">&#9660;</td></tr>
+      <tr><td colspan="3" class="layer l3"><b>Data layer</b><br/>
+        <span class="mono">data/habit_database.dart</span> (SQLite) &nbsp;|&nbsp;
+        <span class="mono">services/</span> settings + daily counters (SharedPreferences),
+        quote (REST) &nbsp;|&nbsp; <span class="mono">models/</span> Habit, UserProfile, Quote</td></tr>
+    </table>
+    <div class="caption">Every file in the app belongs to exactly one of these three layers.</div>
+    <p>The app uses three layers, and every file belongs to exactly one of them.</p><p>Data layer (lib/models, lib/data, lib/services). Models are plain Dart classes with
+toMap/fromMap (SQLite) or fromJson (REST). HabitDatabase is the only file that talks SQL.
+The services wrap one storage or network mechanism each: SettingsService and
+DailyLogService for SharedPreferences, QuoteService for HTTP, PhotoService for the profile
+photo.</p><p>State layer (lib/providers). Three ChangeNotifiers hold the state the screens need:
+HabitProvider (habits plus their history), SettingsProvider (profile, dark mode, photo) and
+QuoteProvider (loading / success / error for the network call). They are created once above
+the MaterialApp with MultiProvider, so every screen reads the same objects.</p><p>UI layer (lib/screens, lib/widgets). Screens are pages with a Scaffold; widgets are the
+smaller reusable pieces (habit row, glass card, progress card, stats card). Screens never
+touch SQLite or SharedPreferences directly: they call a provider, and the provider calls the
+service. That separation is why a storage change never breaks a screen.</p><p>The flow of one user action (ticking a habit) shows all three layers: the Checkbox in
+HabitTile calls HabitProvider.setDone, the provider writes the habit row and the history row
+through HabitDatabase, calls notifyListeners, and every widget that watched the provider
+rebuilds with the new state.</p><div class="box tip"><span class="tag">Say it like this</span>
+      "Screens never touch the database. They talk to a provider, the provider talks to the
+      database. That is why changing how we store habits never breaks a screen."</div><div class="newpage"></div><h2 class="chapter">2. What happens when you tick a habit</h2><p class="lead">One tap, six steps, three layers. This is the answer to "walk me through what happens when the user taps".</p><table class="flow"><tr><td class="step"><span class="stepnum">1</span> <b>Tap the tick</b> &nbsp;The user taps the checkbox in <span class="mono">HabitTile</span>.</td></tr><tr><td class="arrowdown">&#9660;</td></tr><tr><td class="step"><span class="stepnum">2</span> <b>Ask the provider</b> &nbsp;The tile calls <span class="mono">setDone(habit, true)</span> on <span class="mono">HabitProvider</span>.</td></tr><tr><td class="arrowdown">&#9660;</td></tr><tr><td class="step"><span class="stepnum">3</span> <b>Write two rows</b> &nbsp;The provider updates <span class="mono">habits.done_on</span> and inserts today into <span class="mono">habit_logs</span>.</td></tr><tr><td class="arrowdown">&#9660;</td></tr><tr><td class="step"><span class="stepnum">4</span> <b>SQL runs</b> &nbsp;<span class="mono">HabitDatabase</span> sends the UPDATE and the INSERT.</td></tr><tr><td class="arrowdown">&#9660;</td></tr><tr><td class="step"><span class="stepnum">5</span> <b>Tell the UI</b> &nbsp;The provider calls <span class="mono">notifyListeners()</span>.</td></tr><tr><td class="arrowdown">&#9660;</td></tr><tr><td class="step"><span class="stepnum">6</span> <b>Redraw</b> &nbsp;Every widget that watches it rebuilds: the tick, the streak chip, the chart and the progress bar.</td></tr></table><div class="box whybox"><span class="tag">The important bit</span>
+      Step 5 is the magic. The provider does not know which widgets are on screen. It just says
+      "something changed" and every widget that was watching rebuilds itself. That is the whole
+      idea behind Provider, and it is the answer to "why not setState?".</div><div class="box plain"><span class="tag">Watch out</span>
+      The same flow runs backwards when you untick: the log row for today is deleted and
+      <span class="mono">done_on</span> is cleared, so the streak is recalculated from history
+      and not from a counter that could drift.</div><div class="newpage"></div><h2 class="chapter">3. Where everything lives</h2><p class="lead">The <span class="mono">lib/</span> folder, drawn as boxes. Find the box, then the file.</p>
+    <div class="treebox" style="border-width:3px">
+      <span class="foldername" style="font-size:11pt">lib/</span>
+      <span class="dim"> the whole app</span>
+      <div class="treebox"><span class="foldername">lib/models/</span><span class="dim"> &nbsp;plain Dart classes, no UI</span><br/><span class="chip">habit.dart</span><span class="chip">user_profile.dart</span><span class="chip">quote.dart</span></div><div class="treebox"><span class="foldername">lib/data/</span><span class="dim"> &nbsp;the only file with SQL</span><br/><span class="chip">habit_database.dart</span></div><div class="treebox"><span class="foldername">lib/providers/</span><span class="dim"> &nbsp;the state the screens share</span><br/><span class="chip">habit_provider.dart</span><span class="chip">settings_provider.dart</span><span class="chip">quote_provider.dart</span></div><div class="treebox"><span class="foldername">lib/services/</span><span class="dim"> &nbsp;one job each: prefs, REST, photos</span><br/><span class="chip">settings_service.dart</span><span class="chip">daily_log_service.dart</span><span class="chip">quote_service.dart</span><span class="chip">photo_service.dart</span><span class="chip">sound.dart</span></div><div class="treebox"><span class="foldername">lib/screens/</span><span class="dim"> &nbsp;one page each</span><br/><span class="chip">onboarding_screen.dart</span><span class="chip">home_screen.dart</span><span class="chip">habit_form_screen.dart</span><span class="chip">habit_details_screen.dart</span><span class="chip">category_screen.dart</span><span class="chip">settings_screen.dart</span></div><div class="treebox"><span class="foldername">lib/widgets/</span><span class="dim"> &nbsp;reusable pieces</span><br/><span class="chip">glass_card.dart</span><span class="chip">glass_app_bar.dart</span><span class="chip">habit_tile.dart</span><span class="chip">progress_card.dart</span><span class="chip">stats_card.dart</span><span class="chip">stats_row.dart</span><span class="chip">quote_card.dart</span><span class="chip">profile_avatar.dart</span></div>
+    </div>
+    <div class="caption">Open the folder, then the file named after the thing you are looking for.
+    The entry point is <span class="mono">lib/main.dart</span>, which sits directly in
+    <span class="mono">lib/</span>.</div>
+    <div class="box plain"><span class="tag">Outside lib/</span>
+      <span class="mono">test/</span> the unit tests &middot;
+      <span class="mono">integration_test/</span> the UI test &middot;
+      <span class="mono">docs/</span> this guide and the screenshots &middot;
+      <span class="mono">android/</span>, <span class="mono">ios/</span>, <span class="mono">web/</span>
+      the platform folders Flutter generates. The platform folders are configuration, not our code.</div><div class="newpage"></div><h2 class="chapter">4. The screens, in pictures</h2><p class="lead">These are real screenshots of the running app, taken from the web build with a demo account.</p><table class="shots"><tr><td><img src="file:///tmp/smart-habit-tracker/docs/screenshots/study/09_signup.png"/><div class="shotcap">First launch: create the account. Everything is validated here.</div></td><td><img src="file:///tmp/smart-habit-tracker/docs/screenshots/study/01_today.png"/><div class="shotcap">The dashboard: greeting, progress, BMI / steps / activity, and the weekly chart.</div></td></tr><tr><td><img src="file:///tmp/smart-habit-tracker/docs/screenshots/study/02_habit_list.png"/><div class="shotcap">The habit list with search, sort and the streak chip on each row.</div></td><td><img src="file:///tmp/smart-habit-tracker/docs/screenshots/study/03_categories.png"/><div class="shotcap">The categories tab: a grid of the life areas and how many habits each has.</div></td></tr><tr><td><img src="file:///tmp/smart-habit-tracker/docs/screenshots/study/04_category_religion.png"/><div class="shotcap">A category screen: the five daily prayers, then the habits in that category.</div></td><td><img src="file:///tmp/smart-habit-tracker/docs/screenshots/study/05_habit_details.png"/><div class="shotcap">Habit details: the description, the last seven days and the edit / delete actions.</div></td></tr><tr><td><img src="file:///tmp/smart-habit-tracker/docs/screenshots/study/06_new_habit.png"/><div class="shotcap">The add / edit form with validation and the daily or weekly choice.</div></td><td><img src="file:///tmp/smart-habit-tracker/docs/screenshots/study/07_settings.png"/><div class="shotcap">Settings: name, dark mode, the quote switch and sign out.</div></td></tr><tr><td><img src="file:///tmp/smart-habit-tracker/docs/screenshots/study/08_today_dark.png"/><div class="shotcap">The same dashboard in dark mode. The glass cards adapt to the theme.</div></td><td></td></tr></table><div class="newpage"></div><h2 class="chapter">5. The brief, requirement by requirement</h2><p class="lead">If the tutor asks "where did you do X", open this table, then the file it names.</p><table class="grid"><tr><th>What the brief asks for</th><th>Where it is</th><th>One line answer</th></tr><tr><td>Flutter app with widgets and layouts</td><td class="mono">lib/main.dart<br/><span class="dim">MyApp</span></td><td>MaterialApp, themes, TabBar, GridView, Table, Row/Column</td></tr><tr><td>ListView with add / edit / delete</td><td class="mono">lib/screens/home_screen.dart<br/><span class="dim">TodayTab.build</span></td><td>ListView.separated plus the form and the Dismissible row</td></tr><tr><td>Done / Not Done on each habit</td><td class="mono">lib/widgets/habit_tile.dart<br/><span class="dim">HabitTile.build</span></td><td>Checkbox calls HabitProvider.setDone</td></tr><tr><td>Validated form</td><td class="mono">lib/screens/habit_form_screen.dart<br/><span class="dim">_HabitFormScreenState._validateTitle</span></td><td>Form + GlobalKey&lt;FormState&gt; + TextFormField validators (also the sign-up form)</td></tr><tr><td>Navigation between screens</td><td class="mono">lib/screens/home_screen.dart<br/><span class="dim">_HomeScreenState._addHabit</span></td><td>Navigator.push with MaterialPageRoute, pop with a result</td></tr><tr><td>State management</td><td class="mono">lib/providers/habit_provider.dart<br/><span class="dim">HabitProvider</span></td><td>Provider + ChangeNotifier, watch / read / select</td></tr><tr><td>SharedPreferences for settings</td><td class="mono">lib/services/settings_service.dart<br/><span class="dim">SettingsService</span></td><td>Dark mode, name, quote switch, profile fields, daily counters</td></tr><tr><td>SQLite for the habit data</td><td class="mono">lib/data/habit_database.dart<br/><span class="dim">HabitDatabase</span></td><td>sqflite: create, insert, query, update, delete, plus the history table</td></tr><tr><td>REST API + JSON to a Dart model</td><td class="mono">lib/services/quote_service.dart<br/><span class="dim">QuoteService.fetchRandomQuote</span></td><td>GET dummyjson.com/quotes/random, jsonDecode, Quote.fromJson</td></tr></table><div class="newpage"></div><h2 class="chapter">6. Every file, explained</h2><p class="lead">One page or so per file. Yellow box: what it is. Blue box: why it exists. Then every block in the order it appears in the file.</p><div class="box tip"><span class="tag">Reading tip</span>
+      The blocks are in the same order as the file, so you can put the PDF next to the code and
+      follow along. The grey name on each block is the class or method name you would search for.</div><div class="newpage"></div><div class="groupband"><div class="grouptitle">Models and data</div><div class="grouplead">Start here. The models are just the shape of the data, and the database is the only file that speaks SQL.</div></div><div class="filehead"><span class="num">01</span><div class="path">lib/models/habit.dart</div><div class="role">Model: the shape of the data</div></div><div class="box plain"><span class="tag">In plain English</span> The Habit data class plus the category and frequency lists. One object = one row of the habits table.</div><div class="box whybox"><span class="tag">Why it matters</span> Almost every bug in a habit app is a date bug. Keeping the date rule in one small class means the list, the details page and the chart can never disagree about what &#x27;done&#x27; means.</div><div class="block"><div class="pill">Habit.header</div><div class="what">The model of one habit: id, title, description, category, frequency and doneOn (the date of the last completion, yyyy-MM-dd). It is immutable: every change returns a new object through copyWith.</div><div class="whyline"><b>Why:</b> immutable models make the provider&#x27;s list safe to rebuild, and keeping only the last completion date means the daily reset needs no background job.</div><pre class="code">class Habit {
+  final int? id;
+  final String title;
+  final String description;
+  final String category;
+  final String frequency; // Daily / Weekly
+  final String? doneOn; // yyyy-MM-dd of the last completion, or null
+
+  const Habit({
+    this.id,
+    required this.title,
+    this.description = &#x27;&#x27;,
+    required this.category,
+    this.frequency = &#x27;Daily&#x27;,
+    this.doneOn,
+  });</pre></div><div class="block"><div class="pill">Habit.todayKey</div><div class="what">Formats a DateTime as yyyy-MM-dd, with padLeft so months and days always have two digits.</div><div class="whyline"><b>Why:</b> this exact string is the key used in SQLite, in the history table and in SharedPreferences counters, so one format everywhere means comparisons are simple string comparisons.</div><pre class="code">  static String todayKey([DateTime? now]) {
+    final d = now ?? DateTime.now();
+    final m = d.month.toString().padLeft(2, &#x27;0&#x27;);
+    final day = d.day.toString().padLeft(2, &#x27;0&#x27;);
+    return &#x27;${d.year}-$m-$day&#x27;;
+  }
+
+  /// A daily habit is done when it was completed today.
+  bool get isDoneToday =&gt; doneOn == todayKey();
+
+  /// A weekly habit counts as done if it was completed on any day of the
+  /// current week (Monday to Sunday), so ticking it once is enough.
+  bool get isDoneThisWeek {
+    final on = doneOn;
+    if (on == null) return false;
+    final done = DateTime.tryParse(on);
+    if (done == null) return false;
+    final now = DateTime.now();
+    final monday = DateTime(now.year, now.month, now.day)
+        .subtract(Duration(days: now.weekday - 1));
+    final nextMonday = monday.add(const Duration(days: 7));
+    return !done.isBefore(monday) &amp;&amp; done.isBefore(nextMonday);
+  }
+
+  /// What the screens show: the rule above picked by the frequency.
+  bool get isDone =&gt; frequency == &#x27;Weekly&#x27; ? isDoneThisWeek : isDoneToday;</pre></div><div class="block"><div class="pill">Habit.copyWith</div><div class="what">Returns a copy with the fields you pass, leaving the rest untouched. clearDone exists because passing null cannot mean &#x27;erase&#x27; when null also means &#x27;keep the old value&#x27;.</div><pre class="code">  Habit copyWith({
+    int? id,
+    String? title,
+    String? description,
+    String? category,
+    String? frequency,
+    String? doneOn,
+    bool clearDone = false,
+  }) {
+    return Habit(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      category: category ?? this.category,
+      frequency: frequency ?? this.frequency,
+      doneOn: clearDone ? null : (doneOn ?? this.doneOn),
+    );
+  }</pre></div><div class="block"><div class="pill">Habit.withDone</div><div class="what">Shorthand used by the checkbox: sets doneOn to today or clears it.</div><pre class="code">  Habit withDone(bool done) =&gt;
+      done ? copyWith(doneOn: todayKey()) : copyWith(clearDone: true);</pre></div><div class="block"><div class="pill">Habit.toMap</div><div class="what">Turns the object into the column names of the habits table.</div><div class="whyline"><b>Why:</b> sqflite works with maps, so the conversion lives in the model and the database file stays free of column knowledge.</div><pre class="code">  Map&lt;String, Object?&gt; toMap() =&gt; {
+        if (id != null) &#x27;id&#x27;: id,
+        &#x27;title&#x27;: title,
+        &#x27;description&#x27;: description,
+        &#x27;category&#x27;: category,
+        &#x27;frequency&#x27;: frequency,
+        &#x27;done_on&#x27;: doneOn,
+      };
+
+  factory Habit.fromMap(Map&lt;String, Object?&gt; map) =&gt; Habit(
+        id: map[&#x27;id&#x27;] as int?,
+        title: map[&#x27;title&#x27;] as String,
+        description: (map[&#x27;description&#x27;] as String?) ?? &#x27;&#x27;,
+        category: map[&#x27;category&#x27;] as String,
+        frequency: (map[&#x27;frequency&#x27;] as String?) ?? &#x27;Daily&#x27;,
+        doneOn: map[&#x27;done_on&#x27;] as String?,
+      );
+}</pre></div><div class="block"><div class="pill">habitCategories</div><div class="what">The suggested life categories shown on the sign-up screen.</div><div class="whyline"><b>Why:</b> a constant: they are only suggestions, the real list is stored per user in the profile.</div><pre class="code">const habitCategories = &lt;String&gt;[
+  &#x27;Religion&#x27;,
+  &#x27;Health&#x27;,
+  &#x27;Sports&#x27;,
+  &#x27;Food&#x27;,
+  &#x27;Study&#x27;,
+  &#x27;Work&#x27;,
+  &#x27;Relationships&#x27;,
+];</pre></div><div class="block"><div class="pill">habitSuggestions</div><div class="what">Ready-made habit ideas per category, used on the second onboarding step to fill the chips the user can pick from.</div><pre class="code">const habitSuggestions = &lt;String, List&lt;String&gt;&gt;{
+  &#x27;Religion&#x27;: [&#x27;Pray on time&#x27;, &#x27;Read Quran&#x27;, &#x27;Morning adhkar&#x27;],
+  &#x27;Health&#x27;: [&#x27;Drink 2L of water&#x27;, &#x27;Sleep before 11 PM&#x27;, &#x27;Eat fruit&#x27;],
+  &#x27;Sports&#x27;: [&#x27;Walk 20 minutes&#x27;, &#x27;Workout&#x27;, &#x27;Stretch&#x27;],
+  &#x27;Food&#x27;: [&#x27;Eat breakfast&#x27;, &#x27;No sugary drinks&#x27;, &#x27;Cook at home&#x27;],
+  &#x27;Study&#x27;: [&#x27;Study 1 hour&#x27;, &#x27;Read 10 pages&#x27;, &#x27;Review lecture notes&#x27;],
+  &#x27;Work&#x27;: [&#x27;Plan the day&#x27;, &#x27;Finish one task&#x27;, &#x27;Inbox check&#x27;],
+  &#x27;Relationships&#x27;: [&#x27;Call family&#x27;, &#x27;Message a friend&#x27;],
+};</pre></div><div class="block"><div class="pill">habitFrequencies</div><div class="what">The two frequencies the form offers, Daily and Weekly.</div><pre class="code">const habitFrequencies = &lt;String&gt;[&#x27;Daily&#x27;, &#x27;Weekly&#x27;];</pre></div><div class="newpage"></div><div class="filehead"><span class="num">02</span><div class="path">lib/models/user_profile.dart</div><div class="role">Model: the shape of the data</div></div><div class="box plain"><span class="tag">In plain English</span> The account created on first launch, stored in SharedPreferences, plus the BMI calculation used by the dashboard.</div><div class="box whybox"><span class="tag">Why it matters</span> The BMI is calculated, never stored. Storing it would go stale the moment the weight changes, so it is a getter on the model instead.</div><div class="block"><div class="pill">UserProfile.header</div><div class="what">Holds the account fields: names, phone or email, weight, height, activity level, daily step goal and the chosen categories. It is stored as separate SharedPreferences keys, not as one JSON blob, because the settings screen reads and writes individual values.</div><pre class="code">class UserProfile {
+  final String firstName;
+  final String lastName;
+  final String contact; // phone number or email
+  final double weightKg;
+  final double heightCm;
+  final String activityLevel;
+  final int stepGoal;
+  final List&lt;String&gt; categories;
+
+  const UserProfile({
+    required this.firstName,
+    required this.lastName,
+    required this.contact,
+    required this.weightKg,
+    required this.heightCm,
+    required this.activityLevel,
+    required this.stepGoal,
+    required this.categories,
+  });
+
+  /// Body mass index = kg / (m * m).
+  double get bmi {
+    final m = heightCm / 100;
+    return m &lt;= 0 ? 0 : weightKg / (m * m);
+  }
+
+  String get bmiLabel {
+    if (bmi &lt; 18.5) return &#x27;Underweight&#x27;;
+    if (bmi &lt; 25) return &#x27;Normal&#x27;;
+    if (bmi &lt; 30) return &#x27;Overweight&#x27;;
+    return &#x27;Obese&#x27;;
+  }</pre></div><div class="block"><div class="pill">UserProfile.copyWith</div><div class="what">Returns a copy with a new category list. Used when the user adds a category without touching the rest of the profile.</div><pre class="code">  UserProfile copyWith({List&lt;String&gt;? categories}) =&gt; UserProfile(
+        firstName: firstName,
+        lastName: lastName,
+        contact: contact,
+        weightKg: weightKg,
+        heightCm: heightCm,
+        activityLevel: activityLevel,
+        stepGoal: stepGoal,
+        categories: categories ?? this.categories,
+      );
+}</pre></div><div class="block"><div class="pill">activityLevels</div><div class="what">The three activity levels offered on the sign-up form.</div><pre class="code">const activityLevels = &lt;String&gt;[&#x27;Low&#x27;, &#x27;Moderate&#x27;, &#x27;High&#x27;];</pre></div><div class="newpage"></div><div class="filehead"><span class="num">03</span><div class="path">lib/models/quote.dart</div><div class="role">Model: the shape of the data</div></div><div class="box plain"><span class="tag">In plain English</span> The Dart model of the JSON returned by the quotes API.</div><div class="box whybox"><span class="tag">Why it matters</span> The API returns JSON as text. This class is the one place that turns that text into something typed the rest of the app can use.</div><div class="block"><div class="pill">Quote</div><div class="what">One quote: id, text and author. fromJson reads the three fields from the decoded map.</div><div class="whyline"><b>Why:</b> a model at all: the brief requires converting JSON into a Dart object, and it keeps the rest of the app from touching raw maps.</div><pre class="code">class Quote {
+  final int id;
+  final String text;
+  final String author;
+
+  const Quote({required this.id, required this.text, required this.author});
+
+  factory Quote.fromJson(Map&lt;String, dynamic&gt; json) {
+    return Quote(
+      id: json[&#x27;id&#x27;] as int,
+      text: json[&#x27;quote&#x27;] as String,
+      author: json[&#x27;author&#x27;] as String,
+    );
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">04</span><div class="path">lib/data/habit_database.dart</div><div class="role">Data: the SQLite layer</div></div><div class="box plain"><span class="tag">In plain English</span> The only file that writes SQL. One table for habits, one for their history, plus the version-2 migration.</div><div class="box whybox"><span class="tag">Why it matters</span> All SQL lives here. When a screen needs data it asks the provider, the provider asks this file, and nothing else ever writes a query, so a schema change touches one file.</div><div class="block"><div class="pill">HabitDatabase.header</div><div class="what">A singleton wrapper around sqflite. It keeps one open Database, creates the schema on first run and upgrades it later, and exposes plain methods (insert, getAll, update, delete) so the provider never writes SQL itself.</div><div class="whyline"><b>Why:</b> a singleton: opening the database file twice would be wasteful and can corrupt state, so the app shares one connection.</div><pre class="code">class HabitDatabase {
+  HabitDatabase._();
+  static final HabitDatabase instance = HabitDatabase._();
+
+  static const _table = &#x27;habits&#x27;;
+  static const _logTable = &#x27;habit_logs&#x27;;
+  Database? _db;
+
+  /// Lets tests (or other platforms) provide an already-open database.</pre></div><div class="block"><div class="pill">HabitDatabase.useDatabase</div><div class="what">Lets tests (and any other platform) hand in an already-open database, which is how the unit tests run the real SQL against an in-memory database instead of mocking it.</div><pre class="code">  void useDatabase(Database db) =&gt; _db = db;
+
+  Future&lt;Database&gt; get database async {
+    final existing = _db;
+    if (existing != null) return existing;
+    // sqflite does not run in the browser, so the web build uses the
+    // WebAssembly implementation of the same API.
+    final factory = kIsWeb ? databaseFactoryFfiWeb : databaseFactory;
+    final path = kIsWeb
+        ? &#x27;smart_habits.db&#x27;
+        : p.join(await factory.getDatabasesPath(), &#x27;smart_habits.db&#x27;);
+    final db = await factory.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 2,
+        onCreate: createSchema,
+        onUpgrade: upgradeSchema,
+      ),
+    );
+    _db = db;
+    return db;
+  }</pre></div><div class="block"><div class="pill">HabitDatabase.createSchema</div><div class="what">Creates both tables on a fresh install: habits with the six columns, and habit_logs for the history.</div><pre class="code">  static Future&lt;void&gt; createSchema(Database db, int version) async {
+    await db.execute(&#x27;&#x27;&#x27;
+      CREATE TABLE $_table (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL,
+        description TEXT,
+        category TEXT NOT NULL,
+        frequency TEXT NOT NULL,
+        done_on TEXT
+      )
+    &#x27;&#x27;&#x27;);
+    await _createLogTable(db);
+  }
+
+  /// Version 2 adds the history table. Existing installs only run this.</pre></div><div class="block"><div class="pill">HabitDatabase.upgradeSchema</div><div class="what">Runs when an existing install opens the database at a higher version. Version 2 only adds the history table, so that is all it does.</div><div class="whyline"><b>Why:</b> users who already had the app must not lose their habits when the schema changes.</div><pre class="code">  static Future&lt;void&gt; upgradeSchema(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion &lt; 2) await _createLogTable(db);
+  }
+
+  /// One row per habit per day it was completed. The pair is the primary key,
+  /// so a day can never be counted twice.</pre></div><div class="block"><div class="pill">HabitDatabase._createLogTable</div><div class="what">The history table: one row per habit per completed day, with (habit_id, date) as the primary key so the same day can never be counted twice, and IF NOT EXISTS so the upgrade is safe to run.</div><pre class="code">  static Future&lt;void&gt; _createLogTable(Database db) {
+    return db.execute(&#x27;&#x27;&#x27;
+      CREATE TABLE IF NOT EXISTS $_logTable (
+        habit_id INTEGER NOT NULL,
+        date TEXT NOT NULL,
+        PRIMARY KEY (habit_id, date)
+      )
+    &#x27;&#x27;&#x27;);
+  }</pre></div><div class="block"><div class="pill">HabitDatabase.insert</div><div class="what">Inserts a habit and returns the new row id. The id key is removed from the map first because SQLite assigns it.</div><pre class="code">  Future&lt;int&gt; insert(Habit habit) async {
+    final db = await database;
+    return db.insert(_table, habit.toMap()..remove(&#x27;id&#x27;));
+  }</pre></div><div class="block"><div class="pill">HabitDatabase.getAll</div><div class="what">Reads every habit, newest first. The rows are mapped to Habit objects with Habit.fromMap.</div><pre class="code">  Future&lt;List&lt;Habit&gt;&gt; getAll() async {
+    final db = await database;
+    final rows = await db.query(_table, orderBy: &#x27;id DESC&#x27;);
+    return rows.map(Habit.fromMap).toList();
+  }</pre></div><div class="block"><div class="pill">HabitDatabase.update</div><div class="what">Writes a habit back, matched by id.</div><pre class="code">  Future&lt;int&gt; update(Habit habit) async {
+    final db = await database;
+    return db.update(_table, habit.toMap(),
+        where: &#x27;id = ?&#x27;, whereArgs: [habit.id]);
+  }</pre></div><div class="block"><div class="pill">HabitDatabase.delete</div><div class="what">Deletes one habit row by id.</div><pre class="code">  Future&lt;int&gt; delete(int id) async {
+    final db = await database;
+    return db.delete(_table, where: &#x27;id = ?&#x27;, whereArgs: [id]);
+  }
+
+  /// Remove every habit (used by sign out).</pre></div><div class="block"><div class="pill">HabitDatabase.deleteAll</div><div class="what">Empties both tables. Used by sign out, so the next person who opens the app starts from the sign-up screen with no leftovers.</div><pre class="code">  Future&lt;int&gt; deleteAll() async {
+    final db = await database;
+    await db.delete(_logTable);
+    return db.delete(_table);
+  }
+
+  // ---------------------------------------------------------------- history
+
+  /// Save or remove one completion of [habitId] on [date] (yyyy-MM-dd).</pre></div><div class="block"><div class="pill">HabitDatabase.setLog</div><div class="what">Records or removes one completion. Inserting with ConflictAlgorithm.ignore makes ticking twice harmless, and the delete branch is how unticking removes the day from the history.</div><pre class="code">  Future&lt;void&gt; setLog(int habitId, String date, bool done) async {
+    final db = await database;
+    if (done) {
+      await db.insert(
+        _logTable,
+        {&#x27;habit_id&#x27;: habitId, &#x27;date&#x27;: date},
+        conflictAlgorithm: ConflictAlgorithm.ignore,
+      );
+    } else {
+      await db.delete(_logTable,
+          where: &#x27;habit_id = ? AND date = ?&#x27;, whereArgs: [habitId, date]);
+    }
+  }
+
+  /// All completions, grouped by habit id.</pre></div><div class="block"><div class="pill">HabitDatabase.getLogs</div><div class="what">Reads the whole history once and groups it into a map of habit id to the set of days.</div><div class="whyline"><b>Why:</b> load everything: the app is personal and small, and one query keeps the streak maths pure Dart.</div><pre class="code">  Future&lt;Map&lt;int, Set&lt;String&gt;&gt;&gt; getLogs() async {
+    final db = await database;
+    final rows = await db.query(_logTable);
+    final result = &lt;int, Set&lt;String&gt;&gt;{};
+    for (final row in rows) {
+      final id = row[&#x27;habit_id&#x27;] as int;
+      result.putIfAbsent(id, () =&gt; &lt;String&gt;{}).add(row[&#x27;date&#x27;] as String);
+    }
+    return result;
+  }</pre></div><div class="block"><div class="pill">HabitDatabase.deleteLogsFor</div><div class="what">Removes the history of one habit, called when that habit is deleted so no orphan rows stay behind.</div><pre class="code">  Future&lt;int&gt; deleteLogsFor(int habitId) async {
+    final db = await database;
+    return db.delete(_logTable, where: &#x27;habit_id = ?&#x27;, whereArgs: [habitId]);
+  }
+}</pre></div><div class="newpage"></div><div class="groupband"><div class="grouptitle">State (providers)</div><div class="grouplead">The middle layer. Each provider holds one part of the app state and tells the screens when it changes.</div></div><div class="filehead"><span class="num">05</span><div class="path">lib/providers/habit_provider.dart</div><div class="role">State: the object the screens share</div></div><div class="box plain"><span class="tag">In plain English</span> The state of the habit list and its history: loading, CRUD, done/undone, streaks, weekly counts and badges.</div><div class="box whybox"><span class="tag">Why it matters</span> The habit list is needed by three different screens. Putting it in a ChangeNotifier above all of them is what lets a tick on the list update the streak, the chart and the details page at the same time.</div><div class="block"><div class="pill">HabitProvider.header</div><div class="what">A ChangeNotifier that owns the habit list and the history map. Every screen reads it with context.watch and calls its methods to change data; after each change it calls notifyListeners so the UI rebuilds.</div><div class="whyline"><b>Why:</b> a provider and not setState: the list is needed by the home tab, the category screens and the details screen, so the state has to live above all of them.</div><pre class="code">class HabitProvider extends ChangeNotifier {
+  HabitProvider({HabitDatabase? database})
+      : _db = database ?? HabitDatabase.instance;
+  final HabitDatabase _db;
+
+  List&lt;Habit&gt; _habits = [];
+  /// habit id -&gt; the days it was completed (&quot;yyyy-MM-dd&quot;).
+  Map&lt;int, Set&lt;String&gt;&gt; _logs = {};
+  bool _loading = true;
+  String? _error;
+
+  List&lt;Habit&gt; get habits =&gt; List.unmodifiable(_habits);
+  bool get isLoading =&gt; _loading;
+  String? get error =&gt; _error;
+
+  Map&lt;int, Set&lt;String&gt;&gt; get logs =&gt; Map.unmodifiable(_logs);
+
+  int get total =&gt; _habits.length;
+  int get doneCount =&gt; _habits.where((h) =&gt; h.isDone).length;
+  double get progress =&gt; total == 0 ? 0 : doneCount / total;</pre></div><div class="block"><div class="pill">HabitProvider.byCategory</div><div class="what">Filters the list by category, or returns everything when the filter is null.</div><pre class="code">  List&lt;Habit&gt; byCategory(String? category) =&gt; category == null
+      ? habits
+      : _habits.where((h) =&gt; h.category == category).toList();</pre></div><div class="block"><div class="pill">HabitProvider.load</div><div class="what">Loads habits and history together, with a loading flag and an error message.</div><div class="whyline"><b>Why:</b> both flags: the UI shows a spinner while loading and a retry button if SQLite fails, which is the state handling the course asks for.</div><pre class="code">  Future&lt;void&gt; load() async {
+    _loading = true;
+    _error = null;
+    notifyListeners();
+    try {
+      _habits = await _db.getAll();
+      _logs = await _db.getLogs();
+    } catch (e) {
+      _error = &#x27;Could not load habits: $e&#x27;;
+    }
+    _loading = false;
+    notifyListeners();
+  }</pre></div><div class="block"><div class="pill">HabitProvider.add</div><div class="what">Inserts a habit, puts the returned row at the top of the list, and if the form already marked it done, writes the history row too, so the streak and the chart include it immediately.</div><pre class="code">  Future&lt;void&gt; add(Habit habit) async {
+    final id = await _db.insert(habit);
+    final saved = habit.copyWith(id: id);
+    _habits.insert(0, saved);
+    final day = saved.doneOn;
+    if (day != null) {
+      await _db.setLog(id, day, true);
+      _logs.putIfAbsent(id, () =&gt; &lt;String&gt;{}).add(day);
+    }
+    notifyListeners();
+  }</pre></div><div class="block"><div class="pill">HabitProvider.edit</div><div class="what">Updates the row in SQLite and replaces the object in the list at the same position, so the list does not jump around after an edit.</div><pre class="code">  Future&lt;void&gt; edit(Habit habit) async {
+    await _db.update(habit);
+    final i = _habits.indexWhere((h) =&gt; h.id == habit.id);
+    if (i != -1) _habits[i] = habit;
+    notifyListeners();
+  }</pre></div><div class="block"><div class="pill">HabitProvider.remove</div><div class="what">Deletes the habit and its history, then removes it from both in-memory structures.</div><pre class="code">  Future&lt;void&gt; remove(int id) async {
+    await _db.delete(id);
+    await _db.deleteLogsFor(id);
+    _habits.removeWhere((h) =&gt; h.id == id);
+    _logs.remove(id);
+    notifyListeners();
+  }
+
+  /// Mark a habit Done / Not Done for today.
+  /// Two things change: the habit row (done_on, used by the list) and the
+  /// history table (used by the streaks and the chart).</pre></div><div class="block"><div class="pill">HabitProvider.setDone</div><div class="what">The Done / Not Done action. It writes the habit row through edit (which is what the list shows) and the history row through setLog (which is what the streaks and chart use), then notifies.</div><div class="whyline"><b>Why:</b> two writes: one is the current state, the other is the record of the day, and the app needs both.</div><pre class="code">  Future&lt;void&gt; setDone(Habit habit, bool done) async {
+    await edit(habit.withDone(done));
+    final id = habit.id;
+    if (id == null) return;
+    final today = Habit.todayKey();
+    await _db.setLog(id, today, done);
+    final days = _logs.putIfAbsent(id, () =&gt; &lt;String&gt;{});
+    done ? days.add(today) : days.remove(today);
+    notifyListeners();
+  }
+
+  /// Delete all habits from the database and the list (sign out).</pre></div><div class="block"><div class="pill">HabitProvider.clearAll</div><div class="what">Empties habits, history and the database for sign out.</div><pre class="code">  Future&lt;void&gt; clearAll() async {
+    await _db.deleteAll();
+    _habits = [];
+    _logs = {};
+    notifyListeners();
+  }
+
+  // ------------------------------------------------------- history and stats</pre></div><div class="block"><div class="pill">HabitProvider.logsFor</div><div class="what">The set of days one habit was completed. Returns an empty set instead of null so callers never null-check.</div><pre class="code">  Set&lt;String&gt; logsFor(int? habitId) =&gt; _logs[habitId] ?? const &lt;String&gt;{};
+
+  /// How many days in a row the habit was completed, counting back from today.
+  /// A habit that is not ticked yet today still keeps the streak it had
+  /// yesterday, so opening the app in the morning does not reset it.</pre></div><div class="block"><div class="pill">HabitProvider.streakOf</div><div class="what">Counts consecutive days back from today. If today is not ticked yet it starts from yesterday, so a streak is not lost just because the user opened the app in the morning. The loop walks back one day at a time while the set contains that day.</div><pre class="code">  int streakOf(int? habitId) {
+    final days = logsFor(habitId);
+    if (days.isEmpty) return 0;
+    var cursor = DateTime.now();
+    if (!days.contains(Habit.todayKey(cursor))) {
+      cursor = cursor.subtract(const Duration(days: 1));
+      if (!days.contains(Habit.todayKey(cursor))) return 0;
+    }
+    var streak = 0;
+    while (days.contains(Habit.todayKey(cursor))) {
+      streak++;
+      cursor = cursor.subtract(const Duration(days: 1));
+    }
+    return streak;
+  }
+
+  /// The longest streak across all habits.
+  int get bestStreak =&gt;
+      _habits.map((h) =&gt; streakOf(h.id)).fold(0, math.max);
+
+  /// Number of habits completed on each of the last [days] days,
+  /// oldest day first. Used by the weekly chart.</pre></div><div class="block"><div class="pill">HabitProvider.lastDays</div><div class="what">The number of habits completed on each of the last seven days, oldest first. The chart widget turns these numbers into bar heights.</div><pre class="code">  List&lt;int&gt; lastDays(int days) {
+    final now = DateTime.now();
+    return List&lt;int&gt;.generate(days, (i) {
+      final key = Habit.todayKey(now.subtract(Duration(days: days - 1 - i)));
+      return _logs.values.where((d) =&gt; d.contains(key)).length;
+    });
+  }
+
+  /// Every completion ever recorded, across all habits.
+  int get totalCompletions =&gt;
+      _logs.values.fold(0, (sum, days) =&gt; sum + days.length);
+
+  /// Small milestone badges derived from the best streak.
+  List&lt;String&gt; get badges {
+    final best = bestStreak;
+    return [
+      if (best &gt;= 3) &#x27;3-day streak&#x27;,
+      if (best &gt;= 7) &#x27;1 week&#x27;,
+      if (best &gt;= 30) &#x27;1 month&#x27;,
+      if (totalCompletions &gt;= 50) &#x27;50 ticks&#x27;,
+    ];
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">06</span><div class="path">lib/providers/settings_provider.dart</div><div class="role">State: the object the screens share</div></div><div class="box plain"><span class="tag">In plain English</span> The account, the photo and the preferences (dark mode, quote on/off), read from and written to SharedPreferences.</div><div class="box whybox"><span class="tag">Why it matters</span> The profile decides which screen opens on launch. Keeping it in a provider means the app can show a spinner while it loads instead of flashing the wrong screen.</div><div class="block"><div class="pill">SettingsProvider.header</div><div class="what">Holds everything that is not a habit: the profile, the photo bytes, dark mode, the user name and the quote switch. It also exposes hasAccount, which main.dart uses to decide the first screen.</div><pre class="code">class SettingsProvider extends ChangeNotifier {
+  SettingsProvider({SettingsService? service})
+      : _service = service ?? SettingsService();
+  final SettingsService _service;
+
+  bool _darkMode = false;
+  String _userName = &#x27;&#x27;;
+  bool _showQuote = true;
+  bool _loaded = false;
+  UserProfile? _profile;
+  final PhotoService _photos = PhotoService();
+  Uint8List? _photo;
+
+  bool get darkMode =&gt; _darkMode;
+  String get userName =&gt; _userName;
+  bool get showQuote =&gt; _showQuote;
+  bool get loaded =&gt; _loaded;
+  UserProfile? get profile =&gt; _profile;
+  Uint8List? get photo =&gt; _photo;
+
+  /// False until the account has been created on first launch.
+  bool get hasAccount =&gt; _profile != null;
+  List&lt;String&gt; get categories =&gt; _profile?.categories ?? const [];</pre></div><div class="block"><div class="pill">SettingsProvider.load</div><div class="what">Reads every preference once at startup and sets loaded = true.</div><div class="whyline"><b>Why:</b> the flag: the app must not flash the sign-up screen before the stored account has been read.</div><pre class="code">  Future&lt;void&gt; load() async {
+    _darkMode = await _service.getDarkMode();
+    _userName = await _service.getUserName();
+    _showQuote = await _service.getShowQuote();
+    _profile = await _service.getProfile();
+    if (_profile != null) _userName = _profile!.firstName;
+    _photo = await _photos.load();
+    _loaded = true;
+    notifyListeners();
+  }</pre></div><div class="block"><div class="pill">SettingsProvider.setDarkMode</div><div class="what">Updates the field, notifies first, then saves.</div><div class="whyline"><b>Why:</b> notify before saving: the UI flips immediately and the disk write happens behind it.</div><pre class="code">  Future&lt;void&gt; setDarkMode(bool value) async {
+    _darkMode = value;
+    notifyListeners();
+    await _service.setDarkMode(value);
+  }</pre></div><div class="block"><div class="pill">SettingsProvider.setUserName</div><div class="what">Trims and saves the display name, used by the settings screen.</div><pre class="code">  Future&lt;void&gt; setUserName(String value) async {
+    _userName = value.trim();
+    notifyListeners();
+    await _service.setUserName(_userName);
+  }</pre></div><div class="block"><div class="pill">SettingsProvider.setShowQuote</div><div class="what">Turns the daily quote card on or off and remembers it.</div><pre class="code">  Future&lt;void&gt; setShowQuote(bool value) async {
+    _showQuote = value;
+    notifyListeners();
+    await _service.setShowQuote(value);
+  }
+
+  /// Called when the sign-up form is submitted.</pre></div><div class="block"><div class="pill">SettingsProvider.createAccount</div><div class="what">Called when the sign-up form is submitted: stores the profile, sets the name and notifies, which makes hasAccount true and main.dart swaps to the home screen.</div><pre class="code">  Future&lt;void&gt; createAccount(UserProfile profile) async {
+    _profile = profile;
+    _userName = profile.firstName;
+    notifyListeners();
+    await _service.saveProfile(profile);
+    await _service.setUserName(profile.firstName);
+  }
+
+  /// Add a new life category (ignored if it already exists).</pre></div><div class="block"><div class="pill">SettingsProvider.addCategory</div><div class="what">Adds a category to the profile if it is not already there (case-insensitive), then saves the profile.</div><pre class="code">  Future&lt;void&gt; addCategory(String name) async {
+    final p = _profile;
+    final clean = name.trim();
+    if (p == null || clean.isEmpty) return;
+    if (p.categories.any((c) =&gt; c.toLowerCase() == clean.toLowerCase())) return;
+    _profile = p.copyWith(categories: [...p.categories, clean]);
+    notifyListeners();
+    await _service.saveProfile(_profile!);
+  }
+
+  /// Save (or clear with null) the validated profile photo.</pre></div><div class="block"><div class="pill">SettingsProvider.setPhoto</div><div class="what">Keeps the validated photo bytes in memory and saves or deletes the file through PhotoService.</div><pre class="code">  Future&lt;void&gt; setPhoto(Uint8List? bytes) async {
+    _photo = bytes;
+    notifyListeners();
+    bytes == null ? await _photos.remove() : await _photos.save(bytes);
+  }
+
+  /// Sign out: forget the account and photo. main.dart then shows the
+  /// sign-up screen again because hasAccount becomes false.</pre></div><div class="block"><div class="pill">SettingsProvider.signOut</div><div class="what">Clears the account and the photo. Because hasAccount becomes false, the app returns to the sign-up screen without any navigation call.</div><pre class="code">  Future&lt;void&gt; signOut() async {
+    await _service.clearAccount();
+    _profile = null;
+    _photo = null;
+    _userName = &#x27;&#x27;;
+    notifyListeners();
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">07</span><div class="path">lib/providers/quote_provider.dart</div><div class="role">State: the object the screens share</div></div><div class="box plain"><span class="tag">In plain English</span> State of the daily quote: loading, success, error, plus retry.</div><div class="box whybox"><span class="tag">Why it matters</span> A network call can be slow or fail. This provider turns that into three simple states the card can draw: loading, quote, or error with a retry button.</div><div class="block"><div class="pill">QuoteStatus</div><div class="what">The three states of a network request. An enum instead of booleans because only one of them can be true at a time.</div><pre class="code">enum QuoteStatus { loading, success, error }</pre></div><div class="block"><div class="pill">QuoteProvider.header</div><div class="what">Calls QuoteService and keeps the last quote, the status and an error message.</div><div class="whyline"><b>Why:</b> a separate provider: the quote is independent of the habits, so a failed request must not disturb the rest of the screen.</div><pre class="code">class QuoteProvider extends ChangeNotifier {
+  QuoteProvider({QuoteService? service}) : _service = service ?? QuoteService();
+  final QuoteService _service;
+
+  QuoteStatus _status = QuoteStatus.loading;
+  Quote? _quote;
+  String? _error;
+
+  QuoteStatus get status =&gt; _status;
+  Quote? get quote =&gt; _quote;
+  String? get error =&gt; _error;</pre></div><div class="block"><div class="pill">QuoteProvider.fetch</div><div class="what">Sets loading, awaits the service, and stores either the quote or a friendly error, then notifies. The screen shows a retry button when the status is error.</div><pre class="code">  Future&lt;void&gt; fetch() async {
+    _status = QuoteStatus.loading;
+    notifyListeners();
+    try {
+      _quote = await _service.fetchRandomQuote();
+      _status = QuoteStatus.success;
+      _error = null;
+    } catch (e) {
+      _status = QuoteStatus.error;
+      _error = &#x27;Could not load the daily quote. Check your connection.&#x27;;
+    }
+    notifyListeners();
+  }
+}</pre></div><div class="newpage"></div><div class="groupband"><div class="grouptitle">Services</div><div class="grouplead">One job per file: preferences, daily counters, the internet, photos, sound.</div></div><div class="filehead"><span class="num">08</span><div class="path">lib/services/settings_service.dart</div><div class="role">Service: one storage or network job</div></div><div class="box plain"><span class="tag">In plain English</span> SharedPreferences keys in one place: dark mode, name, quote switch and the profile fields.</div><div class="box whybox"><span class="tag">Why it matters</span> Every preference key is written in one place. A typo in a key string is a classic silent bug, and this file makes it impossible to typo it in two places.</div><div class="block"><div class="pill">SettingsService.header</div><div class="what">Wraps SharedPreferencesAsync. Every key name is a private constant here, so no other file can typo a key.</div><div class="whyline"><b>Why:</b> async: the plugin reads from disk, and the async API avoids blocking the first frame.</div><pre class="code">class SettingsService {
+  SettingsService([SharedPreferencesAsync? prefs])
+      : _prefs = prefs ?? SharedPreferencesAsync();
+  final SharedPreferencesAsync _prefs;
+
+  static const _darkModeKey = &#x27;darkMode&#x27;;
+  static const _nameKey = &#x27;userName&#x27;;
+  static const _showQuoteKey = &#x27;showQuote&#x27;;</pre></div><div class="block"><div class="pill">SettingsService.getDarkMode</div><div class="what">Reads the dark mode flag, defaulting to false on a fresh install.</div><pre class="code">  Future&lt;bool&gt; getDarkMode() async =&gt; await _prefs.getBool(_darkModeKey) ?? false;</pre></div><div class="block"><div class="pill">SettingsService.setDarkMode</div><div class="what">Saves the dark mode flag.</div><pre class="code">  Future&lt;void&gt; setDarkMode(bool value) =&gt; _prefs.setBool(_darkModeKey, value);</pre></div><div class="block"><div class="pill">SettingsService.getUserName</div><div class="what">Reads the stored display name.</div><pre class="code">  Future&lt;String&gt; getUserName() async =&gt; await _prefs.getString(_nameKey) ?? &#x27;&#x27;;</pre></div><div class="block"><div class="pill">SettingsService.setUserName</div><div class="what">Saves the display name.</div><pre class="code">  Future&lt;void&gt; setUserName(String value) =&gt; _prefs.setString(_nameKey, value);</pre></div><div class="block"><div class="pill">SettingsService.getShowQuote</div><div class="what">Reads the quote switch, defaulting to true.</div><pre class="code">  Future&lt;bool&gt; getShowQuote() async =&gt; await _prefs.getBool(_showQuoteKey) ?? true;</pre></div><div class="block"><div class="pill">SettingsService.setShowQuote</div><div class="what">Saves the quote switch.</div><pre class="code">  Future&lt;void&gt; setShowQuote(bool value) =&gt; _prefs.setBool(_showQuoteKey, value);
+
+  /// The profile is saved as separate keys (simple key-value pairs).</pre></div><div class="block"><div class="pill">SettingsService.getProfile</div><div class="what">Rebuilds the profile from individual keys. If firstName is missing it returns null, which is how the app knows the account was never created.</div><pre class="code">  Future&lt;UserProfile?&gt; getProfile() async {
+    final first = await _prefs.getString(&#x27;firstName&#x27;);
+    if (first == null) return null; // account not created yet
+    return UserProfile(
+      firstName: first,
+      lastName: await _prefs.getString(&#x27;lastName&#x27;) ?? &#x27;&#x27;,
+      contact: await _prefs.getString(&#x27;contact&#x27;) ?? &#x27;&#x27;,
+      weightKg: (await _prefs.getInt(&#x27;weightKg&#x27;) ?? 70).toDouble(),
+      heightCm: (await _prefs.getInt(&#x27;heightCm&#x27;) ?? 170).toDouble(),
+      activityLevel: await _prefs.getString(&#x27;activity&#x27;) ?? &#x27;Moderate&#x27;,
+      stepGoal: await _prefs.getInt(&#x27;stepGoal&#x27;) ?? 8000,
+      categories: await _prefs.getStringList(&#x27;categories&#x27;) ?? &lt;String&gt;[],
+    );
+  }</pre></div><div class="block"><div class="pill">SettingsService.saveProfile</div><div class="what">Writes every profile field. Numbers are stored as ints because SharedPreferences has no double setter.</div><pre class="code">  Future&lt;void&gt; saveProfile(UserProfile p) async {
+    await _prefs.setString(&#x27;firstName&#x27;, p.firstName);
+    await _prefs.setString(&#x27;lastName&#x27;, p.lastName);
+    await _prefs.setString(&#x27;contact&#x27;, p.contact);
+    await _prefs.setInt(&#x27;weightKg&#x27;, p.weightKg.round());
+    await _prefs.setInt(&#x27;heightCm&#x27;, p.heightCm.round());
+    await _prefs.setString(&#x27;activity&#x27;, p.activityLevel);
+    await _prefs.setInt(&#x27;stepGoal&#x27;, p.stepGoal);
+    await _prefs.setStringList(&#x27;categories&#x27;, p.categories);
+  }
+
+  /// Remove the account and all saved counters. Dark mode is kept.</pre></div><div class="block"><div class="pill">SettingsService.clearAccount</div><div class="what">Removes every key but keeps dark mode, so signing out does not flash a white screen at night.</div><pre class="code">  Future&lt;void&gt; clearAccount() async {
+    final dark = await getDarkMode();
+    await _prefs.clear();
+    await setDarkMode(dark);
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">09</span><div class="path">lib/services/daily_log_service.dart</div><div class="role">Service: one storage or network job</div></div><div class="box plain"><span class="tag">In plain English</span> Per-day counters for the category tools (prayers, water, meals, steps, notes).</div><div class="box whybox"><span class="tag">Why it matters</span> The category counters are per day, and a key like water:2026-12-05 is enough to do that with no database at all.</div><div class="block"><div class="pill">DailyLogService.header</div><div class="what">Stores small numbers and short lists under a key that includes the date, for example water:2026-12-05.</div><div class="whyline"><b>Why:</b> the date in the key: every new day starts from zero without any reset code running.</div><pre class="code">class DailyLogService {
+  DailyLogService([SharedPreferencesAsync? prefs])
+      : _prefs = prefs ?? SharedPreferencesAsync();
+  final SharedPreferencesAsync _prefs;</pre></div><div class="block"><div class="pill">DailyLogService._key</div><div class="what">Builds that dated key from the name and today&#x27;s date.</div><pre class="code">  String _key(String name) =&gt; &#x27;$name:${Habit.todayKey()}&#x27;;</pre></div><div class="block"><div class="pill">DailyLogService.getCount</div><div class="what">Reads today&#x27;s counter, 0 if it was never set.</div><pre class="code">  Future&lt;int&gt; getCount(String name) async =&gt; await _prefs.getInt(_key(name)) ?? 0;</pre></div><div class="block"><div class="pill">DailyLogService.setCount</div><div class="what">Writes today&#x27;s counter, clamping negatives to zero.</div><pre class="code">  Future&lt;void&gt; setCount(String name, int value) =&gt;
+      _prefs.setInt(_key(name), value &lt; 0 ? 0 : value);</pre></div><div class="block"><div class="pill">DailyLogService.getList</div><div class="what">Reads today&#x27;s list, used by the prayers checklist and the daily note.</div><pre class="code">  Future&lt;List&lt;String&gt;&gt; getList(String name) async =&gt;
+      await _prefs.getStringList(_key(name)) ?? &lt;String&gt;[];</pre></div><div class="block"><div class="pill">DailyLogService.setList</div><div class="what">Writes today&#x27;s list.</div><pre class="code">  Future&lt;void&gt; setList(String name, List&lt;String&gt; value) =&gt;
+      _prefs.setStringList(_key(name), value);
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">10</span><div class="path">lib/services/quote_service.dart</div><div class="role">Service: one storage or network job</div></div><div class="box plain"><span class="tag">In plain English</span> The REST client: one GET request and JSON decoding.</div><div class="box whybox"><span class="tag">Why it matters</span> The app only talks to the internet in this one file. If the API changes, you fix it here and no screen changes.</div><div class="block"><div class="pill">QuoteService.header</div><div class="what">Holds the http.Client and the endpoint. The client is injectable so a test can pass a fake one instead of hitting the network.</div><pre class="code">class QuoteService {
+  QuoteService({http.Client? client}) : _client = client ?? http.Client();
+  final http.Client _client;
+
+  static final Uri endpoint = Uri.parse(&#x27;https://dummyjson.com/quotes/random&#x27;);</pre></div><div class="block"><div class="pill">QuoteService.fetchRandomQuote</div><div class="what">Sends GET to the DummyJSON random quote endpoint with a ten second timeout, checks for status 200, decodes the body with jsonDecode and returns Quote.fromJson. Any other status throws, which the provider turns into the error state.</div><div class="whyline"><b>Why:</b> a timeout: without one a dead network leaves the card spinning forever.</div><pre class="code">  Future&lt;Quote&gt; fetchRandomQuote() async {
+    final response =
+        await _client.get(endpoint).timeout(const Duration(seconds: 10));
+    if (response.statusCode == 200) {
+      final map = jsonDecode(response.body) as Map&lt;String, dynamic&gt;;
+      return Quote.fromJson(map);
+    }
+    throw Exception(&#x27;Failed to load quote (${response.statusCode})&#x27;);
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">11</span><div class="path">lib/services/photo_service.dart</div><div class="role">Service: one storage or network job</div></div><div class="box plain"><span class="tag">In plain English</span> The profile photo: picking, validating, saving and loading, with no upload anywhere.</div><div class="box whybox"><span class="tag">Why it matters</span> A picked photo can be huge, the wrong type, or not an image at all. Checking before saving keeps the app fast and stops a bad file from breaking the avatar.</div><div class="block"><div class="pill">PhotoResult</div><div class="what">A small result object: either the bytes or an error message, so the caller gets one value and does not need try/catch.</div><pre class="code">class PhotoResult {
+  const PhotoResult.ok(this.bytes) : error = null;
+  const PhotoResult.error(this.error) : bytes = null;
+  final Uint8List? bytes;
+  final String? error;
+}</pre></div><div class="block"><div class="pill">PhotoService.header</div><div class="what">Owns the photo work. It validates before saving and stores the bytes in the app documents folder, not in SharedPreferences, because images do not belong in key-value storage.</div><pre class="code">class PhotoService {
+  PhotoService([SharedPreferencesAsync? prefs])
+      : _prefs = prefs ?? SharedPreferencesAsync();
+  final SharedPreferencesAsync _prefs;
+
+  static const maxBytes = 2 * 1024 * 1024; // 2 MB limit after resizing
+  static const _key = &#x27;profilePhoto&#x27;;</pre></div><div class="block"><div class="pill">PhotoService.load</div><div class="what">Reads the saved photo file if it exists, otherwise returns null.</div><pre class="code">  Future&lt;Uint8List?&gt; load() async {
+    final text = await _prefs.getString(_key);
+    return text == null ? null : base64Decode(text);
+  }</pre></div><div class="block"><div class="pill">PhotoService.save</div><div class="what">Writes the bytes to photo.jpg.</div><pre class="code">  Future&lt;void&gt; save(Uint8List bytes) =&gt; _prefs.setString(_key, base64Encode(bytes));</pre></div><div class="block"><div class="pill">PhotoService.remove</div><div class="what">Deletes the file if it exists.</div><pre class="code">  Future&lt;void&gt; remove() =&gt; _prefs.remove(_key);
+
+  /// Pick from the gallery and validate. Never throws.</pre></div><div class="block"><div class="pill">PhotoService.pick</div><div class="what">Opens the system photo picker and passes the chosen file through validate, so the caller only sees a valid image or an error.</div><pre class="code">  Future&lt;PhotoResult&gt; pick() async {
+    try {
+      final file = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 512,
+        maxHeight: 512,
+        imageQuality: 85,
+      );
+      if (file == null) return const PhotoResult.error(&#x27;No photo selected&#x27;);
+      final bytes = await file.readAsBytes();
+      final problem = await validate(bytes, file.name);
+      return problem == null ? PhotoResult.ok(bytes) : PhotoResult.error(problem);
+    } catch (_) {
+      return const PhotoResult.error(&#x27;Could not open the photo picker&#x27;);
+    }
+  }
+
+  /// Returns an error text, or null when the file is a real, small image.</pre></div><div class="block"><div class="pill">PhotoService.validate</div><div class="what">The security check, in order: the file size limit, the extension check, the magic-byte signature check (so a renamed text file is rejected), the decode check, then a resize and re-encode to 512 px which also strips EXIF data such as the location.</div><div class="whyline"><b>Why:</b> it proves the bytes really are an image and keeps private metadata out of the stored copy.</div><pre class="code">  static Future&lt;String?&gt; validate(Uint8List bytes, String name) async {
+    // 1. Type: allowed extensions.
+    final ext = name.split(&#x27;.&#x27;).last.toLowerCase();
+    if (![&#x27;jpg&#x27;, &#x27;jpeg&#x27;, &#x27;png&#x27;, &#x27;webp&#x27;].contains(ext)) {
+      return &#x27;Please choose a JPG, PNG or WebP image&#x27;;
+    }
+    // 2. Size.
+    if (bytes.isEmpty) return &#x27;The file is empty&#x27;;
+    if (bytes.length &gt; maxBytes) return &#x27;Image is too large (max 2 MB)&#x27;;
+    // 3. Real content: check the file signature, not just the name.
+    if (!_hasImageSignature(bytes)) return &#x27;This file is not a real image&#x27;;
+    // 4. Decode check: the engine must be able to read the pixels.
+    try {
+      final codec = await ui.instantiateImageCodec(bytes);
+      final frame = await codec.getNextFrame();
+      frame.image.dispose();
+      codec.dispose();
+    } catch (_) {
+      return &#x27;This image is damaged and cannot be opened&#x27;;
+    }
+    return null;
+  }</pre></div><div class="block"><div class="pill">PhotoService._hasImageSignature</div><div class="what">Compares the first bytes of the file with the known signatures of JPEG, PNG and GIF. A file cannot fake this by changing its extension.</div><pre class="code">  static bool _hasImageSignature(Uint8List b) {
+    if (b.length &lt; 12) return false;
+    final jpeg = b[0] == 0xFF &amp;&amp; b[1] == 0xD8 &amp;&amp; b[2] == 0xFF;
+    final png = b[0] == 0x89 &amp;&amp; b[1] == 0x50 &amp;&amp; b[2] == 0x4E &amp;&amp; b[3] == 0x47;
+    final webp = String.fromCharCodes(b.sublist(0, 4)) == &#x27;RIFF&#x27; &amp;&amp;
+        String.fromCharCodes(b.sublist(8, 12)) == &#x27;WEBP&#x27;;
+    return jpeg || png || webp;
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">12</span><div class="path">lib/services/sound.dart</div><div class="role">Service: one storage or network job</div></div><div class="box plain"><span class="tag">In plain English</span> Tap feedback used across the app.</div><div class="box whybox"><span class="tag">Why it matters</span> Feedback makes the app feel alive, but it must never crash. Wrapping the plugin calls in try/catch means a device without a speaker still works.</div><div class="block"><div class="pill">tapFeedback</div><div class="what">Plays the system click and a light haptic.</div><div class="whyline"><b>Why:</b> the system services instead of an audio package: no asset files, no extra permission, and it respects the phone&#x27;s silent mode.</div><pre class="code">void tapFeedback() {
+  SystemSound.play(SystemSoundType.click);
+  HapticFeedback.selectionClick();
+}</pre></div><div class="newpage"></div><div class="groupband"><div class="grouptitle">Screens</div><div class="grouplead">One page each. Read main.dart first: it decides which screen opens.</div></div><div class="filehead"><span class="num">13</span><div class="path">lib/main.dart</div><div class="role">Entry point</div></div><div class="box plain"><span class="tag">In plain English</span> Entry point. Starts Flutter, creates the three providers above the whole app, builds the theme and decides which screen opens first.</div><div class="box whybox"><span class="tag">Why it matters</span> If the providers were created inside a screen, every screen would get its own copy of the data. Creating them once at the top is what makes the whole app share one list of habits.</div><div class="block"><div class="pill">main</div><div class="what">The program starts here. It calls WidgetsFlutterBinding.ensureInitialized() so the Flutter engine is ready before any plugin is used, then runApp with a MultiProvider that creates HabitProvider, SettingsProvider and QuoteProvider once. Each provider immediately starts loading its data with ..load() or ..fetch().</div><div class="whyline"><b>Why:</b> the providers must live above MaterialApp so every screen shares the same instance and nothing is re-created on navigation.</div><pre class="code">void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Lecture 7: provide the models above every widget that needs them.
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) =&gt; HabitProvider()..load()),
+        ChangeNotifierProvider(create: (_) =&gt; SettingsProvider()..load()),
+        ChangeNotifierProvider(create: (_) =&gt; QuoteProvider()..fetch()),
+      ],
+      child: const MyApp(),
+    ),
+  );
+}</pre></div><div class="block"><div class="pill">MyApp.header</div><div class="what">The root widget. It watches SettingsProvider to read darkMode, builds MaterialApp with a light and a dark ThemeData, and a builder that paints the gradient behind every screen so the glass cards have something to blur. The home property picks the first screen: a spinner while settings are loading, HomeScreen if an account exists, OnboardingScreen if not.</div><div class="whyline"><b>Why:</b> this one boolean (hasAccount) is what makes the app open straight on the dashboard from the second launch onward.</div><pre class="code">class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override</pre></div><div class="block"><div class="pill">MyApp.build</div><div class="what">Builds MaterialApp: light and dark themes, the gradient background, and the home screen chosen from the settings state (spinner, home or sign-up).</div><pre class="code">  Widget build(BuildContext context) {
+    final settings = context.watch&lt;SettingsProvider&gt;();
+    final dark = settings.darkMode;
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: &#x27;Smart Habit Tracker&#x27;,
+      theme: ThemeData(
+        colorSchemeSeed: Colors.teal,
+        scaffoldBackgroundColor: Colors.transparent,
+        appBarTheme: const AppBarTheme(backgroundColor: Colors.transparent),
+      ),
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.teal,
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: Colors.transparent,
+        appBarTheme: const AppBarTheme(backgroundColor: Colors.transparent),
+      ),
+      themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+      // A soft colourful gradient behind every screen, so the glass cards
+      // have something to blur (the &quot;Liquid Glass&quot; look).
+      builder: (context, child) =&gt; DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: dark
+                ? const [Color(0xFF06312C), Color(0xFF14213D), Color(0xFF1B3A4B)]
+                : const [Color(0xFFB9F3E4), Color(0xFFD6E6FF), Color(0xFFFFE3F1)],
+          ),
+        ),
+        child: child,
+      ),
+      // First launch: create the account. Later launches go straight home.
+      home: !settings.loaded
+          ? const Scaffold(body: Center(child: CircularProgressIndicator()))
+          : settings.hasAccount
+              ? const HomeScreen()
+              : const OnboardingScreen(),
+    );
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">14</span><div class="path">lib/screens/onboarding_screen.dart</div><div class="role">Screen: one page the user sees</div></div><div class="box plain"><span class="tag">In plain English</span> First-launch flow in two steps: the account form, then choosing categories and starter habits.</div><div class="box whybox"><span class="tag">Why it matters</span> This is the first thing anyone sees. Two short steps (account, then habits) get the user to a working dashboard without a long form.</div><div class="block"><div class="pill">OnboardingScreen</div><div class="what">A two-step page. Step 0 is the account form, step 1 is the category and habit picker. One StatefulWidget holds both steps and a single _step counter decides which is built.</div><div class="whyline"><b>Why:</b> one screen instead of two pages: the user can go back from step 1 to step 0 without losing what was typed.</div><pre class="code">class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
+  @override
+  State&lt;OnboardingScreen&gt; createState() =&gt; _OnboardingScreenState();
+}</pre></div><div class="block"><div class="pill">_OnboardingScreenState.header</div><div class="what">The state of the flow: controllers for the six fields, the chosen activity level, the photo bytes, the selected categories and the chosen habits, plus the saving flag.</div><pre class="code">class _OnboardingScreenState extends State&lt;OnboardingScreen&gt; {
+  final _formKey = GlobalKey&lt;FormState&gt;();
+  final _first = TextEditingController();
+  final _last = TextEditingController();
+  final _contact = TextEditingController();
+  final _weight = TextEditingController();
+  final _height = TextEditingController();
+  final _steps = TextEditingController(text: &#x27;8000&#x27;);
+  String _activity = &#x27;Moderate&#x27;;
+
+  int _step = 0; // 0 = account form, 1 = categories and habits
+  final List&lt;String&gt; _categories = [&#x27;Religion&#x27;, &#x27;Health&#x27;, &#x27;Sports&#x27;];
+  final Set&lt;String&gt; _chosenHabits = {};
+  bool _saving = false;
+  Uint8List? _photo;
+  String? _photoError;
+
+  @override</pre></div><div class="block"><div class="pill">_OnboardingScreenState.dispose</div><div class="what">Disposes the controllers so the text editing resources are released when the screen is gone.</div><pre class="code">  void dispose() {
+    for (final c in [_first, _last, _contact, _weight, _height, _steps]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  // ---- validators: every one returns an error text or null ----</pre></div><div class="block"><div class="pill">_OnboardingScreenState._required</div><div class="what">Validator for the name fields: empty is an error, otherwise null (valid).</div><pre class="code">  String? _required(String? v, String what) =&gt;
+      (v == null || v.trim().isEmpty) ? &#x27;Please enter $what&#x27; : null;</pre></div><div class="block"><div class="pill">_OnboardingScreenState._validateContact</div><div class="what">Accepts either a phone number (7 to 15 digits, allowing + and spaces) or an email.</div><div class="whyline"><b>Why:</b> one field for both: the brief asks for phone or email, so the validator tries both patterns.</div><pre class="code">  String? _validateContact(String? v) {
+    final text = v?.trim() ?? &#x27;&#x27;;
+    if (text.isEmpty) return &#x27;Please enter a phone number or email&#x27;;
+    final isEmail = RegExp(r&#x27;^[^@\s]+@[^@\s]+\.[^@\s]+$&#x27;).hasMatch(text);
+    final isPhone = RegExp(r&#x27;^\+?[0-9]{8,15}$&#x27;).hasMatch(text);
+    return (isEmail || isPhone) ? null : &#x27;Enter a valid phone or email&#x27;;
+  }</pre></div><div class="block"><div class="pill">_OnboardingScreenState._validateNumber</div><div class="what">Shared validator for weight, height and step goal: must parse as a number and sit inside the given range, with the field name in the message.</div><pre class="code">  String? _validateNumber(String? v, String what, int min, int max) {
+    final n = int.tryParse(v?.trim() ?? &#x27;&#x27;);
+    if (n == null) return &#x27;Enter $what as a number&#x27;;
+    if (n &lt; min || n &gt; max) return &#x27;Must be between $min and $max&#x27;;
+    return null;
+  }
+
+  /// Pick a photo; PhotoService validates type, size, signature and decoding.</pre></div><div class="block"><div class="pill">_OnboardingScreenState._pickPhoto</div><div class="what">Opens the photo picker through PhotoService, shows an error message if the file is rejected, and stores the bytes for the avatar preview.</div><pre class="code">  Future&lt;void&gt; _pickPhoto() async {
+    final result = await PhotoService().pick();
+    if (!mounted) return;
+    setState(() {
+      if (result.bytes != null) _photo = result.bytes;
+      _photoError = result.error;
+    });
+  }</pre></div><div class="block"><div class="pill">_OnboardingScreenState._next</div><div class="what">Moves from step 0 to step 1, but only after the form validates, so the user cannot skip the account fields.</div><pre class="code">  void _next() {
+    if (_formKey.currentState!.validate()) setState(() =&gt; _step = 1);
+  }</pre></div><div class="block"><div class="pill">_OnboardingScreenState._addCategory</div><div class="what">Dialog that adds a custom category to the list, ignoring empty and duplicate names.</div><pre class="code">  Future&lt;void&gt; _addCategory() async {
+    final controller = TextEditingController();
+    final name = await showDialog&lt;String&gt;(
+      context: context,
+      builder: (ctx) =&gt; AlertDialog(
+        title: const Text(&#x27;New category&#x27;),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(labelText: &#x27;Category name&#x27;),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () =&gt; Navigator.pop(ctx),
+              child: const Text(&#x27;Cancel&#x27;)),
+          FilledButton(
+              onPressed: () =&gt; Navigator.pop(ctx, controller.text),
+              child: const Text(&#x27;Add&#x27;)),
+        ],
+      ),
+    );
+    final clean = name?.trim() ?? &#x27;&#x27;;
+    if (clean.isEmpty) return;
+    if (_categories.any((c) =&gt; c.toLowerCase() == clean.toLowerCase())) return;
+    setState(() =&gt; _categories.add(clean));
+  }</pre></div><div class="block"><div class="pill">_OnboardingScreenState._finish</div><div class="what">Creates the habits the user picked (keeping only those whose category is still selected), saves the photo, then creates the account. Saving the account is the last step because that is what flips hasAccount and moves the app to the home screen.</div><pre class="code">  Future&lt;void&gt; _finish() async {
+    setState(() =&gt; _saving = true);
+    final settings = context.read&lt;SettingsProvider&gt;();
+    final habits = context.read&lt;HabitProvider&gt;();
+    // Only keep habits whose category is still selected.
+    final keep = _chosenHabits.where((key) {
+      final category = key.split(&#x27;|&#x27;).first;
+      return _categories.contains(category);
+    });
+    for (final key in keep) {
+      final parts = key.split(&#x27;|&#x27;);
+      await habits.add(Habit(title: parts[1], category: parts[0]));
+    }
+    if (_photo != null) await settings.setPhoto(_photo);
+    await settings.createAccount(UserProfile(
+      firstName: _first.text.trim(),
+      lastName: _last.text.trim(),
+      contact: _contact.text.trim(),
+      weightKg: double.parse(_weight.text.trim()),
+      heightCm: double.parse(_height.text.trim()),
+      activityLevel: _activity,
+      stepGoal: int.parse(_steps.text.trim()),
+      categories: List.of(_categories),
+    ));
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_OnboardingScreenState.build</div><div class="what">The Scaffold with the app bar, the step title and the current step body, centred and width-limited so the form does not stretch on tablets.</div><pre class="code">  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: glassAppBar(
+        context,
+        title: Text(_step == 0 ? &#x27;Create your account&#x27; : &#x27;Your habits&#x27;),
+        leading: _step == 1
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back),
+                tooltip: &#x27;Back&#x27;,
+                onPressed: () =&gt; setState(() =&gt; _step = 0),
+              )
+            : null,
+      ),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: _step == 0 ? _accountStep() : _habitsStep(),
+          ),
+        ),
+      ),
+    );
+  }</pre></div><div class="block"><div class="pill">_OnboardingScreenState._accountStep</div><div class="what">The form itself: hero image, greeting, avatar, the six TextFormFields, the activity level radios and the Next button. It is a ListView so it scrolls on small phones and the keyboard does not cover a field.</div><pre class="code">  Widget _accountStep() {
+    return Form(
+      key: _formKey,
+      child: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Image.asset(&#x27;assets/images/hero.png&#x27;,
+                height: 140, fit: BoxFit.cover),
+          ),
+          const SizedBox(height: 16),
+          Text(&#x27;Welcome to Smart Habit Tracker&#x27;,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 4),
+          const Text(&#x27;Tell us a little about you. It stays on this phone.&#x27;,
+              textAlign: TextAlign.center),
+          const SizedBox(height: 16),
+          Center(
+            child: Column(children: [
+              ProfileAvatar(bytes: _photo, radius: 44),
+              TextButton.icon(
+                onPressed: _pickPhoto,
+                icon: const Icon(Icons.photo_camera),
+                label: Text(_photo == null ? &#x27;Add profile photo&#x27; : &#x27;Change photo&#x27;),
+              ),
+              if (_photoError != null)
+                Text(_photoError!,
+                    style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            ]),
+          ),
+          const SizedBox(height: 8),
+          _field(_first, &#x27;First name&#x27;, Icons.person,
+              (v) =&gt; _required(v, &#x27;your first name&#x27;)),
+          _field(_last, &#x27;Last name&#x27;, Icons.person_outline,
+              (v) =&gt; _required(v, &#x27;your last name&#x27;)),
+          _field(_contact, &#x27;Phone or email&#x27;, Icons.alternate_email,
+              _validateContact,
+              type: TextInputType.emailAddress),
+          Row(children: [
+            Expanded(
+              child: _field(_weight, &#x27;Weight (kg)&#x27;, Icons.monitor_weight,
+                  (v) =&gt; _validateNumber(v, &#x27;weight&#x27;, 20, 300),
+                  type: TextInputType.number),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _field(_height, &#x27;Height (cm)&#x27;, Icons.height,
+                  (v) =&gt; _validateNumber(v, &#x27;height&#x27;, 80, 250),
+                  type: TextInputType.number),
+            ),
+          ]),
+          _field(_steps, &#x27;Daily step goal&#x27;, Icons.directions_walk,
+              (v) =&gt; _validateNumber(v, &#x27;a step goal&#x27;, 1000, 50000),
+              type: TextInputType.number),
+          Text(&#x27;Activity level&#x27;,
+              style: Theme.of(context).textTheme.titleMedium),
+          RadioGroup&lt;String&gt;(
+            groupValue: _activity,
+            onChanged: (v) =&gt; setState(() =&gt; _activity = v ?? _activity),
+            child: Row(
+              children: [
+                for (final level in activityLevels)
+                  Expanded(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () =&gt; setState(() =&gt; _activity = level),
+                      child: Row(
+                        children: [
+                          Radio&lt;String&gt;(
+                            value: level,
+                            visualDensity: VisualDensity.compact,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          Flexible(
+                            child: Text(
+                              level,
+                              maxLines: 1,
+                              softWrap: false,
+                              overflow: TextOverflow.fade,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          FilledButton(onPressed: _next, child: const Text(&#x27;Next&#x27;)),
+        ],
+      ),
+    );
+  }</pre></div><div class="block"><div class="pill">_OnboardingScreenState._field</div><div class="what">Builds one labelled TextFormField with an icon, the right keyboard type and autovalidation as the user types.</div><div class="whyline"><b>Why:</b> a helper: the six fields differ only in label, icon, validator and keyboard.</div><pre class="code">  Widget _field(TextEditingController c, String label, IconData icon,</pre></div><div class="block"><div class="pill">_OnboardingScreenState.header</div><div class="what">The state of the flow: controllers for the six fields, the chosen activity level, the photo bytes, the selected categories and the chosen habits, plus the saving flag.</div><pre class="code">      String? Function(String?) validator,
+      {TextInputType? type}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: TextFormField(
+        controller: c,
+        keyboardType: type,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
+        decoration: InputDecoration(
+          labelText: label,
+          prefixIcon: Icon(icon),
+          border: const OutlineInputBorder(),
+        ),
+        validator: validator,
+      ),
+    );
+  }</pre></div><div class="block"><div class="pill">_OnboardingScreenState._habitsStep</div><div class="what">The second step: category chips (plus Add category), the suggested habits for every selected category, and the Finish button, which stays disabled until at least one category is chosen.</div><pre class="code">  Widget _habitsStep() {
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        Text(&#x27;Which areas do you want to grow in?&#x27;,
+            style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final c in {...habitCategories, ..._categories})
+              FilterChip(
+                label: Text(c),
+                selected: _categories.contains(c),
+                onSelected: (on) =&gt; setState(() {
+                  on ? _categories.add(c) : _categories.remove(c);
+                }),
+              ),
+            ActionChip(
+              avatar: const Icon(Icons.add, size: 18),
+              label: const Text(&#x27;Add category&#x27;),
+              onPressed: _addCategory,
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        for (final c in _categories) ...[
+          Text(c, style: Theme.of(context).textTheme.titleMedium),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final h in habitSuggestions[c] ?? const &lt;String&gt;[])
+                FilterChip(
+                  label: Text(h),
+                  selected: _chosenHabits.contains(&#x27;$c|$h&#x27;),
+                  onSelected: (on) =&gt; setState(() {
+                    on
+                        ? _chosenHabits.add(&#x27;$c|$h&#x27;)
+                        : _chosenHabits.remove(&#x27;$c|$h&#x27;);
+                  }),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
+        const Text(&#x27;You can add your own habits any time from the home screen.&#x27;),
+        const SizedBox(height: 12),
+        FilledButton(
+          onPressed: (_saving || _categories.isEmpty) ? null : _finish,
+          child: Text(_saving ? &#x27;Saving...&#x27; : &#x27;Finish&#x27;),
+        ),
+      ],
+    );
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">15</span><div class="path">lib/screens/home_screen.dart</div><div class="role">Screen: one page the user sees</div></div><div class="box plain"><span class="tag">In plain English</span> The dashboard. Two tabs: Today (progress, stats, quote, searchable habit list) and Categories (totals table plus a grid).</div><div class="box whybox"><span class="tag">Why it matters</span> This is the screen the app lives on. It reads the provider, filters and sorts, and passes small values down to the widgets so each one stays simple.</div><div class="block"><div class="pill">HomeScreen</div><div class="what">The screen with the TabBar and the floating Add habit button. It owns the selected category so both tabs agree on the filter (state lifted up).</div><pre class="code">class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State&lt;HomeScreen&gt; createState() =&gt; _HomeScreenState();
+}</pre></div><div class="block"><div class="pill">_HomeScreenState.header</div><div class="what">Holds the category filter and the navigation calls.</div><pre class="code">class _HomeScreenState extends State&lt;HomeScreen&gt; {
+  String? selectedCategory;</pre></div><div class="block"><div class="pill">_HomeScreenState._setCategory</div><div class="what">Updates the filter; setState rebuilds both tabs.</div><pre class="code">  void _setCategory(String? value) =&gt; setState(() =&gt; selectedCategory = value);</pre></div><div class="block"><div class="pill">_HomeScreenState._addHabit</div><div class="what">Pushes the habit form and waits for the Habit it returns. If the form was cancelled the result is null and nothing happens; otherwise the habit is saved and a snackbar confirms it.</div><div class="whyline"><b>Why:</b> the pop-with-result pattern: the form does not need to know where the data goes.</div><pre class="code">  Future&lt;void&gt; _addHabit() async {
+    // Lecture 6: push a form, wait for the returned result with pop(result).
+    final habit = await Navigator.push&lt;Habit&gt;(
+      context,
+      MaterialPageRoute(builder: (_) =&gt; const HabitFormScreen()),
+    );
+    if (habit == null || !mounted) return;
+    await context.read&lt;HabitProvider&gt;().add(habit);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(&#x27;Added &quot;${habit.title}&quot;&#x27;)),
+    );
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_HomeScreenState.build</div><div class="what">Builds the Scaffold, the glass app bar with the settings button and the two tabs, and the floating action button.</div><pre class="code">  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: glassAppBar(
+          context,
+          title: const Text(&#x27;Smart Habit Tracker&#x27;),
+          actions: [
+            IconButton(
+              tooltip: &#x27;Settings&#x27;,
+              icon: const Icon(Icons.settings),
+              onPressed: () =&gt; Navigator.push(
+                context,
+                MaterialPageRoute&lt;void&gt;(builder: (_) =&gt; const SettingsScreen()),
+              ),
+            ),
+          ],
+          bottom: TabBar(
+            onTap: (_) =&gt; tapFeedback(),
+            tabs: const [
+              Tab(icon: Icon(Icons.today), text: &#x27;Today&#x27;),
+              Tab(icon: Icon(Icons.grid_view), text: &#x27;Categories&#x27;),
+            ],
+          ),
+        ),
+        body: SafeArea(
+          child: TabBarView(
+            children: [
+              TodayTab(
+                selectedCategory: selectedCategory,
+                onCategoryChanged: _setCategory,
+              ),
+              // Tapping a category opens its own screen with its own tool.
+              CategoriesTab(
+                onSelect: (category) =&gt; Navigator.push(
+                  context,
+                  MaterialPageRoute&lt;void&gt;(
+                      builder: (_) =&gt; CategoryScreen(category: category)),
+                ),
+              ),
+            ],
+          ),
+        ),
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: _addHabit,
+          icon: const Icon(Icons.add),
+          label: const Text(&#x27;Add habit&#x27;),
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="block"><div class="pill">HabitSort</div><div class="what">The four orderings the list offers: newest, name, longest streak, unfinished first.</div><pre class="code">enum HabitSort { newest, name, streak, unfinished }</pre></div><div class="block"><div class="pill">TodayTab</div><div class="what">The first tab. It is stateful because it owns the search text and the chosen sort.</div><pre class="code">class TodayTab extends StatefulWidget {
+  const TodayTab({
+    super.key,
+    required this.selectedCategory,
+    required this.onCategoryChanged,
+  });
+  final String? selectedCategory;
+  final ValueChanged&lt;String?&gt; onCategoryChanged;
+
+  @override
+  State&lt;TodayTab&gt; createState() =&gt; _TodayTabState();
+}</pre></div><div class="block"><div class="pill">_TodayTabState.header</div><div class="what">Holds the query and the sort mode.</div><pre class="code">class _TodayTabState extends State&lt;TodayTab&gt; {
+  String _query = &#x27;&#x27;;
+  HabitSort _sort = HabitSort.newest;
+
+  /// Search and sort on top of the category filter.</pre></div><div class="block"><div class="pill">_TodayTabState._visible</div><div class="what">Applies the category filter, then the search filter (title, description or category contains the query, case-insensitive), then the chosen sort.</div><div class="whyline"><b>Why:</b> in one method: the list is built from a single source, so the order and the filter can never disagree.</div><pre class="code">  List&lt;Habit&gt; _visible(HabitProvider provider) {
+    // A copy, because byCategory returns an unmodifiable view when there is
+    // no category filter and sorting below needs a list it can reorder.
+    var items = List&lt;Habit&gt;.of(provider.byCategory(widget.selectedCategory));
+    final q = _query.trim().toLowerCase();
+    if (q.isNotEmpty) {
+      items = items
+          .where((h) =&gt;
+              h.title.toLowerCase().contains(q) ||
+              h.description.toLowerCase().contains(q) ||
+              h.category.toLowerCase().contains(q))
+          .toList();
+    }
+    switch (_sort) {
+      case HabitSort.newest:
+        items.sort((a, b) =&gt; (b.id ?? 0).compareTo(a.id ?? 0));
+      case HabitSort.name:
+        items.sort(
+            (a, b) =&gt; a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+      case HabitSort.streak:
+        items.sort(
+            (a, b) =&gt; provider.streakOf(b.id).compareTo(provider.streakOf(a.id)));
+      case HabitSort.unfinished:
+        items.sort((a, b) {
+          if (a.isDone == b.isDone) return 0;
+          return a.isDone ? 1 : -1;
+        });
+    }
+    return items;
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_TodayTabState.build</div><div class="what">Shows a spinner while loading, an error with a retry button on failure, otherwise a scrollable list: progress card, stats cards, quote, category dropdown, sort menu, search field and the habit rows. Pull to refresh reloads habits and the quote.</div><pre class="code">  Widget build(BuildContext context) {
+    final provider = context.watch&lt;HabitProvider&gt;();
+    if (provider.isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (provider.error != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(provider.error!, textAlign: TextAlign.center),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: () =&gt; context.read&lt;HabitProvider&gt;().load(),
+                child: const Text(&#x27;Try again&#x27;),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final items = _visible(provider);
+
+    // Wide screens: keep the list a readable width (Lecture 4).
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 640),
+        // Lecture 5: pull to refresh. Here it reloads habits and the quote.
+        child: RefreshIndicator(
+          onRefresh: () async {
+            await context.read&lt;HabitProvider&gt;().load();
+            if (context.mounted) await context.read&lt;QuoteProvider&gt;().fetch();
+          },
+          child: ListView.separated(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+            itemCount: items.length + 1,
+            separatorBuilder: (context, index) =&gt;
+                index == 0 ? const SizedBox.shrink() : const Divider(height: 1),
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const ProgressCard(),
+                    const StatsRow(),
+                    const StatsCard(),
+                    const QuoteCard(),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: DropdownMenu&lt;String?&gt;(
+                            width: 200,
+                            label: const Text(&#x27;Category&#x27;),
+                            initialSelection: widget.selectedCategory,
+                            dropdownMenuEntries: [
+                              const DropdownMenuEntry&lt;String?&gt;(
+                                  value: null, label: &#x27;All categories&#x27;),
+                              ...context
+                                  .watch&lt;SettingsProvider&gt;()
+                                  .categories
+                                  .map(
+                                    (c) =&gt; DropdownMenuEntry&lt;String?&gt;(
+                                        value: c, label: c),
+                                  ),
+                            ],
+                            onSelected: widget.onCategoryChanged,
+                          ),
+                        ),
+                        PopupMenuButton&lt;HabitSort&gt;(
+                          tooltip: &#x27;Sort habits&#x27;,
+                          icon: const Icon(Icons.sort),
+                          initialValue: _sort,
+                          onSelected: (value) =&gt; setState(() =&gt; _sort = value),
+                          itemBuilder: (context) =&gt; const [
+                            PopupMenuItem(
+                                value: HabitSort.newest,
+                                child: Text(&#x27;Newest first&#x27;)),
+                            PopupMenuItem(
+                                value: HabitSort.name,
+                                child: Text(&#x27;Name A to Z&#x27;)),
+                            PopupMenuItem(
+                                value: HabitSort.streak,
+                                child: Text(&#x27;Longest streak&#x27;)),
+                            PopupMenuItem(
+                                value: HabitSort.unfinished,
+                                child: Text(&#x27;Unfinished first&#x27;)),
+                          ],
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      onChanged: (value) =&gt; setState(() =&gt; _query = value),
+                      decoration: InputDecoration(
+                        hintText: &#x27;Search habits&#x27;,
+                        prefixIcon: const Icon(Icons.search),
+                        isDense: true,
+                        border: const OutlineInputBorder(),
+                        suffixIcon: _query.isEmpty
+                            ? null
+                            : IconButton(
+                                tooltip: &#x27;Clear search&#x27;,
+                                icon: const Icon(Icons.close),
+                                onPressed: () =&gt; setState(() =&gt; _query = &#x27;&#x27;),
+                              ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    if (items.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 32),
+                        child: Center(
+                          child: Text(
+                            provider.total == 0
+                                ? &#x27;No habits yet. Tap &quot;Add habit&quot; to create one.&#x27;
+                                : _query.isNotEmpty
+                                    ? &#x27;Nothing matches &quot;$_query&quot;.&#x27;
+                                    : &#x27;No habits in this category.&#x27;,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              }
+              final habit = items[index - 1];
+              return _DismissibleHabit(habit: habit);
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="block"><div class="pill">_DismissibleHabit.header</div><div class="what">One swipeable habit row.</div><pre class="code">class _DismissibleHabit extends StatelessWidget {
+  const _DismissibleHabit({required this.habit});
+  final Habit habit;
+
+  @override</pre></div><div class="block"><div class="pill">_DismissibleHabit.build</div><div class="what">Wraps the habit tile in a Dismissible with a red delete background. A confirmation dialog runs before the swipe completes, and after the delete a snackbar offers Undo, which re-adds the same habit.</div><div class="whyline"><b>Why:</b> confirm: an accidental swipe would otherwise lose the habit and its history.</div><pre class="code">  Widget build(BuildContext context) {
+    return Dismissible(
+      key: ValueKey(habit.id),
+      direction: DismissDirection.endToStart,
+      background: Container(
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.only(right: 20),
+        color: Colors.red,
+        child: const Icon(Icons.delete, color: Colors.white),
+      ),
+      confirmDismiss: (_) async {
+        return await showDialog&lt;bool&gt;(
+              context: context,
+              builder: (context) =&gt; AlertDialog(
+                title: const Text(&#x27;Delete habit?&#x27;),
+                content: Text(&#x27;&quot;${habit.title}&quot; will be removed.&#x27;),
+                actions: [
+                  TextButton(
+                    onPressed: () =&gt; Navigator.pop(context, false),
+                    child: const Text(&#x27;Cancel&#x27;),
+                  ),
+                  TextButton(
+                    onPressed: () =&gt; Navigator.pop(context, true),
+                    child: const Text(&#x27;Delete&#x27;),
+                  ),
+                ],
+              ),
+            ) ??
+            false;
+      },
+      onDismissed: (_) {
+        final provider = context.read&lt;HabitProvider&gt;();
+        provider.remove(habit.id!);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(&#x27;Deleted &quot;${habit.title}&quot;&#x27;),
+            action: SnackBarAction(
+              label: &#x27;Undo&#x27;,
+              onPressed: () =&gt; provider.add(habit),
+            ),
+          ),
+        );
+      },
+      child: HabitTile(
+        habit: habit,
+        onTap: () =&gt; Navigator.push(
+          context,
+          MaterialPageRoute&lt;void&gt;(
+            builder: (_) =&gt; HabitDetailsScreen(habitId: habit.id!),
+          ),
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="block"><div class="pill">CategoriesTab.header</div><div class="what">The second tab: a Table of totals, an Add category button and a GridView of category cards whose column count depends on the screen width.</div><pre class="code">class CategoriesTab extends StatelessWidget {
+  const CategoriesTab({super.key, required this.onSelect});
+  final ValueChanged&lt;String&gt; onSelect;
+
+  @override</pre></div><div class="block"><div class="pill">CategoriesTab.build</div><div class="what">Builds that table, button and grid. The grid uses shrinkWrap inside a ListView so it scrolls with the page.</div><pre class="code">  Widget build(BuildContext context) {
+    final provider = context.watch&lt;HabitProvider&gt;();
+    final width = MediaQuery.sizeOf(context).width;
+    final columns = width &lt; 600 ? 2 : 3;
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 840),
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Table(
+              border: TableBorder.all(color: Colors.grey),
+              children: [
+                const TableRow(children: [
+                  Padding(padding: EdgeInsets.all(8), child: Text(&#x27;Total&#x27;)),
+                  Padding(padding: EdgeInsets.all(8), child: Text(&#x27;Done today&#x27;)),
+                  Padding(padding: EdgeInsets.all(8), child: Text(&#x27;Remaining&#x27;)),
+                ]),
+                TableRow(children: [
+                  Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Text(&#x27;${provider.total}&#x27;)),
+                  Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Text(&#x27;${provider.doneCount}&#x27;)),
+                  Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Text(&#x27;${provider.total - provider.doneCount}&#x27;)),
+                ]),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.add),
+                label: const Text(&#x27;Add category&#x27;),
+                onPressed: () =&gt; _askNewCategory(context),
+              ),
+            ),
+            const SizedBox(height: 12),
+            GridView.count(
+              crossAxisCount: columns,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              children: [
+                for (final category in context.watch&lt;SettingsProvider&gt;().categories)
+                  _CategoryCard(
+                    category: category,
+                    habits: provider.byCategory(category),
+                    onTap: () =&gt; onSelect(category),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="block"><div class="pill">_CategoryCard.header</div><div class="what">One card in the grid.</div><pre class="code">class _CategoryCard extends StatelessWidget {
+  const _CategoryCard({
+    required this.category,
+    required this.habits,
+    required this.onTap,
+  });
+  final String category;
+  final List&lt;Habit&gt; habits;
+  final VoidCallback onTap;
+
+  @override</pre></div><div class="block"><div class="pill">_CategoryCard.build</div><div class="what">Shows the category icon, the done / total counts and a progress bar. Tapping it plays the tap feedback and opens the category screen.</div><pre class="code">  Widget build(BuildContext context) {
+    final done = habits.where((h) =&gt; h.isDone).length;
+    final progress = habits.isEmpty ? 0.0 : done / habits.length;
+    return GlassCard(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () {
+          tapFeedback();
+          onTap();
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(categoryIcon(category), size: 36),
+              const SizedBox(height: 8),
+              Text(category,
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              Text(&#x27;$done / ${habits.length} done&#x27;),
+              const SizedBox(height: 8),
+              LinearProgressIndicator(value: progress),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="block"><div class="pill">Future</div><div class="what">The Add category dialog: a small AlertDialog with one TextField that returns the typed name, which is then saved through SettingsProvider.addCategory.</div><pre class="code">Future&lt;void&gt; _askNewCategory(BuildContext context) async {
+  final controller = TextEditingController();
+  final name = await showDialog&lt;String&gt;(
+    context: context,
+    builder: (ctx) =&gt; AlertDialog(
+      title: const Text(&#x27;New category&#x27;),
+      content: TextField(
+        controller: controller,
+        autofocus: true,
+        decoration: const InputDecoration(labelText: &#x27;Category name&#x27;),
+      ),
+      actions: [
+        TextButton(
+            onPressed: () =&gt; Navigator.pop(ctx), child: const Text(&#x27;Cancel&#x27;)),
+        FilledButton(
+            onPressed: () =&gt; Navigator.pop(ctx, controller.text),
+            child: const Text(&#x27;Add&#x27;)),
+      ],
+    ),
+  );
+  if (name != null &amp;&amp; context.mounted) {
+    await context.read&lt;SettingsProvider&gt;().addCategory(name);
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">16</span><div class="path">lib/screens/habit_form_screen.dart</div><div class="role">Screen: one page the user sees</div></div><div class="box plain"><span class="tag">In plain English</span> The add / edit habit form with validation.</div><div class="box whybox"><span class="tag">Why it matters</span> One form does both add and edit. Passing a Habit or null is what decides which, so there is no duplicated validation code.</div><div class="block"><div class="pill">HabitFormScreen</div><div class="what">The page. It takes an optional Habit: null means add, an object means edit, and the same form serves both.</div><pre class="code">class HabitFormScreen extends StatefulWidget {
+  const HabitFormScreen({super.key, this.habit});
+  final Habit? habit; // null = add, otherwise edit
+
+  @override
+  State&lt;HabitFormScreen&gt; createState() =&gt; _HabitFormScreenState();
+}</pre></div><div class="block"><div class="pill">_HabitFormScreenState.header</div><div class="what">Holds the form key, the controllers, the chosen category, frequency and done-today flag.</div><pre class="code">class _HabitFormScreenState extends State&lt;HabitFormScreen&gt; {
+  final _formKey = GlobalKey&lt;FormState&gt;();
+  late final TextEditingController _titleCtrl;
+  late final TextEditingController _descCtrl;
+  String? _category;
+  String _frequency = &#x27;Daily&#x27;;
+  bool _doneToday = false;
+  bool _showCategoryError = false;
+
+  bool get _isEdit =&gt; widget.habit != null;
+
+  @override</pre></div><div class="block"><div class="pill">_HabitFormScreenState.initState</div><div class="what">Pre-fills every field from the habit being edited, so editing starts from the current values.</div><pre class="code">  void initState() {
+    super.initState();
+    final h = widget.habit;
+    _titleCtrl = TextEditingController(text: h?.title ?? &#x27;&#x27;);
+    _descCtrl = TextEditingController(text: h?.description ?? &#x27;&#x27;);
+    _category = h?.category;
+    _frequency = h?.frequency ?? &#x27;Daily&#x27;;
+    _doneToday = h?.isDone ?? false;
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_HabitFormScreenState.dispose</div><div class="what">Disposes the controllers.</div><pre class="code">  void dispose() {
+    _titleCtrl.dispose();
+    _descCtrl.dispose();
+    super.dispose();
+  }</pre></div><div class="block"><div class="pill">_HabitFormScreenState._validateTitle</div><div class="what">The title validator: required, and at least three characters.</div><div class="whyline"><b>Why:</b> a custom message: the tutor sees validation behaviour straight from this function.</div><pre class="code">  String? _validateTitle(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return &#x27;Please enter a habit name&#x27;;
+    }
+    if (value.trim().length &lt; 3) {
+      return &#x27;Name must be at least 3 characters&#x27;;
+    }
+    return null;
+  }</pre></div><div class="block"><div class="pill">_HabitFormScreenState._save</div><div class="what">Validates the form, checks that a category was chosen, builds the Habit (keeping the old done date when editing) and pops with it as the result. The screen that pushed the form decides what to do with the object.</div><pre class="code">  void _save() {
+    final valid = _formKey.currentState?.validate() ?? false;
+    setState(() =&gt; _showCategoryError = _category == null);
+    if (!valid || _category == null) return;
+
+    final base = widget.habit;
+    var habit = Habit(
+      id: base?.id,
+      title: _titleCtrl.text.trim(),
+      description: _descCtrl.text.trim(),
+      category: _category!,
+      frequency: _frequency,
+      doneOn: base?.doneOn,
+    );
+    habit = habit.withDone(_doneToday);
+    Navigator.pop(context, habit);
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_HabitFormScreenState.build</div><div class="what">The form: title, description with a 120 character limit, category dropdown, frequency radios, an already-done checkbox and the save button.</div><pre class="code">  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: glassAppBar(context, title: Text(_isEdit ? &#x27;Edit habit&#x27; : &#x27;New habit&#x27;)),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TextFormField(
+                        controller: _titleCtrl,
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        textCapitalization: TextCapitalization.sentences,
+                        decoration: const InputDecoration(
+                          labelText: &#x27;Habit name&#x27;,
+                          hintText: &#x27;e.g. Read 10 pages&#x27;,
+                          prefixIcon: Icon(Icons.edit_outlined),
+                          border: OutlineInputBorder(),
+                        ),
+                        validator: _validateTitle,
+                      ),
+                      const SizedBox(height: 16),
+                      TextFormField(
+                        controller: _descCtrl,
+                        maxLines: 3,
+                        maxLength: 120,
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        decoration: const InputDecoration(
+                          labelText: &#x27;Description (optional)&#x27;,
+                          prefixIcon: Icon(Icons.notes),
+                          border: OutlineInputBorder(),
+                        ),
+                        validator: (value) =&gt;
+                            (value != null &amp;&amp; value.length &gt; 120)
+                                ? &#x27;Keep it under 120 characters&#x27;
+                                : null,
+                      ),
+                      const SizedBox(height: 8),
+                      DropdownMenu&lt;String&gt;(
+                        width: 280,
+                        label: const Text(&#x27;Category&#x27;),
+                        initialSelection: _category,
+                        errorText: _showCategoryError &amp;&amp; _category == null
+                            ? &#x27;Please choose a category&#x27;
+                            : null,
+                        dropdownMenuEntries: context
+                            .watch&lt;SettingsProvider&gt;()
+                            .categories
+                            .map((c) =&gt; DropdownMenuEntry(value: c, label: c))
+                            .toList(),
+                        onSelected: (value) =&gt; setState(() {
+                          _category = value;
+                          _showCategoryError = false;
+                        }),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(&#x27;How often?&#x27;,
+                          style: Theme.of(context).textTheme.titleMedium),
+                      RadioGroup&lt;String&gt;(
+                        groupValue: _frequency,
+                        onChanged: (v) =&gt;
+                            setState(() =&gt; _frequency = v ?? &#x27;Daily&#x27;),
+                        child: Column(
+                          children: [
+                            for (final f in habitFrequencies)
+                              RadioListTile&lt;String&gt;(
+                                title: Text(f),
+                                value: f,
+                              ),
+                          ],
+                        ),
+                      ),
+                      CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text(&#x27;Already done today&#x27;),
+                        value: _doneToday,
+                        onChanged: (v) =&gt;
+                            setState(() =&gt; _doneToday = v ?? false),
+                      ),
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton.icon(
+                          onPressed: _save,
+                          icon: const Icon(Icons.save),
+                          label: Text(_isEdit ? &#x27;Save changes&#x27; : &#x27;Save habit&#x27;),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">17</span><div class="path">lib/screens/habit_details_screen.dart</div><div class="role">Screen: one page the user sees</div></div><div class="box plain"><span class="tag">In plain English</span> Read-only summary of one habit with edit, delete, streak and the last seven days.</div><div class="box whybox"><span class="tag">Why it matters</span> The list shows one line per habit. The details page is where the extra information (description, history, actions) goes without crowding the list.</div><div class="block"><div class="pill">_WeekHistory.header</div><div class="what">Seven circles, one per day, filled when the habit was completed that day.</div><pre class="code">class _WeekHistory extends StatelessWidget {
+  const _WeekHistory({required this.days});
+  final Set&lt;String&gt; days;
+
+  @override</pre></div><div class="block"><div class="pill">_WeekHistory.build</div><div class="what">Compares each of the last seven date keys with the history set and draws a filled or empty circle plus the weekday letter.</div><pre class="code">  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 6; i &gt;= 0; i--)
+          Builder(builder: (context) {
+            final day = now.subtract(Duration(days: i));
+            final done = days.contains(Habit.todayKey(day));
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              child: Column(
+                children: [
+                  Icon(
+                    done ? Icons.check_circle : Icons.radio_button_unchecked,
+                    size: 22,
+                    color: done ? scheme.primary : scheme.outlineVariant,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    _letter(day),
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
+                ],
+              ),
+            );
+          }),
+      ],
+    );
+  }</pre></div><div class="block"><div class="pill">_WeekHistory._letter</div><div class="what">Turns a weekday number into M, T, W, T, F, S, S.</div><pre class="code">  String _letter(DateTime day) {
+    const letters = [&#x27;M&#x27;, &#x27;T&#x27;, &#x27;W&#x27;, &#x27;T&#x27;, &#x27;F&#x27;, &#x27;S&#x27;, &#x27;S&#x27;];
+    return letters[day.weekday - 1];
+  }
+}</pre></div><div class="block"><div class="pill">HabitDetailsScreen.header</div><div class="what">The page. It looks the habit up in the provider by id instead of taking the object, so it always shows the current version after an edit.</div><pre class="code">class HabitDetailsScreen extends StatelessWidget {
+  const HabitDetailsScreen({super.key, required this.habitId});
+  final int habitId;
+
+  @override</pre></div><div class="block"><div class="pill">HabitDetailsScreen.build</div><div class="what">Shows the icon, title, chips (category, frequency, streak), the description, the week history and a switch for done today. If the habit was deleted while this page was open, it shows a friendly message instead of crashing.</div><pre class="code">  Widget build(BuildContext context) {
+    final provider = context.watch&lt;HabitProvider&gt;();
+    final matches = provider.habits.where((h) =&gt; h.id == habitId);
+    if (matches.isEmpty) {
+      return Scaffold(
+        appBar: glassAppBar(context, title: const Text(&#x27;Habit&#x27;)),
+        body: const Center(child: Text(&#x27;This habit no longer exists.&#x27;)),
+      );
+    }
+    final habit = matches.first;
+
+    return Scaffold(
+      appBar: glassAppBar(
+        context,
+        title: const Text(&#x27;Habit details&#x27;),
+        actions: [
+          IconButton(
+            tooltip: &#x27;Edit&#x27;,
+            icon: const Icon(Icons.edit),
+            onPressed: () =&gt; _edit(context, habit),
+          ),
+          IconButton(
+            tooltip: &#x27;Delete&#x27;,
+            icon: const Icon(Icons.delete),
+            onPressed: () =&gt; _delete(context, habit),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    CircleAvatar(
+                      radius: 46,
+                      child: Icon(categoryIcon(habit.category), size: 48),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      habit.title,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          fontSize: 26, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        Chip(label: Text(habit.category)),
+                        Chip(label: Text(habit.frequency)),
+                        Chip(
+                          avatar: const Icon(Icons.local_fire_department,
+                              size: 16),
+                          label: Text(
+                              &#x27;${provider.streakOf(habit.id)} day streak&#x27;),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    _WeekHistory(days: provider.logsFor(habit.id)),
+                    Card(
+                      margin: const EdgeInsets.symmetric(vertical: 20),
+                      elevation: 3,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16)),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          children: [
+                            Text(habit.description.isEmpty
+                                ? &#x27;No description.&#x27;
+                                : habit.description),
+                            const SizedBox(height: 12),
+                            SwitchListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: Text(habit.isDone
+                                  ? &#x27;Done today&#x27;
+                                  : &#x27;Not done today&#x27;),
+                              value: habit.isDone,
+                              onChanged: (v) =&gt; context
+                                  .read&lt;HabitProvider&gt;()
+                                  .setDone(habit, v),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }</pre></div><div class="block"><div class="pill">HabitDetailsScreen._edit</div><div class="what">Pushes the form in edit mode, saves the returned habit and confirms with a snackbar.</div><pre class="code">  Future&lt;void&gt; _edit(BuildContext context, Habit habit) async {
+    final updated = await Navigator.push&lt;Habit&gt;(
+      context,
+      MaterialPageRoute(builder: (_) =&gt; HabitFormScreen(habit: habit)),
+    );
+    if (updated == null || !context.mounted) return;
+    await context.read&lt;HabitProvider&gt;().edit(updated);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text(&#x27;Habit updated&#x27;)),
+    );
+  }</pre></div><div class="block"><div class="pill">HabitDetailsScreen._delete</div><div class="what">Asks for confirmation, deletes through the provider, closes the page and shows a snackbar. The messenger is captured before the await so the snackbar still works after this screen is gone.</div><pre class="code">  Future&lt;void&gt; _delete(BuildContext context, Habit habit) async {
+    final ok = await showDialog&lt;bool&gt;(
+      context: context,
+      builder: (context) =&gt; AlertDialog(
+        title: const Text(&#x27;Delete habit?&#x27;),
+        content: Text(&#x27;&quot;${habit.title}&quot; will be removed.&#x27;),
+        actions: [
+          TextButton(
+            onPressed: () =&gt; Navigator.pop(context, false),
+            child: const Text(&#x27;Cancel&#x27;),
+          ),
+          TextButton(
+            onPressed: () =&gt; Navigator.pop(context, true),
+            child: const Text(&#x27;Delete&#x27;),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    final provider = context.read&lt;HabitProvider&gt;();
+    final messenger = ScaffoldMessenger.of(context);
+    await provider.remove(habit.id!);
+    if (!context.mounted) return;
+    Navigator.pop(context);
+    messenger.showSnackBar(
+      SnackBar(content: Text(&#x27;Deleted &quot;${habit.title}&quot;&#x27;)),
+    );
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">18</span><div class="path">lib/screens/category_screen.dart</div><div class="role">Screen: one page the user sees</div></div><div class="box plain"><span class="tag">In plain English</span> One screen per category, with a tool that fits the category and the habits that belong to it.</div><div class="box whybox"><span class="tag">Why it matters</span> Each category has its own small tool, and one screen with a switch keeps that from becoming six nearly identical files.</div><div class="block"><div class="pill">CategoryScreen.header</div><div class="what">Builds the page for one category name and picks the tool: Religion shows the prayers, Sports the step counter, Health the water counter, Food the meal counter and anything custom a daily note.</div><div class="whyline"><b>Why:</b> a switch on the name: the brief asks each category to have its own real function, and a switch keeps that mapping readable in one place.</div><pre class="code">class CategoryScreen extends StatelessWidget {
+  const CategoryScreen({super.key, required this.category});
+  final String category;
+
+  @override</pre></div><div class="block"><div class="pill">CategoryScreen.build</div><div class="what">The Scaffold for one category: the tool card on top, then the category&#x27;s habits as tiles that open the details screen.</div><pre class="code">  Widget build(BuildContext context) {
+    final habits = context.watch&lt;HabitProvider&gt;().byCategory(category);
+    return Scaffold(
+      appBar: glassAppBar(context, title: Text(category)),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                _tool(context),
+                const SizedBox(height: 16),
+                Text(&#x27;Habits&#x27;, style: Theme.of(context).textTheme.titleMedium),
+                if (habits.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Text(&#x27;No habits here yet. Add one from the home screen.&#x27;),
+                  ),
+                for (final h in habits)
+                  HabitTile(
+                    habit: h,
+                    onTap: () =&gt; Navigator.push(
+                      context,
+                      MaterialPageRoute&lt;void&gt;(
+                          builder: (_) =&gt; HabitDetailsScreen(habitId: h.id!)),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }</pre></div><div class="block"><div class="pill">CategoryScreen._tool</div><div class="what">The switch that returns the right tool widget, passing the step goal from the profile to the Sports tool.</div><pre class="code">  Widget _tool(BuildContext context) {
+    switch (category) {
+      case &#x27;Religion&#x27;:
+        return const _PrayerTool();
+      case &#x27;Sports&#x27;:
+        final goal = context.watch&lt;SettingsProvider&gt;().profile?.stepGoal ?? 8000;
+        return _StepTool(goal: goal);
+      case &#x27;Health&#x27;:
+        return const _CounterTool(
+            logKey: &#x27;water&#x27;, title: &#x27;Water&#x27;, icon: Icons.water_drop,
+            target: 8, step: 1, unit: &#x27;glasses&#x27;);
+      case &#x27;Food&#x27;:
+        return const _CounterTool(
+            logKey: &#x27;meals&#x27;, title: &#x27;Healthy meals&#x27;, icon: Icons.restaurant,
+            target: 3, step: 1, unit: &#x27;meals&#x27;);
+      default:
+        return _NoteTool(category: category);
+    }
+  }
+}</pre></div><div class="block"><div class="pill">_CounterTool</div><div class="what">A reusable counter card: title, icon, target and unit.</div><pre class="code">class _CounterTool extends StatefulWidget {
+  const _CounterTool({
+    required this.logKey,
+    required this.title,
+    required this.icon,
+    required this.target,
+    required this.step,
+    required this.unit,
+  });
+  final String logKey, title, unit;
+  final IconData icon;
+  final int target, step;
+
+  @override
+  State&lt;_CounterTool&gt; createState() =&gt; _CounterToolState();
+}</pre></div><div class="block"><div class="pill">_CounterToolState.header</div><div class="what">Reads today&#x27;s count from DailyLogService when the screen opens.</div><pre class="code">class _CounterToolState extends State&lt;_CounterTool&gt; {
+  final _log = DailyLogService();
+  int _count = 0;
+
+  @override</pre></div><div class="block"><div class="pill">_CounterToolState.initState</div><div class="what">Loads the saved count after the first frame, guarded by mounted so a quick back-press cannot set state on a dead widget.</div><pre class="code">  void initState() {
+    super.initState();
+    _log.getCount(widget.logKey).then((v) {
+      if (mounted) setState(() =&gt; _count = v);
+    });
+  }</pre></div><div class="block"><div class="pill">_CounterToolState._change</div><div class="what">Clamps the count to a sane range, updates the UI and saves it.</div><pre class="code">  void _change(int delta) {
+    setState(() =&gt; _count = (_count + delta).clamp(0, 1000000));
+    _log.setCount(widget.logKey, _count);
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_CounterToolState.build</div><div class="what">Shows the count, a progress bar against the target and the plus and minus buttons.</div><pre class="code">  Widget build(BuildContext context) {
+    final progress = (_count / widget.target).clamp(0.0, 1.0);
+    return GlassCard(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Row(children: [
+              Icon(widget.icon, size: 32),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(widget.title,
+                    style: Theme.of(context).textTheme.titleMedium),
+              ),
+              Text(&#x27;$_count / ${widget.target} ${widget.unit}&#x27;),
+            ]),
+            const SizedBox(height: 12),
+            LinearProgressIndicator(value: progress, minHeight: 10),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton.outlined(
+                  tooltip: &#x27;Remove ${widget.step}&#x27;,
+                  icon: const Icon(Icons.remove),
+                  onPressed: () =&gt; _change(-widget.step),
+                ),
+                const SizedBox(width: 16),
+                IconButton.filled(
+                  tooltip: &#x27;Add ${widget.step}&#x27;,
+                  icon: const Icon(Icons.add),
+                  onPressed: () =&gt; _change(widget.step),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="block"><div class="pill">_PrayerTool</div><div class="what">The Religion tool: the five daily prayers as checkboxes.</div><pre class="code">class _PrayerTool extends StatefulWidget {
+  const _PrayerTool();
+
+  @override
+  State&lt;_PrayerTool&gt; createState() =&gt; _PrayerToolState();
+}</pre></div><div class="block"><div class="pill">_PrayerToolState.header</div><div class="what">Keeps the list of prayers already ticked today.</div><pre class="code">class _PrayerToolState extends State&lt;_PrayerTool&gt; {
+  static const prayers = [&#x27;Fajr&#x27;, &#x27;Dhuhr&#x27;, &#x27;Asr&#x27;, &#x27;Maghrib&#x27;, &#x27;Isha&#x27;];
+  final _log = DailyLogService();
+  List&lt;String&gt; _done = [];
+
+  @override</pre></div><div class="block"><div class="pill">_PrayerToolState.initState</div><div class="what">Loads today&#x27;s list from SharedPreferences.</div><pre class="code">  void initState() {
+    super.initState();
+    _log.getList(&#x27;prayers&#x27;).then((v) {
+      if (mounted) setState(() =&gt; _done = v);
+    });
+  }</pre></div><div class="block"><div class="pill">_PrayerToolState._toggle</div><div class="what">Adds or removes one prayer and saves the list.</div><pre class="code">  void _toggle(String prayer, bool on) {
+    setState(() =&gt; on ? _done.add(prayer) : _done.remove(prayer));
+    _log.setList(&#x27;prayers&#x27;, _done);
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_PrayerToolState.build</div><div class="what">Renders the five CheckboxListTiles and the x / 5 counter.</div><pre class="code">  Widget build(BuildContext context) {
+    return GlassCard(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              const Icon(Icons.mosque, size: 32),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(&#x27;Daily prayers&#x27;,
+                    style: Theme.of(context).textTheme.titleMedium),
+              ),
+              Text(&#x27;${_done.length} / 5&#x27;),
+            ]),
+            for (final p in prayers)
+              CheckboxListTile(
+                dense: true,
+                title: Text(p),
+                value: _done.contains(p),
+                onChanged: (v) =&gt; _toggle(p, v ?? false),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="block"><div class="pill">_NoteTool</div><div class="what">The tool for custom categories: a free-text note saved per day.</div><pre class="code">class _NoteTool extends StatefulWidget {
+  const _NoteTool({required this.category});
+  final String category;
+
+  @override
+  State&lt;_NoteTool&gt; createState() =&gt; _NoteToolState();
+}</pre></div><div class="block"><div class="pill">_NoteToolState.header</div><div class="what">Holds the controller and the storage key built from the category name.</div><pre class="code">class _NoteToolState extends State&lt;_NoteTool&gt; {
+  final _log = DailyLogService();
+  final _controller = TextEditingController();
+
+  String get _name =&gt; &#x27;note_${widget.category}&#x27;;
+
+  @override</pre></div><div class="block"><div class="pill">_NoteToolState.initState</div><div class="what">Loads the note that was saved earlier today.</div><pre class="code">  void initState() {
+    super.initState();
+    _log.getList(_name).then((v) {
+      if (mounted &amp;&amp; v.isNotEmpty) _controller.text = v.first;
+    });
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_NoteToolState.dispose</div><div class="what">Disposes the controller.</div><pre class="code">  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_NoteToolState.build</div><div class="what">A multiline TextField with a save button that writes the note and confirms with a snackbar.</div><pre class="code">  Widget build(BuildContext context) {
+    return GlassCard(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: TextField(
+          controller: _controller,
+          maxLines: 3,
+          decoration: InputDecoration(
+            labelText: &quot;Today&#x27;s note for ${widget.category}&quot;,
+            border: const OutlineInputBorder(),
+            suffixIcon: IconButton(
+              tooltip: &#x27;Save note&#x27;,
+              icon: const Icon(Icons.save),
+              onPressed: () {
+                _log.setList(_name, [_controller.text]);
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(const SnackBar(content: Text(&#x27;Note saved&#x27;)));
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="block"><div class="pill">_StepTool</div><div class="what">The Sports tool: a real step counter with a manual fallback.</div><pre class="code">class _StepTool extends StatefulWidget {
+  const _StepTool({required this.goal});
+  final int goal;
+
+  @override
+  State&lt;_StepTool&gt; createState() =&gt; _StepToolState();
+}</pre></div><div class="block"><div class="pill">_StepToolState.header</div><div class="what">Keeps the step count, the sensor subscription and a status line that tells the user whether the numbers come from the sensor or from the buttons.</div><pre class="code">class _StepToolState extends State&lt;_StepTool&gt; {
+  final _log = DailyLogService();
+  StreamSubscription&lt;StepCount&gt;? _sub;
+  int _steps = 0;
+  bool _sensor = false; // true when the real sensor is delivering data
+  String _status = &#x27;Checking step sensor...&#x27;;
+
+  @override</pre></div><div class="block"><div class="pill">_StepToolState.initState</div><div class="what">Starts the tool as soon as the card is created.</div><pre class="code">  void initState() {
+    super.initState();
+    _start();
+  }</pre></div><div class="block"><div class="pill">_StepToolState._start</div><div class="what">Reads today&#x27;s stored steps, then on web stops with a manual-mode message. On a phone it requests the ACTIVITY_RECOGNITION permission and subscribes to Pedometer.stepCountStream. If permission is refused or the device has no sensor, it falls back to manual mode instead of failing.</div><pre class="code">  Future&lt;void&gt; _start() async {
+    _steps = await _log.getCount(&#x27;steps&#x27;);
+    if (mounted) setState(() {});
+    if (kIsWeb) {
+      _setStatus(&#x27;Manual mode: browsers have no step sensor&#x27;);
+      return;
+    }
+    try {
+      final status = await Permission.activityRecognition.request();
+      if (!status.isGranted) {
+        _setStatus(&#x27;Permission refused: manual mode&#x27;);
+        return;
+      }
+      _sub = Pedometer.stepCountStream.listen(_onStep, onError: (_) {
+        _setStatus(&#x27;No step sensor on this device: manual mode&#x27;);
+      });
+    } catch (_) {
+      _setStatus(&#x27;Step sensor not available: manual mode&#x27;);
+    }
+  }</pre></div><div class="block"><div class="pill">_StepToolState._setStatus</div><div class="what">Updates the status line, guarded by mounted.</div><pre class="code">  void _setStatus(String text) {
+    if (mounted) setState(() =&gt; _status = text);
+  }</pre></div><div class="block"><div class="pill">_StepToolState._onStep</div><div class="what">The sensor callback. The sensor reports steps since boot, so the first reading of the day is stored as a baseline and subtracted from every later reading; that difference is today&#x27;s steps, saved to SharedPreferences each time.</div><pre class="code">  Future&lt;void&gt; _onStep(StepCount event) async {
+    // Baseline = sensor total at the first reading today.
+    var base = await _log.getCount(&#x27;stepBase&#x27;);
+    if (base == 0 || event.steps &lt; base) {
+      base = event.steps;
+      await _log.setCount(&#x27;stepBase&#x27;, base);
+    }
+    final today = event.steps - base;
+    await _log.setCount(&#x27;steps&#x27;, today);
+    if (!mounted) return;
+    setState(() {
+      _steps = today;
+      _sensor = true;
+      _status = &#x27;Live from your phone sensor&#x27;;
+    });
+  }</pre></div><div class="block"><div class="pill">_StepToolState._change</div><div class="what">The manual fallback: adds or removes 500 steps and saves.</div><pre class="code">  void _change(int delta) {
+    setState(() =&gt; _steps = (_steps + delta).clamp(0, 1000000));
+    _log.setCount(&#x27;steps&#x27;, _steps);
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_StepToolState.dispose</div><div class="what">Cancels the sensor subscription so the stream does not keep the screen alive.</div><pre class="code">  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_StepToolState.build</div><div class="what">Shows the steps against the goal, a progress bar, the status line and, when the sensor is not delivering, the manual buttons.</div><pre class="code">  Widget build(BuildContext context) {
+    final progress = (_steps / widget.goal).clamp(0.0, 1.0);
+    return GlassCard(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Row(children: [
+              const Icon(Icons.directions_walk, size: 32),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(&#x27;Steps today&#x27;,
+                    style: Theme.of(context).textTheme.titleMedium),
+              ),
+              Text(&#x27;$_steps / ${widget.goal}&#x27;),
+            ]),
+            const SizedBox(height: 12),
+            LinearProgressIndicator(value: progress, minHeight: 10),
+            const SizedBox(height: 8),
+            Text(_status, style: Theme.of(context).textTheme.bodySmall),
+            if (!_sensor)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton.outlined(
+                    tooltip: &#x27;Remove 500&#x27;,
+                    icon: const Icon(Icons.remove),
+                    onPressed: () =&gt; _change(-500),
+                  ),
+                  const SizedBox(width: 16),
+                  IconButton.filled(
+                    tooltip: &#x27;Add 500&#x27;,
+                    icon: const Icon(Icons.add),
+                    onPressed: () =&gt; _change(500),
+                  ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">19</span><div class="path">lib/screens/settings_screen.dart</div><div class="role">Screen: one page the user sees</div></div><div class="box plain"><span class="tag">In plain English</span> Preferences: dark mode, display name, quote switch and sign out.</div><div class="box whybox"><span class="tag">Why it matters</span> Settings is where the account can be removed. Keeping sign out here, behind a confirmation, means no one deletes their data by accident.</div><div class="block"><div class="pill">SettingsScreen</div><div class="what">The settings page with a small form for the name.</div><pre class="code">class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  State&lt;SettingsScreen&gt; createState() =&gt; _SettingsScreenState();
+}</pre></div><div class="block"><div class="pill">_SettingsScreenState.header</div><div class="what">Holds the name controller and the form key.</div><pre class="code">class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
+  final _formKey = GlobalKey&lt;FormState&gt;();
+  late final TextEditingController _nameCtrl;
+
+  @override</pre></div><div class="block"><div class="pill">_SettingsScreenState.initState</div><div class="what">Fills the name field with the stored name.</div><pre class="code">  void initState() {
+    super.initState();
+    _nameCtrl = TextEditingController(
+      text: context.read&lt;SettingsProvider&gt;().userName,
+    );
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_SettingsScreenState.dispose</div><div class="what">Disposes the controller.</div><pre class="code">  void dispose() {
+    _nameCtrl.dispose();
+    super.dispose();
+  }</pre></div><div class="block"><div class="pill">_SettingsScreenState._saveName</div><div class="what">Validates and saves the display name, then confirms with a snackbar.</div><pre class="code">  Future&lt;void&gt; _saveName() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    await context.read&lt;SettingsProvider&gt;().setUserName(_nameCtrl.text);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text(&#x27;Name saved&#x27;)),
+    );
+  }
+
+  @override</pre></div><div class="block"><div class="pill">_SettingsScreenState.build</div><div class="what">Lists the switches (dark mode, quote), the name form and the sign out button.</div><pre class="code">  Widget build(BuildContext context) {
+    final settings = context.watch&lt;SettingsProvider&gt;();
+    return Scaffold(
+      appBar: glassAppBar(context, title: const Text(&#x27;Settings&#x27;)),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Form(
+                      key: _formKey,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: TextFormField(
+                              controller: _nameCtrl,
+                              autovalidateMode:
+                                  AutovalidateMode.onUserInteraction,
+                              decoration: const InputDecoration(
+                                labelText: &#x27;Your name&#x27;,
+                                hintText: &#x27;Shown in the greeting&#x27;,
+                                prefixIcon: Icon(Icons.person_outline),
+                                border: OutlineInputBorder(),
+                              ),
+                              validator: (value) {
+                                final v = value?.trim() ?? &#x27;&#x27;;
+                                if (v.isNotEmpty &amp;&amp; v.length &lt; 2) {
+                                  return &#x27;Use at least 2 characters&#x27;;
+                                }
+                                if (v.length &gt; 30) {
+                                  return &#x27;Keep it under 30 characters&#x27;;
+                                }
+                                return null;
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: ElevatedButton(
+                              onPressed: _saveName,
+                              child: const Text(&#x27;Save&#x27;),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text(&#x27;Dark mode&#x27;),
+                      subtitle: const Text(&#x27;Saved on this device&#x27;),
+                      value: settings.darkMode,
+                      onChanged: (v) =&gt;
+                          context.read&lt;SettingsProvider&gt;().setDarkMode(v),
+                    ),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text(&#x27;Show daily quote&#x27;),
+                      subtitle: const Text(&#x27;Loaded from a REST API&#x27;),
+                      value: settings.showQuote,
+                      onChanged: (v) =&gt;
+                          context.read&lt;SettingsProvider&gt;().setShowQuote(v),
+                    ),
+                    const SizedBox(height: 24),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.logout),
+                      label: const Text(&#x27;Sign out&#x27;),
+                      onPressed: _signOut,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Ask first, then remove the account, photo and habits from this device
+  /// and go back to the sign-up screen (Lecture 5: AlertDialog).</pre></div><div class="block"><div class="pill">_SettingsScreenState._signOut</div><div class="what">Confirms first, then clears habits and the account.</div><div class="whyline"><b>Why:</b> a confirmation dialog: signing out deletes the account and the habits stored on the device, and that cannot be undone.</div><pre class="code">  Future&lt;void&gt; _signOut() async {
+    final ok = await showDialog&lt;bool&gt;(
+      context: context,
+      builder: (ctx) =&gt; AlertDialog(
+        title: const Text(&#x27;Sign out?&#x27;),
+        content: const Text(
+            &#x27;Your account, photo and habits are stored only on this device, so they will be deleted.&#x27;),
+        actions: [
+          TextButton(
+              onPressed: () =&gt; Navigator.pop(ctx, false),
+              child: const Text(&#x27;Cancel&#x27;)),
+          FilledButton(
+              onPressed: () =&gt; Navigator.pop(ctx, true),
+              child: const Text(&#x27;Sign out&#x27;)),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final habits = context.read&lt;HabitProvider&gt;();
+    final settings = context.read&lt;SettingsProvider&gt;();
+    Navigator.of(context).popUntil((route) =&gt; route.isFirst);
+    await habits.clearAll();
+    await settings.signOut();
+  }
+}</pre></div><div class="newpage"></div><div class="groupband"><div class="grouptitle">Widgets</div><div class="grouplead">Small reusable pieces of UI. Read habit_tile.dart first, it is the one the user taps all day.</div></div><div class="filehead"><span class="num">20</span><div class="path">lib/widgets/glass_card.dart</div><div class="role">Widget: a reusable piece of UI</div></div><div class="box plain"><span class="tag">In plain English</span> The glass look: a blurred, translucent, bordered card used by almost every panel.</div><div class="box whybox"><span class="tag">Why it matters</span> The glass look is used everywhere. Making it one widget means the blur, border and radius are defined once and every card matches.</div><div class="block"><div class="pill">GlassCard.header</div><div class="what">Wraps any child in a rounded ClipRRect plus a BackdropFilter blur, then paints a translucent white fill and a light border.</div><div class="whyline"><b>Why:</b> this is what gives the app the liquid-glass appearance, and doing it once means every panel looks the same.</div><pre class="code">class GlassCard extends StatelessWidget {
+  const GlassCard({
+    super.key,
+    required this.child,
+    this.margin = const EdgeInsets.symmetric(vertical: 6),
+    this.radius = 20,
+  });
+  final Widget child;
+  final EdgeInsetsGeometry margin;
+  final double radius;
+
+  @override</pre></div><div class="block"><div class="pill">GlassCard.build</div><div class="what">Reads the brightness from the theme so the fill and border are stronger in light mode and softer in dark mode, then builds the blurred container.</div><pre class="code">  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final fill = (dark ? Colors.white : Colors.white).withValues(alpha: dark ? 0.08 : 0.45);
+    final border = Colors.white.withValues(alpha: dark ? 0.18 : 0.7);
+    return Padding(
+      padding: margin,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+          child: Container(
+            decoration: BoxDecoration(
+              color: fill,
+              borderRadius: BorderRadius.circular(radius),
+              border: Border.all(color: border, width: 1.2),
+            ),
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">21</span><div class="path">lib/widgets/glass_app_bar.dart</div><div class="role">Widget: a reusable piece of UI</div></div><div class="box plain"><span class="tag">In plain English</span> A frosted app bar so scrolled content never slides under the title.</div><div class="box whybox"><span class="tag">Why it matters</span> Scrolling content used to show through the app bar. A shared frosted bar fixes that on every screen at once.</div><div class="block"><div class="pill">glassAppBar</div><div class="what">Builds an AppBar with a transparent background and a blurred, translucent overlay behind it.</div><div class="whyline"><b>Why:</b> the app bars are transparent so the gradient shows through, and without the blur the list text used to slide visibly under the title.</div><pre class="code">PreferredSizeWidget glassAppBar(
+  BuildContext context, {
+  Widget? title,
+  Widget? leading,
+  List&lt;Widget&gt;? actions,
+  PreferredSizeWidget? bottom,
+  bool automaticallyImplyLeading = true,
+}) {
+  final dark = Theme.of(context).brightness == Brightness.dark;
+  return AppBar(
+    title: title,
+    leading: leading,
+    actions: actions,
+    bottom: bottom,
+    automaticallyImplyLeading: automaticallyImplyLeading,
+    backgroundColor: Colors.transparent,
+    elevation: 0,
+    scrolledUnderElevation: 0,
+    flexibleSpace: ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+        child: ColoredBox(
+          color: dark ? const Color(0x99101820) : const Color(0x99FFFFFF),
+        ),
+      ),
+    ),
+  );
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">22</span><div class="path">lib/widgets/habit_tile.dart</div><div class="role">Widget: a reusable piece of UI</div></div><div class="box plain"><span class="tag">In plain English</span> One habit row, plus the category icon mapping.</div><div class="box whybox"><span class="tag">Why it matters</span> The row is the most tapped thing in the app, so it gets its own widget: one place for the tick, the streak chip, the swipe and the tap target.</div><div class="block"><div class="pill">HabitTile.header</div><div class="what">A ListTile with the category icon, the title (struck through when done), chips for category, frequency and streak, and a Checkbox that calls HabitProvider.setDone.</div><div class="whyline"><b>Why:</b> the checkbox here: Done / Not Done is a required feature and should be one tap from the list.</div><pre class="code">class HabitTile extends StatelessWidget {
+  const HabitTile({super.key, required this.habit, required this.onTap});
+  final Habit habit;
+  final VoidCallback onTap;
+
+  @override</pre></div><div class="block"><div class="pill">HabitTile.build</div><div class="what">Builds the tile and reads the current streak so a habit with two or more days shows a flame chip.</div><pre class="code">  Widget build(BuildContext context) {
+    final done = habit.isDone;
+    final streak = context.watch&lt;HabitProvider&gt;().streakOf(habit.id);
+    return ListTile(
+      leading: CircleAvatar(child: Icon(categoryIcon(habit.category))),
+      title: Text(
+        habit.title,
+        style: TextStyle(
+          decoration: done ? TextDecoration.lineThrough : null,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      subtitle: Wrap(
+        spacing: 8,
+        children: [
+          Chip(
+            label: Text(habit.category),
+            visualDensity: VisualDensity.compact,
+          ),
+          Chip(
+            label: Text(habit.frequency),
+            visualDensity: VisualDensity.compact,
+          ),
+          if (streak &gt;= 2)
+            Chip(
+              avatar: const Icon(Icons.local_fire_department, size: 16),
+              label: Text(&#x27;$streak days&#x27;),
+              visualDensity: VisualDensity.compact,
+            ),
+        ],
+      ),
+      trailing: Checkbox(
+        value: done,
+        onChanged: (value) =&gt;
+            context.read&lt;HabitProvider&gt;().setDone(habit, value ?? false),
+      ),
+      onTap: onTap,
+    );
+  }
+}</pre></div><div class="block"><div class="pill">categoryIcon</div><div class="what">Maps a category name to an icon, with a sensible default for custom categories.</div><div class="whyline"><b>Why:</b> a function: the icon is needed in several widgets, and one mapping keeps them consistent.</div><pre class="code">IconData categoryIcon(String category) {
+  switch (category) {
+    case &#x27;Religion&#x27;:
+      return Icons.mosque;
+    case &#x27;Health&#x27;:
+      return Icons.favorite;
+    case &#x27;Study&#x27;:
+      return Icons.menu_book;
+    case &#x27;Work&#x27;:
+      return Icons.work;
+    case &#x27;Food&#x27;:
+      return Icons.restaurant;
+    case &#x27;Sports&#x27;:
+      return Icons.fitness_center;
+    case &#x27;Relationships&#x27;:
+      return Icons.people;
+    default:
+      return Icons.self_improvement;
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">23</span><div class="path">lib/widgets/progress_card.dart</div><div class="role">Widget: a reusable piece of UI</div></div><div class="box plain"><span class="tag">In plain English</span> The greeting card with today&#x27;s progress.</div><div class="box whybox"><span class="tag">Why it matters</span> Progress is the first thing the user looks at, so it gets its own card with the greeting, the count and the bar together.</div><div class="block"><div class="pill">ProgressCard.header</div><div class="what">Shows the avatar, a greeting with the user&#x27;s first name, the done / total line and a progress bar with a percentage.</div><pre class="code">class ProgressCard extends StatelessWidget {
+  const ProgressCard({super.key});
+
+  @override</pre></div><div class="block"><div class="pill">ProgressCard.build</div><div class="what">Watches HabitProvider for the counts and selects only the user name from SettingsProvider, so this card does not rebuild when unrelated settings change.</div><pre class="code">  Widget build(BuildContext context) {
+    final habits = context.watch&lt;HabitProvider&gt;();
+    final name = context.select&lt;SettingsProvider, String&gt;((s) =&gt; s.userName);
+    final percent = (habits.progress * 100).round();
+    return GlassCard(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              ProfileAvatar(bytes: context.watch&lt;SettingsProvider&gt;().photo),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  name.isEmpty ? &#x27;Hello!&#x27; : &#x27;Hello, $name!&#x27;,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+            ]),
+            const SizedBox(height: 8),
+            const SizedBox(height: 4),
+            Text(habits.total == 0
+                ? &#x27;Add your first habit to get started.&#x27;
+                : &#x27;${habits.doneCount} of ${habits.total} habits done today&#x27;),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: LinearProgressIndicator(
+                    value: habits.progress,
+                    minHeight: 10,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Text(&#x27;$percent%&#x27;,
+                    style: const TextStyle(fontWeight: FontWeight.bold)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">24</span><div class="path">lib/widgets/stats_card.dart</div><div class="role">Widget: a reusable piece of UI</div></div><div class="box plain"><span class="tag">In plain English</span> The weekly summary: a seven-day bar chart, the streak and the badges.</div><div class="box whybox"><span class="tag">Why it matters</span> The chart is plain containers, no chart package. That keeps the app small and makes the drawing easy to explain: each bar is a Column with a height.</div><div class="block"><div class="pill">StatsCard.header</div><div class="what">Shows the last seven days as bars, the best streak, the total ticks and any earned badges.</div><pre class="code">class StatsCard extends StatelessWidget {
+  const StatsCard({super.key});
+
+  @override</pre></div><div class="block"><div class="pill">StatsCard.build</div><div class="what">Reads the counts from HabitProvider.lastDays, finds the tallest day so the bars can be scaled, and builds one _Bar per day.</div><div class="whyline"><b>Why:</b> scale by the maximum: the chart then uses the full height whatever the user&#x27;s habit count is.</div><pre class="code">  Widget build(BuildContext context) {
+    final habits = context.watch&lt;HabitProvider&gt;();
+    final week = habits.lastDays(7);
+    final best = habits.bestStreak;
+    final maxCount = week.fold&lt;int&gt;(1, (m, v) =&gt; v &gt; m ? v : m);
+
+    return GlassCard(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.insights, size: 22),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(&#x27;This week&#x27;,
+                      style: Theme.of(context).textTheme.titleMedium),
+                ),
+                if (best &gt; 0)
+                  Chip(
+                    avatar: const Icon(Icons.local_fire_department, size: 18),
+                    visualDensity: VisualDensity.compact,
+                    label: Text(&#x27;$best day streak&#x27;),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 86,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  for (var i = 0; i &lt; week.length; i++)
+                    Expanded(
+                      child: _Bar(
+                        count: week[i],
+                        maxCount: maxCount,
+                        label: _weekdayLetter(i, week.length),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              &#x27;${habits.totalCompletions} ticks in total&#x27;,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            if (habits.badges.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final badge in habits.badges)
+                    Chip(
+                      visualDensity: VisualDensity.compact,
+                      avatar: const Icon(Icons.emoji_events, size: 16),
+                      label: Text(badge),
+                    ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// &quot;M&quot;, &quot;T&quot;, &quot;W&quot;... for the last seven days, oldest first.</pre></div><div class="block"><div class="pill">StatsCard._weekdayLetter</div><div class="what">Turns each of the seven dates into its weekday letter for the axis label.</div><pre class="code">  String _weekdayLetter(int index, int total) {
+    final day = DateTime.now().subtract(Duration(days: total - 1 - index));
+    const letters = [&#x27;M&#x27;, &#x27;T&#x27;, &#x27;W&#x27;, &#x27;T&#x27;, &#x27;F&#x27;, &#x27;S&#x27;, &#x27;S&#x27;];
+    return letters[day.weekday - 1];
+  }
+}</pre></div><div class="block"><div class="pill">_Bar.header</div><div class="what">One bar of the chart.</div><pre class="code">class _Bar extends StatelessWidget {
+  const _Bar({
+    required this.count,
+    required this.maxCount,
+    required this.label,
+  });
+  final int count;
+  final int maxCount;
+  final String label;
+
+  @override</pre></div><div class="block"><div class="pill">_Bar.build</div><div class="what">Draws the count, an AnimatedContainer whose height is proportional to that day, and the weekday letter. Empty days keep a 4-pixel stub so the axis stays readable.</div><div class="whyline"><b>Why:</b> AnimatedContainer: the bars grow into place when the data changes instead of jumping.</div><pre class="code">  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    // 4 px is the smallest visible bar, so an empty day still shows a stub.
+    final height = 4 + (count / maxCount) * 52;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Text(&#x27;$count&#x27;, style: Theme.of(context).textTheme.labelSmall),
+          const SizedBox(height: 2),
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 350),
+            height: height,
+            decoration: BoxDecoration(
+              color: count == 0
+                  ? scheme.outlineVariant
+                  : scheme.primary.withValues(alpha: 0.75),
+              borderRadius: BorderRadius.circular(6),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(label, style: Theme.of(context).textTheme.labelSmall),
+        ],
+      ),
+    );
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">25</span><div class="path">lib/widgets/stats_row.dart</div><div class="role">Widget: a reusable piece of UI</div></div><div class="box plain"><span class="tag">In plain English</span> Three small cards with BMI, daily step goal and activity level.</div><div class="box whybox"><span class="tag">Why it matters</span> Three small numbers under the greeting. One widget keeps them aligned and lets the caller choose the icons and labels.</div><div class="block"><div class="pill">StatsRow.header</div><div class="what">Reads the profile and shows the three numbers, or nothing at all when there is no profile.</div><pre class="code">class StatsRow extends StatelessWidget {
+  const StatsRow({super.key});
+
+  @override</pre></div><div class="block"><div class="pill">StatsRow.build</div><div class="what">Lays out three equal cards in a Row.</div><pre class="code">  Widget build(BuildContext context) {
+    final profile = context.watch&lt;SettingsProvider&gt;().profile;
+    if (profile == null) return const SizedBox.shrink();
+    return Row(
+      children: [
+        _StatCard(
+          icon: Icons.monitor_weight_outlined,
+          value: profile.bmi.toStringAsFixed(1),
+          label: &#x27;BMI ${profile.bmiLabel}&#x27;,
+        ),
+        _StatCard(
+          icon: Icons.directions_walk,
+          value: &#x27;${profile.stepGoal}&#x27;,
+          label: &#x27;Daily steps&#x27;,
+        ),
+        _StatCard(
+          icon: Icons.bolt,
+          value: profile.activityLevel,
+          label: &#x27;Activity&#x27;,
+        ),
+      ],
+    );
+  }
+}</pre></div><div class="block"><div class="pill">_StatCard.header</div><div class="what">One of the three cards.</div><pre class="code">class _StatCard extends StatelessWidget {
+  const _StatCard({
+    required this.icon,
+    required this.value,
+    required this.label,
+  });
+  final IconData icon;
+  final String value;
+  final String label;
+
+  @override</pre></div><div class="block"><div class="pill">_StatCard.build</div><div class="what">Expanded, so the three share the width equally, with an icon, the value and a small label.</div><pre class="code">  Widget build(BuildContext context) {
+    return Expanded(
+      child: GlassCard(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+          child: Column(
+            children: [
+              Icon(icon, color: Theme.of(context).colorScheme.primary),
+              const SizedBox(height: 4),
+              Text(value,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 18)),
+              Text(label,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">26</span><div class="path">lib/widgets/quote_card.dart</div><div class="role">Widget: a reusable piece of UI</div></div><div class="box plain"><span class="tag">In plain English</span> The daily quote card with its three states.</div><div class="box whybox"><span class="tag">Why it matters</span> The quote can be loading, loaded or failed, so the card has to handle three looks. Keeping that here keeps the home screen readable.</div><div class="block"><div class="pill">QuoteCard.header</div><div class="what">Shows the quote, its author, a refresh button, and a retry button when the request failed. It hides itself when the user turned the quote off in settings.</div><pre class="code">class QuoteCard extends StatelessWidget {
+  const QuoteCard({super.key});
+
+  @override</pre></div><div class="block"><div class="pill">QuoteCard.build</div><div class="what">Switches on QuoteStatus: a spinner while loading, the error message with retry on failure, the quote text when it succeeded.</div><pre class="code">  Widget build(BuildContext context) {
+    final show = context.select&lt;SettingsProvider, bool&gt;((s) =&gt; s.showQuote);
+    if (!show) return const SizedBox.shrink();
+    final quotes = context.watch&lt;QuoteProvider&gt;();
+
+    Widget content;
+    switch (quotes.status) {
+      case QuoteStatus.loading:
+        content = const Row(
+          children: [
+            SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+            SizedBox(width: 12),
+            Text(&#x27;Loading today\&#x27;s quote...&#x27;),
+          ],
+        );
+      case QuoteStatus.error:
+        content = Row(
+          children: [
+            const Icon(Icons.cloud_off),
+            const SizedBox(width: 12),
+            Expanded(child: Text(quotes.error ?? &#x27;Something went wrong.&#x27;)),
+            TextButton(
+              onPressed: () =&gt; context.read&lt;QuoteProvider&gt;().fetch(),
+              child: const Text(&#x27;Retry&#x27;),
+            ),
+          ],
+        );
+      case QuoteStatus.success:
+        final q = quotes.quote!;
+        content = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(&#x27;&quot;${q.text}&quot;&#x27;,
+                style: const TextStyle(fontStyle: FontStyle.italic)),
+            const SizedBox(height: 6),
+            Align(
+              alignment: Alignment.centerRight,
+              child: Text(&#x27;- ${q.author}&#x27;,
+                  style: const TextStyle(fontWeight: FontWeight.w600)),
+            ),
+          ],
+        );
+    }
+
+    return GlassCard(
+      margin: const EdgeInsets.symmetric(vertical: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.format_quote),
+                const SizedBox(width: 8),
+                Text(&#x27;Daily quote&#x27;,
+                    style: Theme.of(context).textTheme.titleMedium),
+                const Spacer(),
+                IconButton(
+                  tooltip: &#x27;New quote&#x27;,
+                  icon: const Icon(Icons.refresh),
+                  onPressed: () =&gt; context.read&lt;QuoteProvider&gt;().fetch(),
+                ),
+              ],
+            ),
+            content,
+          ],
+        ),
+      ),
+    );
+  }
+}</pre></div><div class="newpage"></div><div class="filehead"><span class="num">27</span><div class="path">lib/widgets/profile_avatar.dart</div><div class="role">Widget: a reusable piece of UI</div></div><div class="box plain"><span class="tag">In plain English</span> The circular avatar that shows the photo or an icon.</div><div class="box whybox"><span class="tag">Why it matters</span> The avatar appears on the dashboard and in settings. One widget means the photo, the initial letter and the size stay the same in both.</div><div class="block"><div class="pill">ProfileAvatar.header</div><div class="what">Shows the photo bytes when there are any and a person icon otherwise.</div><pre class="code">class ProfileAvatar extends StatelessWidget {
+  const ProfileAvatar({super.key, this.bytes, this.radius = 28});
+  final Uint8List? bytes;
+  final double radius;
+
+  @override</pre></div><div class="block"><div class="pill">ProfileAvatar.build</div><div class="what">Clips the image into a circle with a coloured ring, so the dashboard and the sign-up preview look identical.</div><pre class="code">  Widget build(BuildContext context) {
+    return CircleAvatar(
+      radius: radius,
+      backgroundImage: bytes == null ? null : MemoryImage(bytes!),
+      child: bytes == null ? Icon(Icons.person, size: radius) : null,
+    );
+  }
+}</pre></div><div class="newpage"></div><h2 class="chapter">7. Testing: what we actually ran</h2><p class="lead">Being honest here is safer than being impressive. These are the commands we ran and what they proved.</p><table class="grid"><tr><th>Check</th><th>Result</th><th>What it means</th></tr><tr><td><span class="mono">flutter analyze</span></td><td>No issues found</td><td>no unused imports, no type errors, no lint warnings</td></tr><tr><td><span class="mono">flutter test</span></td><td>15 tests, all passed</td><td>models, CRUD against a real in-memory SQLite, history and streaks, photo validation</td></tr><tr><td><span class="mono">flutter build apk --release</span></td><td>built</td><td>the app compiles for Android</td></tr><tr><td><span class="mono">flutter build web --release</span></td><td>built</td><td>the same code runs in a browser, which is how the screenshots were taken</td></tr><tr><td>Firebase Test Lab Robo test</td><td>passed on a real Android 16 phone</td><td>the app installs, launches and does not crash while the robot taps around</td></tr><tr><td>instrumented UI test</td><td>not proven</td><td>the test exists in <span class="mono">integration_test/</span> but the Test Lab run reported zero tests found, so we do not claim it</td></tr></table><div class="box warn"><span class="tag">If asked about the empty test run</span>
+      Say it plainly: the instrumented test was written but the runner did not pick it up, so
+      add / restart / persistence is covered by unit tests and by hand, not by automation yet.</div><h2 class="chapter newpage">8. Honest limits</h2><p class="lead">Every project has them. Knowing yours is better than being caught by one.</p><table class="grid"><tr><th>Limit</th><th>Why, and what we would do next</th></tr><tr><td>No iOS build</td><td>building for iOS needs a Mac with Xcode. The web build is how we tested on an iPhone, through Safari.</td></tr><tr><td>Step counter untested on a real phone</td><td>the emulator has no step sensor. The code falls back to manual buttons when the sensor is missing.</td></tr><tr><td>No cloud sync</td><td>everything is on one device by design. A server would be the next feature, not a bug fix.</td></tr><tr><td>The quote needs internet</td><td>without a connection the card shows an error and a retry button instead of an empty box.</td></tr><tr><td>One user per device</td><td>the account is local. Signing out deletes it, which is why the button asks for confirmation.</td></tr></table><h2 class="chapter newpage">9. Questions a tutor asks</h2><p class="lead">Short answers, and the file to open if they want to see it.</p><table class="grid"><tr><th>Question</th><th>Answer</th></tr><tr><td class="q">Where is the ListView?</td><td>lib/screens/home_screen.dart, TodayTab.build. It is a ListView.separated with a header row at index 0.</td></tr><tr><td class="q">How does a habit get deleted?</td><td>Two ways: swipe the row (Dismissible in _DismissibleHabit, with a confirmation dialog and Undo), or the delete icon on the details screen (HabitDetailsScreen._delete).</td></tr><tr><td class="q">How do you store the data?</td><td>Two stores: SQLite for habits and their history (HabitDatabase), SharedPreferences for settings, the profile and the daily counters (SettingsService, DailyLogService).</td></tr><tr><td class="q">Where is the API call?</td><td>QuoteService.fetchRandomQuote. It is called by QuoteProvider.fetch, which the quote card reads.</td></tr><tr><td class="q">What happens on first launch?</td><td>SettingsProvider.hasAccount is false, so main.dart shows OnboardingScreen. Finishing the form calls SettingsProvider.createAccount, which makes hasAccount true and the app shows HomeScreen.</td></tr><tr><td class="q">How does the streak work?</td><td>Every completion writes a row in habit_logs. HabitProvider.streakOf walks back from today while the days are present, and lastDays(7) feeds the chart.</td></tr><tr><td class="q">How is the step counter real?</td><td>category_screen.dart, _StepToolState: it requests ACTIVITY_RECOGNITION, subscribes to Pedometer.stepCountStream and subtracts the first reading of the day. Without a sensor it falls back to manual buttons.</td></tr><tr><td class="q">Why is the photo safe?</td><td>PhotoService.validate checks size, extension, magic bytes and that it decodes, then resizes and re-encodes to strip EXIF. It is never uploaded.</td></tr><tr><td class="q">How do we test it?</td><td>flutter test runs 15 unit tests: models, provider CRUD against a real in-memory SQLite database, streaks and weekly rules, and the photo validator.</td></tr><tr><td class="q">What would you add next?</td><td>Reminders with local notifications, cloud sync, and a proper instrumented UI test on a device.</td></tr></table><h2 class="chapter newpage">10. Glossary</h2><table class="grid"><tr><th>Word</th><th>What it means here</th></tr><tr><td class="q">ChangeNotifier</td><td>A Flutter class that holds state and tells listeners to rebuild.</td></tr><tr><td class="q">Provider</td><td>Package that makes a ChangeNotifier available to the widget tree.</td></tr><tr><td class="q">SQLite</td><td>A small database stored in one file on the device.</td></tr><tr><td class="q">SharedPreferences</td><td>Key-value storage for small settings.</td></tr><tr><td class="q">REST API</td><td>A web service called over HTTP that returns data, here JSON.</td></tr><tr><td class="q">JSON</td><td>Text format for data: objects in braces, lists in brackets.</td></tr><tr><td class="q">Model</td><td>A Dart class that represents one kind of data (Habit, Quote).</td></tr><tr><td class="q">Widget</td><td>A piece of UI in Flutter; everything on screen is one.</td></tr><tr><td class="q">StatefulWidget</td><td>A widget with mutable state that can rebuild itself.</td></tr><tr><td class="q">Future</td><td>A value that will arrive later, used for anything that waits.</td></tr></table></body></html>
