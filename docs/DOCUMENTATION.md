@@ -51,7 +51,7 @@ System photo picker (no gallery permission), extension check, 2 MB limit, file s
 `flutter test`: 15 tests. Model tests, provider tests with an in-memory SQLite database (full CRUD), photo validation, and history / streak / weekly / delete-cleanup tests. `flutter analyze` is clean. Release APK and web builds succeed. A Robo test on a real Android 16 phone launched the app without crashes. An instrumentation test for add / restart / persistence exists in `integration_test/`, but the Test Lab run reported zero tests discovered, so that flow is not yet proven by automation.
 
 ## 9. Documentation generator
-`docs/docgen/` builds the study guide PDF from the source: `blocks.py` splits each Dart file into top-level and member blocks, `content.py` holds the written notes, `build.py` holds the shared tables (requirements, tutor questions, glossary) and `study.py` renders the guide with its diagrams and screenshots, then runs wkhtmltopdf. `python3 study.py` regenerates `docs/Smart_Habit_Tracker_Study_Guide.pdf`. The screenshots in `docs/screenshots/study/` were captured from the running web build.
+`docs/Smart_Habit_Tracker_Study_Guide.pdf` was written alongside the code as a study aid; the scripts that built it are not kept in the repository. The screenshots in `docs/screenshots/study/` were captured from the running web build.
 
 ## 10. Known limits
 Android and iOS builds and the step sensor were not run on a device. The quote API needs internet. No cloud sync: data lives on one device.

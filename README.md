@@ -59,6 +59,6 @@ flutter test
 Everything stays on the device. The profile photo is chosen with the system picker, validated (type, size, real image, decodable), resized and re-encoded (removes location data), and never uploaded. The only network call is the public quotes API.
 
 ## Docs
-- `docs/Smart_Habit_Tracker_Study_Guide.pdf`: the study guide for the team. Architecture and flow diagrams, real screenshots, the code tree drawn as boxes, the requirement table, then every file and every block in plain words with a "why it matters" note. Regenerate with `cd docs/docgen && python3 study.py`.
+- `docs/Smart_Habit_Tracker_Study_Guide.pdf`: the study guide for the team. Architecture and flow diagrams, real screenshots, the code tree drawn as boxes, the requirement table, then every file and every block in plain words with a "why it matters" note.
 - `docs/DOCUMENTATION.md`: short technical summary.
 - `docs/UI_UX_Walkthrough.pdf`, `docs/Smart_Habit_Tracker.pptx`: UI walkthrough and slides.
