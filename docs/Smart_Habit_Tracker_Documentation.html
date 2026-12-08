@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Smart Habit Tracker - documentation</title><style>
+body { font-family: "DejaVu Sans", Verdana, sans-serif; font-size: 10.2pt; color: #22313a;
+       line-height: 1.5; }
+h1 { font-size: 26pt; color: #0f4c46; margin: 0 0 4pt 0; }
+h2 { font-size: 15pt; color: #0f4c46; margin: 18pt 0 6pt 0; padding-bottom: 3pt;
+     border-bottom: 2px solid #bfe0da; }
+h3 { font-size: 11.5pt; color: #1d6f61; margin: 12pt 0 3pt 0; }
+p { margin: 0 0 7pt 0; }
+ul { margin: 0 0 8pt 0; padding-left: 16pt; }
+li { margin: 2pt 0; }
+.cover { text-align: center; padding-top: 45mm; }
+.cover .course { letter-spacing: 2pt; text-transform: uppercase; font-size: 9.5pt;
+                 color: #1d8a7a; }
+.cover .sub { font-size: 12pt; color: #4a5a63; margin-top: 6pt; }
+.cover .meta { font-size: 9.5pt; color: #6b7c85; margin-top: 30pt; }
+table { border-collapse: collapse; width: 100%; font-size: 9.4pt; margin: 6pt 0 10pt 0; }
+th { background: #0f4c46; color: #fff; text-align: left; padding: 5pt 7pt; font-weight: normal; }
+td { border: 1px solid #dbe6e4; padding: 5pt 7pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f7fbfa; }
+.mono { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; }
+.dim { color: #6b7c85; font-size: 8.4pt; }
+table.shots { border-collapse: collapse; width: 100%; }
+table.shots td { border: 0; padding: 2pt 5pt 4pt 0; width: 33%; vertical-align: top; }
+table.shots img { width: 45mm; border: 1px solid #d5dfe2; }
+.cap { font-size: 8.4pt; color: #5a6a72; margin-top: 2pt; }
+.note { background: #f3f9f7; border-left: 4px solid #1d8a7a; padding: 7pt 10pt;
+        margin: 8pt 0; font-size: 9.6pt; }
+.newpage { page-break-before: always; }
+</style></head><body>
+<div class="cover">
+  <div class="course">Mobile Programming &middot; Fall 2026</div>
+  <h1>Smart Habit Tracker</h1>
+  <div class="sub">Flutter application, project documentation</div>
+  <table style="width:70%; margin:26pt auto 0 auto">
+    <tr><th>Student ID</th><th>Name</th></tr>
+    <tr><td>2405043</td><td>Mohamed Khaled Abdelsalam Abdelghaffar Soliman</td></tr><tr><td>2405127</td><td>Abdelrahman Ashraf Ezzat Ahmed Barakat</td></tr><tr><td>2405162</td><td>Mahmoud Ayman Mohamed Mostafa El-Gendy</td></tr>
+  </table>
+  <div class="meta">December 2026</div>
+</div><div class="newpage"></div><h2>1. What the app does</h2><p>Smart Habit Tracker is a Flutter app for building daily habits. On the
+    first launch the user creates an account (name, phone or email, weight, height, activity
+    level, daily step goal and an optional photo) and picks the areas of life they want to
+    track. From then on the app opens straight on the dashboard.</p><p>The dashboard greets the user, shows how many habits are done today as a
+    percentage, shows the BMI, the step goal and the activity level, a quote of the day from a
+    public API, and a seven-day chart of completions. Below that is the habit list, where a
+    habit can be ticked, edited, deleted, searched or sorted. Each habit belongs to a category,
+    and every category has a small tool of its own: a prayer checklist, a water counter, a meal
+    counter, a step counter, or a daily note for categories the user adds.</p><p>Everything is stored on the phone. There is no server and no account in the
+    cloud, which is why the app works without a connection apart from the daily quote.</p><h2>2. The app</h2><p>Screenshots from the running app. There is also a short demo video recorded from the web build, and a dark theme in settings.</p><table class="shots"><tr><td><img src="file:///home/sandbox/proj/smart-habit-tracker/docs/screenshots/study/09_signup.png"/><div class="cap">Creating the account on first launch</div></td><td><img src="file:///home/sandbox/proj/smart-habit-tracker/docs/screenshots/study/01_today.png"/><div class="cap">Dashboard: progress, BMI, steps, weekly chart</div></td><td><img src="file:///home/sandbox/proj/smart-habit-tracker/docs/screenshots/study/02_habit_list.png"/><div class="cap">The habit list with search and sort</div></td></tr><tr><td><img src="file:///home/sandbox/proj/smart-habit-tracker/docs/screenshots/study/03_categories.png"/><div class="cap">Categories and their totals</div></td><td><img src="file:///home/sandbox/proj/smart-habit-tracker/docs/screenshots/study/05_habit_details.png"/><div class="cap">One habit, with its last seven days</div></td><td><img src="file:///home/sandbox/proj/smart-habit-tracker/docs/screenshots/study/06_new_habit.png"/><div class="cap">The add / edit form</div></td></tr></table><div class="newpage"></div><h2>3. How it is built</h2><p>The code is split into three layers, and each file belongs to one of
+    them.</p><table>
+      <tr><th>Layer</th><th>Files</th><th>What it does</th></tr>
+      <tr><td><b>UI</b></td><td class="mono">lib/screens/, lib/widgets/</td>
+          <td>Draws the pages and passes taps and text back to the state layer. No screen
+          touches the database directly.</td></tr>
+      <tr><td><b>State</b></td><td class="mono">lib/providers/</td>
+          <td>Three ChangeNotifiers: habits, settings, and the quote. They hold what the
+          screens need and call <span class="mono">notifyListeners</span> when it
+          changes.</td></tr>
+      <tr><td><b>Data</b></td><td class="mono">lib/models/, lib/data/, lib/services/</td>
+          <td>The models describe the data, the database file runs the SQL, and each service
+          wraps one thing: preferences, daily counters, the HTTP call, the photo.</td></tr>
+    </table><div class="note">One action, end to end: the user ticks a habit. The row
+    calls <span class="mono">HabitProvider.setDone</span>, the provider updates the habit and
+    inserts a row in <span class="mono">habit_logs</span> through
+    <span class="mono">HabitDatabase</span>, then calls
+    <span class="mono">notifyListeners</span>, and the list, the streak chip, the chart and the
+    progress bar all redraw.</div><h3>Packages used</h3><table>
+      <tr><th>Package</th><th>Why</th></tr>
+      <tr><td class="mono">provider</td><td>State management.</td></tr>
+      <tr><td class="mono">sqflite</td><td>SQLite on the device. On the web build the same API
+          runs through <span class="mono">sqflite_common_ffi_web</span>.</td></tr>
+      <tr><td class="mono">shared_preferences</td><td>Small settings and the account fields.</td></tr>
+      <tr><td class="mono">http</td><td>The quote request.</td></tr>
+      <tr><td class="mono">image_picker</td><td>The profile photo.</td></tr>
+      <tr><td class="mono">pedometer, permission_handler</td><td>The step counter, with a
+          manual fallback when there is no sensor.</td></tr>
+    </table><h2>4. The brief, item by item</h2><table><tr><th style="width:24%">Required item</th><th style="width:28%">Where it is</th><th>How it is done</th></tr><tr><td>Add, edit and delete habits</td><td class="mono">lib/screens/home_screen.dart, lib/screens/habit_form_screen.dart</td><td>One form does both add and edit. Deleting is a swipe on the row, or the button on the details page, and it asks first.</td></tr><tr><td>Display habits using a ListView</td><td class="mono">lib/screens/home_screen.dart (TodayTab)</td><td>ListView.separated builds the list, so long lists scroll and only the visible rows are built.</td></tr><tr><td>Mark each habit Done / Not Done</td><td class="mono">lib/widgets/habit_tile.dart, lib/providers/habit_provider.dart</td><td>The checkbox calls setDone on the provider, which updates the habit and writes a row in the history table.</td></tr><tr><td>Form and validation</td><td class="mono">lib/screens/habit_form_screen.dart, lib/screens/onboarding_screen.dart</td><td>Flutter Form with validators: the name is required, the description has a length limit, the category must be chosen. The account form also checks the phone or email format and the number ranges.</td></tr><tr><td>Navigation between screens</td><td class="mono">lib/screens/, lib/main.dart</td><td>Named pages pushed with Navigator: onboarding, dashboard, habit form, habit details, category screen, settings.</td></tr><tr><td>State management</td><td class="mono">lib/providers/ (HabitProvider, SettingsProvider, QuoteProvider)</td><td>Provider with ChangeNotifier. The three providers are created above MaterialApp, so every screen reads the same state and rebuilds when it changes.</td></tr><tr><td>Simple settings with SharedPreferences</td><td class="mono">lib/services/settings_service.dart, lib/services/daily_log_service.dart</td><td>Dark mode, the quote switch, the account fields, the category list and the per-day counters of the category tools.</td></tr><tr><td>Habits saved locally with SQLite</td><td class="mono">lib/data/habit_database.dart</td><td>Two tables: habits, and habit_logs for the completion history. Insert, query, update and delete, plus a schema upgrade that keeps existing data.</td></tr><tr><td>At least one REST API</td><td class="mono">lib/services/quote_service.dart, lib/providers/quote_provider.dart</td><td>A GET request to a public quotes API. The card shows a spinner while loading, the quote when it arrives, and an error with a retry button when it fails.</td></tr><tr><td>Read JSON into a Dart model</td><td class="mono">lib/models/quote.dart</td><td>Quote.fromJson turns the response into a typed object, so the UI never touches raw JSON.</td></tr></table><h2>5. The extra features we added</h2><p>These are not required for a team of three, but they made the app
+    better to use, so we built them anyway.</p><table><tr><th style="width:26%">Feature</th><th>What it does</th></tr><tr><td>Habit categories</td><td>Six built-in life areas plus any category the user adds. Each one has its own screen and a small tool (prayers, water, meals, steps, a daily note).</td></tr><tr><td>Search and filtering</td><td>A search field and a sort menu on the Today tab, and a filter by category.</td></tr><tr><td>Progress percentage</td><td>The dashboard shows how many habits are done out of the total, with a progress bar.</td></tr><tr><td>Weekly statistics and a chart</td><td>A seven-day bar chart of completions, built from the history table with plain widgets.</td></tr><tr><td>Streaks</td><td>Current and best streak per habit, plus milestone badges.</td></tr><tr><td>Different themes</td><td>Light and dark mode, switchable in settings and saved.</td></tr></table><div class="newpage"></div><h2>6. The data</h2><h3>SQLite</h3><p>Two tables in <span class="mono">lib/data/habit_database.dart</span>.</p>
+    <table>
+      <tr><th>Table</th><th>Columns</th><th>Used for</th></tr>
+      <tr><td class="mono">habits</td><td class="mono">id, title, description, category,
+          frequency, done_on</td><td>The habit itself. <span class="mono">done_on</span> holds
+          the last date it was completed, which is how the tick resets by itself.</td></tr>
+      <tr><td class="mono">habit_logs</td><td class="mono">habit_id, date</td>
+          <td>One row per habit per day completed. Streaks, the chart and the seven-day strip
+          are all read from here.</td></tr>
+    </table>
+    <p>The database is at version 2. Existing installs run an upgrade that adds the history
+    table without losing their habits.</p><h3>SharedPreferences</h3><p>Dark mode, the quote switch, the account fields, the chosen categories and
+    the per-day counters of the category tools, keyed like
+    <span class="mono">water:2026-12-08</span> so they reset each day.</p><h3>The REST API</h3><p>A single GET request to a public quotes API returns JSON. The response is
+    parsed by <span class="mono">Quote.fromJson</span> into a Dart model, and the card handles
+    the three possible states: loading, loaded, and failed with a retry button.</p><h2>7. Testing</h2><table><tr><th>What we ran</th><th>Result</th></tr><tr><td><span class="mono">flutter analyze</span></td><td>No issues found.</td></tr><tr><td><span class="mono">flutter test</span></td><td>15 unit tests, all passing. They cover the models, add / edit / tick / delete against a real in-memory SQLite database, the history and streak logic, the weekly rule and the photo validation.</td></tr><tr><td><span class="mono">flutter build apk --release</span></td><td>Built.</td></tr><tr><td><span class="mono">flutter build web --release</span></td><td>Built, and used for the screenshots in this document and for the demo video.</td></tr><tr><td>Firebase Test Lab</td><td>The release build installed, launched and ran on a real Android 16 phone with no crashes.</td></tr></table><h2>8. Limitations and what we would do next</h2><ul>
+      <li>There is no iOS build. Building for iOS needs a Mac with Xcode; the web build is how
+      we checked the layout at phone size.</li>
+      <li>The step counter needs a real phone with a step sensor. On the web, and on any device
+      without the sensor, the screen falls back to manual buttons.</li>
+      <li>Data lives on one device. There is no sync between phones.</li>
+      <li>Habit reminders would be the next feature: local notifications at a time the user
+      chooses.</li>
+    </ul><h2>9. Running the project</h2><p>Flutter 3.x, Dart 3.x. From the project folder:</p>
+    <p class="mono">flutter pub get<br/>flutter run&nbsp;&nbsp;&nbsp;# Android device or
+    emulator<br/>flutter run -d chrome&nbsp;&nbsp;&nbsp;# web<br/>flutter test</p>
+    <p>The Android build needs an SDK 35 or newer. The first launch opens the account form.</p></body></html>
