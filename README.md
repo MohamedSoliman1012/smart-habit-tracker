@@ -35,12 +35,12 @@ The course guidelines make Firebase mandatory, so the app is built on it:
 - Dashboard: greeting with photo, progress bar, BMI / step goal / activity cards, daily quote from a REST API, habit list.
 - Habits: add, edit, delete (swipe or button), mark Done / Not Done, daily or weekly, filter by category, search and sort.
 - Category tools: Religion (5 daily prayers), Sports (step counter), Health (water glasses), Food (meal counter), custom categories (daily note).
-- Settings: dark mode, name, daily quote on/off, sign out (deletes the account, photo and habits stored on the device after a confirmation).
+- Settings: dark mode, name, daily quote on/off, and sign out behind a confirmation. Signing out ends the Firebase session and removes the copy of the profile and the photo stored on that device; the profile and the habits stay in Cloud Firestore and come back when the account signs in again.
 - "Liquid glass" look (blurred translucent cards), tap sound and vibration.
 
 ## Bonus features (beyond the brief)
-- **Completion history.** Every tick is written to a `habit_logs` table (`habit_id`, `date`), so the app knows what was done on each past day, not just today. Existing installs are migrated to the new schema on upgrade, keeping their habits.
-- **Streaks and badges.** Current streak per habit (it survives a day that has not been ticked yet), best streak, and milestone badges at 3, 7, 14, 30 and 100 days.
+- **Completion history.** Every tick is written into the habit's own document as `logs.<yyyy-MM-dd>` (a dotted field path, so two devices ticking different days never overwrite each other), so the app knows what was done on each past day, not just today. Installs that predate Firebase keep their habits: the local database is at schema version 3, and the upgrade copies the old `habits` and `habit_logs` rows into the `habits_cache` table, which is then uploaded once to the account.
+- **Streaks and badges.** Current streak per habit (it survives a day that has not been ticked yet), best streak, and milestone badges at 3 days, 1 week, 1 month and 50 ticks.
 - **Weekly overview.** A stats card on the Today tab with a seven-day bar chart of completions, the best current streak and the earned badges. Drawn with plain containers, no chart package.
 - **Search and sort.** Filter the habit list by title and sort it by newest, name, longest streak, or unfinished first.
 - **History strip.** Each habit row shows its streak, and the habit details screen shows the last seven days as ticked / missed circles.
@@ -84,8 +84,10 @@ Seeded by `scripts/seed_demo.js`, which creates real Firebase Authentication use
 Both have generated avatars in `assets/demo/` (drawn by `scripts/make_avatars.py`, no third-party image). The sign-in screen shows the first account as a hint.
 
 ## Platform status (honest)
-- Verified: `flutter analyze` clean, 15 unit tests pass, release APK builds, release web build works, and the app launched on a real Android 16 phone through Firebase Test Lab (Robo test, no crashes).
-- Not verified: iOS build, the real step sensor, and automated add / restart / persistence. An instrumentation test exists but the Test Lab run discovered zero tests, so persistence after restart is still only covered by the unit tests and manual checks.
+- Verified: the release web build is deployed and was used with a real Firebase account (sign in, dashboard, habit list, category tools); the published rules are the ones in `firestore.rules`; the APK workflow runs `flutter analyze` and `flutter test` before it builds a release APK.
+- The test suite is 28 tests: 26 unit tests and 2 widget tests, in `test/`. See `docs/DOCUMENTATION.md` for what each file covers.
+- Not verified: the iOS build, the real step sensor on an actual walk, two devices syncing side by side, and an offline write surviving a restart on a device.
+- There is no automated end-to-end test in the repository at the moment. The old `integration_test/habit_flow_test.dart` asserted on the pre-Firebase onboarding screens ("Create your account", a "Next" button, a "Finish" button) and would fail against the current app, so it was removed instead of being left to look like coverage. The flow it was meant to prove (create an account, add a habit, restart, the habit is still there) is still checked by hand, and a device test written against the Firebase flow is the next step.
 - iOS needs a Mac with Xcode to build. The web build can be opened in iPhone Safari instead.
 
 ## Privacy
@@ -93,5 +95,5 @@ The profile and the habits live in the user's own Cloud Firestore tree, readable
 
 ## Docs
 - `docs/Smart_Habit_Tracker_Study_Guide.pdf`: the study guide for the team. Architecture and flow diagrams, real screenshots, the code tree drawn as boxes, the requirement table, then every file and every block in plain words with a "why it matters" note.
-- `docs/DOCUMENTATION.md`: short technical summary.
-- `docs/Smart_Habit_Tracker_Presentation.pptx`, `docs/Smart_Habit_Tracker_Documentation.pdf`, `docs/Smart_Habit_Tracker_Study_Guide.pdf`: slides, documentation and the study guide.
+- `docs/DOCUMENTATION.md`: short technical summary of the Firebase version.
+- `docs/Smart_Habit_Tracker_Presentation.pptx`, `docs/Smart_Habit_Tracker_Documentation.pdf`, `docs/Smart_Habit_Tracker_Study_Guide.pdf`: slides, the project documentation and the study guide.
