@@ -47,8 +47,9 @@ class HabitProvider extends ChangeNotifier {
   List<Habit> get habits => List.unmodifiable(_habits);
   bool get isLoading => _loading;
   String? get error => _error;
-  /// True while the list shown came from the device cache instead of the
-  /// server, i.e. the app is working offline.
+  /// True only after a real connection failure (a stream error or a rejected
+  /// write). Firestore marking a snapshot as "from cache" is NOT a connection
+  /// failure: on the web that happens most of the time even on good wifi.
   bool get isOffline => _offline;
   /// True while a write is queued and not yet confirmed by the server.
   bool get isSyncing => _syncing;
@@ -80,15 +81,15 @@ class HabitProvider extends ChangeNotifier {
     _loadTimer = Timer(const Duration(seconds: 8), () {
       if (!_loading) return;
       _loading = false;
-      _offline = true;
       _notify();
     });
     _sub = _repo.watch(uid).listen(
       (snapshot) {
         _loadTimer?.cancel();
-        _apply(snapshot.habits, fromCache: snapshot.fromCache);
+        _apply(snapshot.habits);
         _syncing = snapshot.pendingWrites;
         _loading = false;
+        _offline = false;
         _error = null;
         _notify();
         unawaited(_cache(snapshot.habits));
@@ -115,7 +116,7 @@ class HabitProvider extends ChangeNotifier {
           .timeout(const Duration(seconds: 6));
       _cached = cached;
       if (cached.isNotEmpty && _loading) {
-        _apply(cached, fromCache: true);
+        _apply(cached);
         _loading = false;
         _notify();
       }
@@ -161,7 +162,7 @@ class HabitProvider extends ChangeNotifier {
     _notify();
   }
 
-  void _apply(List<Habit> habits, {required bool fromCache}) {
+  void _apply(List<Habit> habits) {
     _habits = List<Habit>.of(habits)
       ..sort((a, b) {
         final da = a.createdAt, db = b.createdAt;
@@ -174,7 +175,6 @@ class HabitProvider extends ChangeNotifier {
       for (final habit in _habits)
         if (habit.id != null) habit.id!: habit.logs.keys.toSet(),
     };
-    _offline = fromCache;
   }
 
   void _notify() {
@@ -206,12 +206,27 @@ class HabitProvider extends ChangeNotifier {
 
   Future<bool> edit(Habit habit) async {
     final uid = _uid;
-    if (uid == null || habit.id == null) return false;
+    final id = habit.id;
+    if (uid == null || id == null) return false;
+    final index = _habits.indexWhere((h) => h.id == id);
+    final previous = index == -1 ? null : _habits[index];
+    // Optimistic: repaint now, write after. A tap must never wait for a
+    // network round trip.
+    if (index != -1) {
+      _habits[index] = habit;
+      _logs[id] = habit.logs.keys.toSet();
+      _notify();
+    }
     try {
       await _repo.update(uid, habit);
       return true;
     } catch (e) {
-      _error = 'Could not update "${habit.title}".';
+      if (previous != null) {
+        _habits[index] = previous;
+        _logs[id] = previous.logs.keys.toSet();
+      }
+      _offline = true;
+      _error = 'Could not save "${habit.title}". Check your connection.';
       _notify();
       return false;
     }
@@ -220,25 +235,60 @@ class HabitProvider extends ChangeNotifier {
   Future<bool> remove(String id) async {
     final uid = _uid;
     if (uid == null) return false;
+    final index = _habits.indexWhere((h) => h.id == id);
+    final previous = index == -1 ? null : _habits[index];
+    final previousLogs = _logs[id];
+    if (index != -1) {
+      _habits.removeAt(index);
+      _logs.remove(id);
+      _notify();
+    }
     try {
       await _repo.delete(uid, id);
       return true;
     } catch (e) {
+      if (previous != null) {
+        _habits.insert(index, previous);
+        if (previousLogs != null) _logs[id] = previousLogs;
+      }
+      _offline = true;
       _error = 'Could not delete that habit.';
       _notify();
       return false;
     }
   }
 
-  /// Mark a habit Done / Not Done for today.
+  /// Mark a habit Done / Not Done for today. The list repaints immediately and
+  /// the Firestore write happens behind it; if the write fails the tick is
+  /// rolled back and the message says so.
   Future<bool> setDone(Habit habit, bool done) async {
     final uid = _uid;
     final id = habit.id;
     if (uid == null || id == null) return false;
+    final index = _habits.indexWhere((h) => h.id == id);
+    if (index == -1) return false;
+    final previous = _habits[index];
+    final day = Habit.todayKey();
+    final logs = Map<String, bool>.of(previous.logs);
+    if (done) {
+      logs[day] = true;
+    } else {
+      logs.remove(day);
+    }
+    _habits[index] = previous.copyWith(
+      doneOn: done ? day : null,
+      clearDone: !done,
+      logs: logs,
+    );
+    _logs[id] = logs.keys.toSet();
+    _notify();
     try {
-      await _repo.setDone(uid, id, Habit.todayKey(), done);
+      await _repo.setDone(uid, id, day, done);
       return true;
     } catch (e) {
+      _habits[index] = previous;
+      _logs[id] = previous.logs.keys.toSet();
+      _offline = true;
       _error = 'Could not save that tick. It will retry when you are online.';
       _notify();
       return false;

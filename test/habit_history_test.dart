@@ -68,7 +68,7 @@ void main() {
     expect(provider.badges, contains('3-day streak'));
   });
 
-  test('offline snapshot is reported as offline', () async {
+  test('a snapshot served from the cache is not reported as offline', () async {
     final db = await databaseFactoryFfi.openDatabase(
       inMemoryDatabasePath,
       options: OpenDatabaseOptions(version: 3, onCreate: HabitDatabase.createSchema),
@@ -83,7 +83,9 @@ void main() {
     );
     await provider.start('test-uid');
     await pumpEventQueue();
-    expect(provider.isOffline, isTrue);
     expect(provider.total, 1);
+    // Firestore marks snapshots as "from cache" routinely on the web; that is
+    // not a connection failure and must not show an offline warning.
+    expect(provider.isOffline, isFalse);
   });
 }

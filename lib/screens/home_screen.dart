@@ -79,11 +79,13 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         body: SafeArea(
-          // Lecture 5: Stack + PositionedDirectional puts the offline pill on
-          // top of the content, and flips it for right-to-left languages.
-          child: Stack(
+          // The offline banner takes its own row instead of floating over the
+          // content, so it can never sit on top of a heading or a table.
+          child: Column(
             children: [
-              TabBarView(
+              if (offline) const _OfflineBanner(),
+              Expanded(
+                child: TabBarView(
                 children: [
               TodayTab(
                 selectedCategory: selectedCategory,
@@ -96,16 +98,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       MaterialPageRoute<void>(
                           builder: (_) => CategoryScreen(category: category)),
                     ),
-                  ),
-                ],
-              ),
-              if (offline)
-                const PositionedDirectional(
-                  top: 10,
-                  start: 12,
-                  end: 12,
-                  child: Center(child: _OfflinePill()),
+                    ),
+                  ],
                 ),
+              ),
             ],
           ),
         ),
@@ -397,8 +393,15 @@ class CategoriesTab extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Table(
-              border: TableBorder.all(color: Colors.grey),
+            GlassCard(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+                child: Table(
+              border: TableBorder(
+                horizontalInside: BorderSide(
+                  color: Theme.of(context).dividerColor.withValues(alpha: 0.35),
+                ),
+              ),
               children: [
                 const TableRow(children: [
                   Padding(padding: EdgeInsets.all(8), child: Text('Total')),
@@ -417,6 +420,8 @@ class CategoriesTab extends StatelessWidget {
                       child: Text('${provider.total - provider.doneCount}')),
                 ]),
               ],
+                ),
+              ),
             ),
             const SizedBox(height: 12),
             Align(
@@ -520,23 +525,20 @@ Future<void> _askNewCategory(BuildContext context) async {
 /// Shown while the habit list on screen came from the device cache, i.e. the
 /// app is working offline. Firestore keeps the writes queued and sends them
 /// when the connection is back, so nothing is lost.
-class _OfflinePill extends StatelessWidget {
-  const _OfflinePill();
+class _OfflineBanner extends StatelessWidget {
+  const _OfflineBanner();
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
+      margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
         color: theme.colorScheme.secondaryContainer,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: const [
-          BoxShadow(color: Color(0x22000000), blurRadius: 8, offset: Offset(0, 2)),
-        ],
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.cloud_off, size: 16, color: theme.colorScheme.onSecondaryContainer),
           const SizedBox(width: 8),

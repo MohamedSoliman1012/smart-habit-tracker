@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,13 +17,19 @@ Future<void> main() async {
   // Firebase is initialised once, before any widget asks for a service
   // (Firebase Authentication, Cloud Firestore).
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  try {
-    // Keep a disk cache so the app opens and works with no signal.
-    FirebaseFirestore.instance.settings =
-        const Settings(persistenceEnabled: true);
-  } catch (_) {
-    // Some platforms (or a second call) reject the settings; the default
-    // in-memory cache still works.
+  // On mobile Firestore keeps its own disk cache. On the web, IndexedDB
+  // persistence keeps failing to take exclusive access ("Failed to obtain
+  // exclusive access to the persistence layer"), which silently downgrades to
+  // a memory cache and marks every snapshot as "from cache". The app's own
+  // SQLite cache is the offline story on the web, so persistence is only
+  // switched on where it actually works.
+  if (!kIsWeb) {
+    try {
+      FirebaseFirestore.instance.settings =
+          const Settings(persistenceEnabled: true);
+    } catch (_) {
+      // A platform that rejects the settings keeps its default cache.
+    }
   }
   runApp(const HabitApp());
 }

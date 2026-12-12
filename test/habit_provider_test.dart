@@ -95,6 +95,27 @@ void main() {
     expect(provider.byCategory(null).length, 2);
   });
 
+  test('a failed write rolls the tick back and reports offline', () async {
+    await provider.add(const Habit(title: 'Walk', category: 'Health'));
+    await pumpEventQueue();
+    final habit = provider.habits.first;
+    repo.failWrites = true;
+    await provider.setDone(habit, true);
+    expect(provider.habits.first.isDone, isFalse);
+    expect(provider.isOffline, isTrue);
+    expect(provider.error, isNotNull);
+  });
+
+  test('a tick repaints before the write completes', () async {
+    await provider.add(const Habit(title: 'Walk', category: 'Health'));
+    await pumpEventQueue();
+    final habit = provider.habits.first;
+    // Not awaited: the in-memory state must already be done.
+    final future = provider.setDone(habit, true);
+    expect(provider.habits.first.isDone, isTrue);
+    await future;
+  });
+
   test('stop clears the session', () async {
     await provider.add(const Habit(title: 'Walk', category: 'Health'));
     await pumpEventQueue();

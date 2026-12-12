@@ -12,6 +12,8 @@ class FakeHabitRepository extends HabitRepository {
 
   final List<Habit> _habits;
   bool offline;
+  /// When true every write throws, so the provider's rollback can be tested.
+  bool failWrites = false;
   int _seq = 0;
   final _controller = StreamController<HabitSnapshot>.broadcast();
 
@@ -63,6 +65,7 @@ class FakeHabitRepository extends HabitRepository {
 
   @override
   Future<void> setDone(String uid, String habitId, String day, bool done) async {
+    if (failWrites) throw StateError('network down');
     _writes++;
     final i = _habits.indexWhere((h) => h.id == habitId);
     if (i == -1) return;
