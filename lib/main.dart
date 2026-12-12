@@ -1,25 +1,47 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'firebase_options.dart';
 import 'providers/habit_provider.dart';
 import 'providers/quote_provider.dart';
 import 'providers/settings_provider.dart';
 import 'screens/home_screen.dart';
-import 'screens/onboarding_screen.dart';
+import 'screens/sign_in_screen.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Lecture 7: provide the models above every widget that needs them.
-  runApp(
-    MultiProvider(
+  // Firebase is initialised once, before any widget asks for a service
+  // (Firebase Authentication, Cloud Firestore).
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  try {
+    // Keep a disk cache so the app opens and works with no signal.
+    FirebaseFirestore.instance.settings =
+        const Settings(persistenceEnabled: true);
+  } catch (_) {
+    // Some platforms (or a second call) reject the settings; the default
+    // in-memory cache still works.
+  }
+  runApp(const HabitApp());
+}
+
+/// Lecture 7: provide the models above every widget that needs them.
+class HabitApp extends StatelessWidget {
+  const HabitApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => HabitProvider()..load()),
+        ChangeNotifierProvider(create: (_) => HabitProvider()),
         ChangeNotifierProvider(create: (_) => SettingsProvider()..load()),
         ChangeNotifierProvider(create: (_) => QuoteProvider()..fetch()),
       ],
       child: const MyApp(),
-    ),
-  );
+    );
+  }
 }
 
 class MyApp extends StatelessWidget {
@@ -36,12 +58,20 @@ class MyApp extends StatelessWidget {
         colorSchemeSeed: Colors.teal,
         scaffoldBackgroundColor: Colors.transparent,
         appBarTheme: const AppBarTheme(backgroundColor: Colors.transparent),
+        inputDecorationTheme: const InputDecorationTheme(
+          border: OutlineInputBorder(),
+          filled: true,
+        ),
       ),
       darkTheme: ThemeData(
         colorSchemeSeed: Colors.teal,
         brightness: Brightness.dark,
         scaffoldBackgroundColor: Colors.transparent,
         appBarTheme: const AppBarTheme(backgroundColor: Colors.transparent),
+        inputDecorationTheme: const InputDecorationTheme(
+          border: OutlineInputBorder(),
+          filled: true,
+        ),
       ),
       themeMode: dark ? ThemeMode.dark : ThemeMode.light,
       // A soft colourful gradient behind every screen, so the glass cards
@@ -58,12 +88,147 @@ class MyApp extends StatelessWidget {
         ),
         child: child,
       ),
-      // First launch: create the account. Later launches go straight home.
-      home: !settings.loaded
-          ? const Scaffold(body: Center(child: CircularProgressIndicator()))
-          : settings.hasAccount
-              ? const HomeScreen()
-              : const OnboardingScreen(),
+      home: const AuthGate(),
+    );
+  }
+}
+
+/// Decides what the user sees from the Firebase Authentication session:
+/// signed out -> the sign-in screen, signed in -> their dashboard.
+class AuthGate extends StatelessWidget {
+  const AuthGate({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<User?>(
+      stream: FirebaseAuth.instance.authStateChanges(),
+      initialData: FirebaseAuth.instance.currentUser,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const SplashScreen(message: 'Loading your account...');
+        }
+        final user = snapshot.data;
+        if (user == null) return const SignInScreen();
+        return SessionScope(uid: user.uid, child: const ProfileGate());
+      },
+    );
+  }
+}
+
+/// Binds the providers to the signed-in user as soon as a session starts.
+class SessionScope extends StatefulWidget {
+  const SessionScope({super.key, required this.uid, required this.child});
+  final String uid;
+  final Widget child;
+
+  @override
+  State<SessionScope> createState() => _SessionScopeState();
+}
+
+class _SessionScopeState extends State<SessionScope> {
+  late HabitProvider _habits;
+  late SettingsProvider _settings;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _habits = context.read<HabitProvider>();
+    _settings = context.read<SettingsProvider>();
+    _bind();
+  }
+
+  @override
+  void didUpdateWidget(SessionScope oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.uid != widget.uid) _bind();
+  }
+
+  void _bind() {
+    _habits.start(widget.uid);
+    _settings.bind(widget.uid);
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+/// Waits for the profile document, then shows the dashboard.
+class ProfileGate extends StatefulWidget {
+  const ProfileGate({super.key});
+
+  @override
+  State<ProfileGate> createState() => _ProfileGateState();
+}
+
+class _ProfileGateState extends State<ProfileGate> {
+  bool _timedOut = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Future<void>.delayed(const Duration(seconds: 10), () {
+      if (mounted) setState(() => _timedOut = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsProvider>();
+    if (settings.profile != null) return const HomeScreen();
+    if (!_timedOut) {
+      return const SplashScreen(message: 'Loading your profile...');
+    }
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.cloud_off, size: 48),
+              const SizedBox(height: 12),
+              const Text(
+                'We could not load your profile from the cloud.',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => FirebaseAuth.instance.signOut(),
+                child: const Text('Sign out'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Small loading screen that keeps the gradient background.
+class SplashScreen extends StatelessWidget {
+  const SplashScreen({super.key, this.message = 'Loading...'});
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.self_improvement,
+                size: 56, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(height: 16),
+            const SizedBox(
+              width: 28,
+              height: 28,
+              child: CircularProgressIndicator(strokeWidth: 3),
+            ),
+            const SizedBox(height: 12),
+            Text(message),
+          ],
+        ),
+      ),
     );
   }
 }

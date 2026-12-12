@@ -56,7 +56,7 @@ class _WeekHistory extends StatelessWidget {
 /// (Lecture 6: Student Details screen).
 class HabitDetailsScreen extends StatelessWidget {
   const HabitDetailsScreen({super.key, required this.habitId});
-  final int habitId;
+  final String habitId;
 
   @override
   Widget build(BuildContext context) {

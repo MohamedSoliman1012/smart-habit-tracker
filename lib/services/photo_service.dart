@@ -23,9 +23,11 @@ class PhotoResult {
 ///    never uploaded;
 ///  - the file is validated before it is accepted (see [validate]).
 class PhotoService {
-  PhotoService([SharedPreferencesAsync? prefs])
-      : _prefs = prefs ?? SharedPreferencesAsync();
-  final SharedPreferencesAsync _prefs;
+  PhotoService([SharedPreferencesAsync? prefs]) : _prefsOverride = prefs;
+  final SharedPreferencesAsync? _prefsOverride;
+
+  SharedPreferencesAsync get _prefs =>
+      _prefsOverride ?? SharedPreferencesAsync();
 
   static const maxBytes = 2 * 1024 * 1024; // 2 MB limit after resizing
   static const _key = 'profilePhoto';

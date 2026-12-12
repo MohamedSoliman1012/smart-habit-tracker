@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Firebase Authentication, Cloud Firestore and the quotes REST API all
+         need the network. This was missing from the main manifest (it was only
+         in debug and profile), so a release build could not reach them. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Needed to read the phone step counter sensor (Android 10+). -->
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
     <application

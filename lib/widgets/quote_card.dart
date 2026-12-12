@@ -41,6 +41,30 @@ class QuoteCard extends StatelessWidget {
             ),
           ],
         );
+      case QuoteStatus.offline:
+        final q = quotes.quote!;
+        content = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('"${q.text}"',
+                style: const TextStyle(fontStyle: FontStyle.italic)),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                const Icon(Icons.cloud_off, size: 14),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(quotes.error ?? 'Saved copy',
+                      style: Theme.of(context).textTheme.bodySmall),
+                ),
+                TextButton(
+                  onPressed: () => context.read<QuoteProvider>().fetch(),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          ],
+        );
       case QuoteStatus.success:
         final q = quotes.quote!;
         content = Column(

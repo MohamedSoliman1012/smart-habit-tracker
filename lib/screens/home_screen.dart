@@ -40,15 +40,20 @@ class _HomeScreenState extends State<HomeScreen> {
       MaterialPageRoute(builder: (_) => const HabitFormScreen()),
     );
     if (habit == null || !mounted) return;
-    await context.read<HabitProvider>().add(habit);
+    final saved = await context.read<HabitProvider>().add(habit);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Added "${habit.title}"')),
+      SnackBar(
+        content: Text(saved
+            ? 'Added "${habit.title}"'
+            : 'Could not add "${habit.title}". Check your connection.'),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final offline = context.watch<HabitProvider>().isOffline;
     return DefaultTabController(
       length: 2,
       child: Scaffold(
@@ -74,20 +79,33 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         body: SafeArea(
-          child: TabBarView(
+          // Lecture 5: Stack + PositionedDirectional puts the offline pill on
+          // top of the content, and flips it for right-to-left languages.
+          child: Stack(
             children: [
+              TabBarView(
+                children: [
               TodayTab(
                 selectedCategory: selectedCategory,
                 onCategoryChanged: _setCategory,
               ),
               // Tapping a category opens its own screen with its own tool.
-              CategoriesTab(
-                onSelect: (category) => Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                      builder: (_) => CategoryScreen(category: category)),
-                ),
+                  CategoriesTab(
+                    onSelect: (category) => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                          builder: (_) => CategoryScreen(category: category)),
+                    ),
+                  ),
+                ],
               ),
+              if (offline)
+                const PositionedDirectional(
+                  top: 10,
+                  start: 12,
+                  end: 12,
+                  child: Center(child: _OfflinePill()),
+                ),
             ],
           ),
         ),
@@ -137,7 +155,14 @@ class _TodayTabState extends State<TodayTab> {
     }
     switch (_sort) {
       case HabitSort.newest:
-        items.sort((a, b) => (b.id ?? 0).compareTo(a.id ?? 0));
+        items.sort((a, b) {
+          final da = a.createdAt;
+          final db = b.createdAt;
+          if (da == null && db == null) return 0;
+          if (da == null) return 1;
+          if (db == null) return -1;
+          return db.compareTo(da);
+        });
       case HabitSort.name:
         items.sort(
             (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
@@ -489,5 +514,41 @@ Future<void> _askNewCategory(BuildContext context) async {
   );
   if (name != null && context.mounted) {
     await context.read<SettingsProvider>().addCategory(name);
+  }
+}
+
+/// Shown while the habit list on screen came from the device cache, i.e. the
+/// app is working offline. Firestore keeps the writes queued and sends them
+/// when the connection is back, so nothing is lost.
+class _OfflinePill extends StatelessWidget {
+  const _OfflinePill();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: const [
+          BoxShadow(color: Color(0x22000000), blurRadius: 8, offset: Offset(0, 2)),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.cloud_off, size: 16, color: theme.colorScheme.onSecondaryContainer),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              'Offline - showing your saved habits',
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSecondaryContainer),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

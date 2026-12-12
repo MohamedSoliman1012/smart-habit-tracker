@@ -5,7 +5,11 @@ import '../providers/settings_provider.dart';
 import 'glass_card.dart';
 
 /// Three small cards with the key numbers from the user's profile:
-/// BMI, daily step goal and activity level (Lecture 4: Row + Expanded + Card).
+/// BMI, daily step goal and activity level.
+///
+/// Lecture 4: a Row of Expanded cards on a phone. LayoutBuilder measures the
+/// space actually available, so on a very narrow window (or a phone with a
+/// large text scale) the cards stack instead of squeezing.
 class StatsRow extends StatelessWidget {
   const StatsRow({super.key});
 
@@ -13,24 +17,39 @@ class StatsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final profile = context.watch<SettingsProvider>().profile;
     if (profile == null) return const SizedBox.shrink();
-    return Row(
-      children: [
-        _StatCard(
-          icon: Icons.monitor_weight_outlined,
-          value: profile.bmi.toStringAsFixed(1),
-          label: 'BMI ${profile.bmiLabel}',
-        ),
-        _StatCard(
-          icon: Icons.directions_walk,
-          value: '${profile.stepGoal}',
-          label: 'Daily steps',
-        ),
-        _StatCard(
-          icon: Icons.bolt,
-          value: profile.activityLevel,
-          label: 'Activity',
-        ),
-      ],
+
+    final cards = <Widget>[
+      _StatCard(
+        icon: Icons.monitor_weight_outlined,
+        value: profile.bmi.toStringAsFixed(1),
+        label: 'BMI ${profile.bmiLabel}',
+      ),
+      _StatCard(
+        icon: Icons.directions_walk,
+        value: '${profile.stepGoal}',
+        label: 'Daily steps',
+      ),
+      _StatCard(
+        icon: Icons.bolt,
+        value: profile.activityLevel,
+        label: 'Activity',
+      ),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 320) {
+          return Column(
+            children: [for (final card in cards) card],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final card in cards) Expanded(child: card),
+          ],
+        );
+      },
     );
   }
 }
@@ -47,22 +66,20 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: GlassCard(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-          child: Column(
-            children: [
-              Icon(icon, color: Theme.of(context).colorScheme.primary),
-              const SizedBox(height: 4),
-              Text(value,
-                  style: const TextStyle(
-                      fontWeight: FontWeight.bold, fontSize: 18)),
-              Text(label,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall),
-            ],
-          ),
+    return GlassCard(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+        child: Column(
+          children: [
+            Icon(icon, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(height: 4),
+            Text(value,
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold, fontSize: 18)),
+            Text(label,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall),
+          ],
         ),
       ),
     );

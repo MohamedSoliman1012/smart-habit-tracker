@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/habit_provider.dart';
 import '../providers/settings_provider.dart';
+import '../services/auth_service.dart';
 import '../widgets/glass_app_bar.dart';
 
 /// Settings saved with SharedPreferences (Lecture 9) and shown with
@@ -112,6 +113,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onChanged: (v) =>
                           context.read<SettingsProvider>().setShowQuote(v),
                     ),
+                    const SizedBox(height: 16),
+                    Text(
+                      settings.email.isEmpty
+                          ? 'Signed in with Firebase Authentication'
+                          : 'Signed in as ${settings.email}',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    Text(
+                      'Your habits and profile are stored in Cloud Firestore, '
+                      'so they follow your account to every device.',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
                     const SizedBox(height: 24),
                     OutlinedButton.icon(
                       icon: const Icon(Icons.logout),
@@ -128,15 +141,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  /// Ask first, then remove the account, photo and habits from this device
-  /// and go back to the sign-up screen (Lecture 5: AlertDialog).
+  /// Ask first, then end the Firebase session. The habits and the profile stay
+  /// in Cloud Firestore, so signing back in restores everything
+  /// (Lecture 5: AlertDialog before a destructive-looking action).
   Future<void> _signOut() async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Sign out?'),
         content: const Text(
-            'Your account, photo and habits are stored only on this device, so they will be deleted.'),
+            'Your habits stay in your account and come back when you sign in again. '
+            'The copy saved on this device is removed.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
@@ -150,8 +165,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (ok != true || !mounted) return;
     final habits = context.read<HabitProvider>();
     final settings = context.read<SettingsProvider>();
-    Navigator.of(context).popUntil((route) => route.isFirst);
-    await habits.clearAll();
-    await settings.signOut();
+    final navigator = Navigator.of(context);
+    await habits.stop();
+    await settings.clearLocal();
+    await AuthService().signOut();
+    if (mounted) navigator.popUntil((route) => route.isFirst);
   }
 }

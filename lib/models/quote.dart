@@ -7,6 +7,9 @@ class Quote {
 
   const Quote({required this.id, required this.text, required this.author});
 
+  /// Used to cache the quote locally as JSON (Lecture 9).
+  Map<String, Object?> toJson() => {'id': id, 'quote': text, 'author': author};
+
   factory Quote.fromJson(Map<String, dynamic> json) {
     return Quote(
       id: json['id'] as int,

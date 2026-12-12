@@ -5,14 +5,18 @@ import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
 import '../models/habit.dart';
 
-/// Local SQLite storage for habits (Lecture 9: SQLite, local CRUD:
-/// insert, query, update, delete).
+/// Local SQLite cache of the habits (Lecture 9: SQLite, local CRUD).
+///
+/// Cloud Firestore is the source of truth since the Firebase rebuild. This
+/// database is the offline copy: the list is replaced with every Firestore
+/// snapshot, and read back on launch so the app paints instantly and still
+/// works with no signal. Nothing is written here that is not also in Firestore.
 class HabitDatabase {
   HabitDatabase._();
   static final HabitDatabase instance = HabitDatabase._();
 
-  static const _table = 'habits';
-  static const _logTable = 'habit_logs';
+  static const _table = 'habits_cache';
+
   Database? _db;
 
   /// Lets tests (or other platforms) provide an already-open database.
@@ -30,7 +34,7 @@ class HabitDatabase {
     final db = await factory.openDatabase(
       path,
       options: OpenDatabaseOptions(
-        version: 2,
+        version: 3,
         onCreate: createSchema,
         onUpgrade: upgradeSchema,
       ),
@@ -39,97 +43,96 @@ class HabitDatabase {
     return db;
   }
 
-  static Future<void> createSchema(Database db, int version) async {
-    await db.execute('''
+  static Future<void> createSchema(Database db, int version) =>
+      db.execute('''
       CREATE TABLE $_table (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id TEXT PRIMARY KEY,
         title TEXT NOT NULL,
         description TEXT,
         category TEXT NOT NULL,
         frequency TEXT NOT NULL,
-        done_on TEXT
+        done_on TEXT,
+        created_at INTEGER,
+        logs TEXT
       )
     ''');
-    await _createLogTable(db);
-  }
 
-  /// Version 2 adds the history table. Existing installs only run this.
+  /// Version 3 replaced the local `habits` / `habit_logs` tables with this
+  /// single cache table (ids are Firestore document ids now). Rows from the
+  /// old schema are copied across so an existing install keeps its habits.
   static Future<void> upgradeSchema(Database db, int oldVersion, int newVersion) async {
-    if (oldVersion < 2) await _createLogTable(db);
-  }
-
-  /// One row per habit per day it was completed. The pair is the primary key,
-  /// so a day can never be counted twice.
-  static Future<void> _createLogTable(Database db) {
-    return db.execute('''
-      CREATE TABLE IF NOT EXISTS $_logTable (
-        habit_id INTEGER NOT NULL,
-        date TEXT NOT NULL,
-        PRIMARY KEY (habit_id, date)
-      )
-    ''');
-  }
-
-  Future<int> insert(Habit habit) async {
-    final db = await database;
-    return db.insert(_table, habit.toMap()..remove('id'));
-  }
-
-  Future<List<Habit>> getAll() async {
-    final db = await database;
-    final rows = await db.query(_table, orderBy: 'id DESC');
-    return rows.map(Habit.fromMap).toList();
-  }
-
-  Future<int> update(Habit habit) async {
-    final db = await database;
-    return db.update(_table, habit.toMap(),
-        where: 'id = ?', whereArgs: [habit.id]);
-  }
-
-  Future<int> delete(int id) async {
-    final db = await database;
-    return db.delete(_table, where: 'id = ?', whereArgs: [id]);
-  }
-
-  /// Remove every habit (used by sign out).
-  Future<int> deleteAll() async {
-    final db = await database;
-    await db.delete(_logTable);
-    return db.delete(_table);
-  }
-
-  // ---------------------------------------------------------------- history
-
-  /// Save or remove one completion of [habitId] on [date] (yyyy-MM-dd).
-  Future<void> setLog(int habitId, String date, bool done) async {
-    final db = await database;
-    if (done) {
-      await db.insert(
-        _logTable,
-        {'habit_id': habitId, 'date': date},
-        conflictAlgorithm: ConflictAlgorithm.ignore,
-      );
-    } else {
-      await db.delete(_logTable,
-          where: 'habit_id = ? AND date = ?', whereArgs: [habitId, date]);
+    if (oldVersion < 3) {
+      await db.execute('''
+        CREATE TABLE IF NOT EXISTS $_table (
+          id TEXT PRIMARY KEY,
+          title TEXT NOT NULL,
+          description TEXT,
+          category TEXT NOT NULL,
+          frequency TEXT NOT NULL,
+          done_on TEXT,
+          created_at INTEGER,
+          logs TEXT
+        )
+      ''');
+      await _copyLegacyRows(db);
     }
   }
 
-  /// All completions, grouped by habit id.
-  Future<Map<int, Set<String>>> getLogs() async {
-    final db = await database;
-    final rows = await db.query(_logTable);
-    final result = <int, Set<String>>{};
-    for (final row in rows) {
-      final id = row['habit_id'] as int;
-      result.putIfAbsent(id, () => <String>{}).add(row['date'] as String);
+  static Future<void> _copyLegacyRows(Database db) async {
+    try {
+      final habits = await db.query('habits');
+      final logs = await db.query('habit_logs');
+      final byHabit = <Object?, List<String>>{};
+      for (final row in logs) {
+        byHabit.putIfAbsent(row['habit_id'], () => <String>[]).add(
+              row['date'] as String,
+            );
+      }
+      for (final row in habits) {
+        final oldId = row['id'];
+        final days = byHabit[oldId] ?? const <String>[];
+        await db.insert(
+          _table,
+          {
+            'id': 'legacy-$oldId',
+            'title': row['title'],
+            'description': row['description'],
+            'category': row['category'],
+            'frequency': row['frequency'],
+            'done_on': row['done_on'],
+            'created_at': 0,
+            'logs': '{${days.map((d) => '"$d":true').join(',')}}',
+          },
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+    } catch (_) {
+      // Fresh install: the old tables were never created. Nothing to copy.
     }
-    return result;
   }
 
-  Future<int> deleteLogsFor(int habitId) async {
+  Future<List<Habit>> readAll() async {
     final db = await database;
-    return db.delete(_logTable, where: 'habit_id = ?', whereArgs: [habitId]);
+    final rows = await db.query(_table);
+    return rows.map(Habit.fromCacheMap).toList();
+  }
+
+  /// Replace the whole cache with the newest Firestore snapshot.
+  Future<void> replaceAll(List<Habit> habits) async {
+    final db = await database;
+    await db.transaction((txn) async {
+      await txn.delete(_table);
+      for (final habit in habits) {
+        final id = habit.id;
+        if (id == null) continue;
+        await txn.insert(_table, habit.toCacheMap(),
+            conflictAlgorithm: ConflictAlgorithm.replace);
+      }
+    });
+  }
+
+  Future<void> clear() async {
+    final db = await database;
+    await db.delete(_table);
   }
 }

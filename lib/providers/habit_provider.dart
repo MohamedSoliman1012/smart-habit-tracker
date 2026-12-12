@@ -1,28 +1,58 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/habit_database.dart';
 import '../models/habit.dart';
+import '../services/habit_repository.dart';
 
 /// Shared app state for habits (Lecture 7: ChangeNotifier + Provider).
-/// The model owns the data, calls notifyListeners(), and widgets rebuild.
+///
+/// Cloud Firestore is the source of truth: [start] listens to the user's
+/// habits collection with snapshots(), so the UI rebuilds in real time on
+/// every device. The SQLite cache is painted first and then kept in step, so
+/// the app still shows the user's habits with no signal.
 class HabitProvider extends ChangeNotifier {
-  HabitProvider({HabitDatabase? database})
-      : _db = database ?? HabitDatabase.instance;
+  HabitProvider({
+    HabitDatabase? database,
+    HabitRepository? repository,
+    SharedPreferencesAsync? prefs,
+  })  : _db = database ?? HabitDatabase.instance,
+        _repo = repository ?? HabitRepository(),
+        _prefsOverride = prefs;
+
   final HabitDatabase _db;
+  final HabitRepository _repo;
+  final SharedPreferencesAsync? _prefsOverride;
+
+  /// Created on first use, so the provider can be built in a test without a
+  /// preferences plugin.
+  SharedPreferencesAsync get _prefs =>
+      _prefsOverride ?? SharedPreferencesAsync();
 
   List<Habit> _habits = [];
-  /// habit id -> the days it was completed ("yyyy-MM-dd").
-  Map<int, Set<String>> _logs = {};
+  List<Habit> _cached = [];
+  Map<String, Set<String>> _logs = {};
   bool _loading = true;
+  bool _offline = false;
+  bool _syncing = false;
   String? _error;
+  String? _uid;
+  StreamSubscription<HabitSnapshot>? _sub;
+  bool _disposed = false;
 
   List<Habit> get habits => List.unmodifiable(_habits);
   bool get isLoading => _loading;
   String? get error => _error;
+  /// True while the list shown came from the device cache instead of the
+  /// server, i.e. the app is working offline.
+  bool get isOffline => _offline;
+  /// True while a write is queued and not yet confirmed by the server.
+  bool get isSyncing => _syncing;
 
-  Map<int, Set<String>> get logs => Map.unmodifiable(_logs);
+  Map<String, Set<String>> get logs => Map.unmodifiable(_logs);
 
   int get total => _habits.length;
   int get doneCount => _habits.where((h) => h.isDone).length;
@@ -32,77 +62,184 @@ class HabitProvider extends ChangeNotifier {
       ? habits
       : _habits.where((h) => h.category == category).toList();
 
-  Future<void> load() async {
+  /// Follow one user's habits. Called when a session starts.
+  Future<void> start(String uid) async {
+    if (_uid == uid && _sub != null) return;
+    _uid = uid;
     _loading = true;
     _error = null;
-    notifyListeners();
+    _notify();
+
+    // 1. Paint the cached copy straight away (works with no signal).
     try {
-      _habits = await _db.getAll();
-      _logs = await _db.getLogs();
+      _cached = await _db.readAll();
+      if (_cached.isNotEmpty) {
+        _apply(_cached, fromCache: true);
+        _loading = false;
+        _notify();
+      }
+    } catch (_) {
+      // A cache failure must never stop the live data from loading.
+    }
+
+    // 2. Listen to Cloud Firestore.
+    await _sub?.cancel();
+    _sub = _repo.watch(uid).listen(
+      (snapshot) async {
+        _apply(snapshot.habits, fromCache: snapshot.fromCache);
+        _syncing = snapshot.pendingWrites;
+        _loading = false;
+        _error = null;
+        _notify();
+        try {
+          await _db.replaceAll(snapshot.habits);
+        } catch (_) {
+          // The cache is a convenience; ignore a write failure.
+        }
+        if (snapshot.habits.isEmpty) await _uploadLegacyIfNeeded(uid);
+      },
+      onError: (Object e) {
+        _loading = false;
+        _offline = true;
+        _error = 'Could not reach the server. Showing your saved habits.';
+        _notify();
+      },
+    );
+  }
+
+  /// Pull to refresh / Try again: re-read the cache and reconnect the stream.
+  Future<void> load() async {
+    final uid = _uid;
+    if (uid == null) {
+      _loading = false;
+      _notify();
+      return;
+    }
+    await _sub?.cancel();
+    _sub = null;
+    await start(uid);
+  }
+
+  /// Called when the user signs out.
+  Future<void> stop() async {
+    await _sub?.cancel();
+    _sub = null;
+    _uid = null;
+    _habits = [];
+    _cached = [];
+    _logs = {};
+    _loading = true;
+    _offline = false;
+    _error = null;
+    _notify();
+  }
+
+  void _apply(List<Habit> habits, {required bool fromCache}) {
+    _habits = List<Habit>.of(habits)
+      ..sort((a, b) {
+        final da = a.createdAt, db = b.createdAt;
+        if (da == null && db == null) return 0;
+        if (da == null) return 1;
+        if (db == null) return -1;
+        return db.compareTo(da); // newest first
+      });
+    _logs = {
+      for (final habit in _habits)
+        if (habit.id != null) habit.id!: habit.logs.keys.toSet(),
+    };
+    _offline = fromCache;
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  // ------------------------------------------------------------------ writes
+
+  Future<bool> add(Habit habit) async {
+    final uid = _uid;
+    if (uid == null) return false;
+    try {
+      await _repo.add(uid, habit);
+      return true;
     } catch (e) {
-      _error = 'Could not load habits: $e';
+      _error = 'Could not save "${habit.title}". Check your connection.';
+      _notify();
+      return false;
     }
-    _loading = false;
-    notifyListeners();
   }
 
-  Future<void> add(Habit habit) async {
-    final id = await _db.insert(habit);
-    final saved = habit.copyWith(id: id);
-    _habits.insert(0, saved);
-    final day = saved.doneOn;
-    if (day != null) {
-      await _db.setLog(id, day, true);
-      _logs.putIfAbsent(id, () => <String>{}).add(day);
+  Future<bool> edit(Habit habit) async {
+    final uid = _uid;
+    if (uid == null || habit.id == null) return false;
+    try {
+      await _repo.update(uid, habit);
+      return true;
+    } catch (e) {
+      _error = 'Could not update "${habit.title}".';
+      _notify();
+      return false;
     }
-    notifyListeners();
   }
 
-  Future<void> edit(Habit habit) async {
-    await _db.update(habit);
-    final i = _habits.indexWhere((h) => h.id == habit.id);
-    if (i != -1) _habits[i] = habit;
-    notifyListeners();
-  }
-
-  Future<void> remove(int id) async {
-    await _db.delete(id);
-    await _db.deleteLogsFor(id);
-    _habits.removeWhere((h) => h.id == id);
-    _logs.remove(id);
-    notifyListeners();
+  Future<bool> remove(String id) async {
+    final uid = _uid;
+    if (uid == null) return false;
+    try {
+      await _repo.delete(uid, id);
+      return true;
+    } catch (e) {
+      _error = 'Could not delete that habit.';
+      _notify();
+      return false;
+    }
   }
 
   /// Mark a habit Done / Not Done for today.
-  /// Two things change: the habit row (done_on, used by the list) and the
-  /// history table (used by the streaks and the chart).
-  Future<void> setDone(Habit habit, bool done) async {
-    await edit(habit.withDone(done));
+  Future<bool> setDone(Habit habit, bool done) async {
+    final uid = _uid;
     final id = habit.id;
-    if (id == null) return;
-    final today = Habit.todayKey();
-    await _db.setLog(id, today, done);
-    final days = _logs.putIfAbsent(id, () => <String>{});
-    done ? days.add(today) : days.remove(today);
-    notifyListeners();
+    if (uid == null || id == null) return false;
+    try {
+      await _repo.setDone(uid, id, Habit.todayKey(), done);
+      return true;
+    } catch (e) {
+      _error = 'Could not save that tick. It will retry when you are online.';
+      _notify();
+      return false;
+    }
   }
 
-  /// Delete all habits from the database and the list (sign out).
-  Future<void> clearAll() async {
-    await _db.deleteAll();
-    _habits = [];
-    _logs = {};
-    notifyListeners();
+  /// One-time move of habits that only lived in the old local database.
+  Future<void> _uploadLegacyIfNeeded(String uid) async {
+    if (_cached.isEmpty) return;
+    final key = 'cloudSeeded:$uid';
+    try {
+      if (await _prefs.getBool(key) ?? false) return;
+      await _prefs.setBool(key, true);
+      await _repo.addAll(uid, _cached);
+      _cached = [];
+    } catch (_) {
+      // No preferences store (or the upload failed): try again next launch.
+    }
   }
 
   // ------------------------------------------------------- history and stats
 
-  Set<String> logsFor(int? habitId) => _logs[habitId] ?? const <String>{};
+  Set<String> logsFor(String? habitId) =>
+      habitId == null ? const <String>{} : (_logs[habitId] ?? const <String>{});
 
   /// How many days in a row the habit was completed, counting back from today.
   /// A habit that is not ticked yet today still keeps the streak it had
   /// yesterday, so opening the app in the morning does not reset it.
-  int streakOf(int? habitId) {
+  int streakOf(String? habitId) {
     final days = logsFor(habitId);
     if (days.isEmpty) return 0;
     var cursor = DateTime.now();
@@ -119,8 +256,7 @@ class HabitProvider extends ChangeNotifier {
   }
 
   /// The longest streak across all habits.
-  int get bestStreak =>
-      _habits.map((h) => streakOf(h.id)).fold(0, math.max);
+  int get bestStreak => _habits.map((h) => streakOf(h.id)).fold(0, math.max);
 
   /// Number of habits completed on each of the last [days] days,
   /// oldest day first. Used by the weekly chart.

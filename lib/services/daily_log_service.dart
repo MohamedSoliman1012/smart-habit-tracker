@@ -6,9 +6,11 @@ import '../models/habit.dart';
 /// meals, prayers). Stored in SharedPreferences under "key:yyyy-MM-dd",
 /// so every new day starts again from zero (Lecture 9).
 class DailyLogService {
-  DailyLogService([SharedPreferencesAsync? prefs])
-      : _prefs = prefs ?? SharedPreferencesAsync();
-  final SharedPreferencesAsync _prefs;
+  DailyLogService([SharedPreferencesAsync? prefs]) : _prefsOverride = prefs;
+  final SharedPreferencesAsync? _prefsOverride;
+
+  SharedPreferencesAsync get _prefs =>
+      _prefsOverride ?? SharedPreferencesAsync();
 
   String _key(String name) => '$name:${Habit.todayKey()}';
 
