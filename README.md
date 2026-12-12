@@ -1,5 +1,7 @@
 # Smart Habit Tracker
 
+[![Build Android APK](https://github.com/MohamedSoliman1012/smart-habit-tracker/actions/workflows/build-apk.yml/badge.svg)](https://github.com/MohamedSoliman1012/smart-habit-tracker/actions/workflows/build-apk.yml)
+
 Mobile Programming course project (Flutter).
 
 **Team**
