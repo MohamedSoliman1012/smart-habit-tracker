@@ -41,6 +41,7 @@ class HabitProvider extends ChangeNotifier {
   String? _error;
   String? _uid;
   StreamSubscription<HabitSnapshot>? _sub;
+  Timer? _loadTimer;
   bool _disposed = false;
 
   List<Habit> get habits => List.unmodifiable(_habits);
@@ -84,8 +85,18 @@ class HabitProvider extends ChangeNotifier {
 
     // 2. Listen to Cloud Firestore.
     await _sub?.cancel();
+    // If the stream never answers (no connection, blocked storage), stop the
+    // spinner and show the cached copy instead of loading forever.
+    _loadTimer?.cancel();
+    _loadTimer = Timer(const Duration(seconds: 8), () {
+      if (!_loading) return;
+      _loading = false;
+      _offline = true;
+      _notify();
+    });
     _sub = _repo.watch(uid).listen(
       (snapshot) async {
+        _loadTimer?.cancel();
         _apply(snapshot.habits, fromCache: snapshot.fromCache);
         _syncing = snapshot.pendingWrites;
         _loading = false;
@@ -122,6 +133,7 @@ class HabitProvider extends ChangeNotifier {
 
   /// Called when the user signs out.
   Future<void> stop() async {
+    _loadTimer?.cancel();
     await _sub?.cancel();
     _sub = null;
     _uid = null;
@@ -157,6 +169,7 @@ class HabitProvider extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _loadTimer?.cancel();
     _sub?.cancel();
     super.dispose();
   }
