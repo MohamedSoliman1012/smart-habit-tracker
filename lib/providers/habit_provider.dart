@@ -71,22 +71,11 @@ class HabitProvider extends ChangeNotifier {
     _error = null;
     _notify();
 
-    // 1. Paint the cached copy straight away (works with no signal).
-    try {
-      _cached = await _db.readAll();
-      if (_cached.isNotEmpty) {
-        _apply(_cached, fromCache: true);
-        _loading = false;
-        _notify();
-      }
-    } catch (_) {
-      // A cache failure must never stop the live data from loading.
-    }
-
-    // 2. Listen to Cloud Firestore.
+    // 1. Subscribe to Cloud Firestore FIRST. It is the source of truth, and
+    //    nothing local may be allowed to delay it: on web the SQLite cache
+    //    lives in a worker, and a stuck worker used to block this method
+    //    before the listener was even attached, leaving the UI spinning.
     await _sub?.cancel();
-    // If the stream never answers (no connection, blocked storage), stop the
-    // spinner and show the cached copy instead of loading forever.
     _loadTimer?.cancel();
     _loadTimer = Timer(const Duration(seconds: 8), () {
       if (!_loading) return;
@@ -95,27 +84,53 @@ class HabitProvider extends ChangeNotifier {
       _notify();
     });
     _sub = _repo.watch(uid).listen(
-      (snapshot) async {
+      (snapshot) {
         _loadTimer?.cancel();
         _apply(snapshot.habits, fromCache: snapshot.fromCache);
         _syncing = snapshot.pendingWrites;
         _loading = false;
         _error = null;
         _notify();
-        try {
-          await _db.replaceAll(snapshot.habits);
-        } catch (_) {
-          // The cache is a convenience; ignore a write failure.
-        }
-        if (snapshot.habits.isEmpty) await _uploadLegacyIfNeeded(uid);
+        unawaited(_cache(snapshot.habits));
+        if (snapshot.habits.isEmpty) unawaited(_uploadLegacyIfNeeded(uid));
       },
       onError: (Object e) {
+        _loadTimer?.cancel();
         _loading = false;
         _offline = true;
         _error = 'Could not reach the server. Showing your saved habits.';
         _notify();
       },
     );
+
+    // 2. Paint the cached copy in parallel, so the first frame has data.
+    unawaited(_paintCache());
+  }
+
+  /// Show the offline copy without waiting for the network. Never blocks.
+  Future<void> _paintCache() async {
+    try {
+      final cached = await _db
+          .readAll()
+          .timeout(const Duration(seconds: 6));
+      _cached = cached;
+      if (cached.isNotEmpty && _loading) {
+        _apply(cached, fromCache: true);
+        _loading = false;
+        _notify();
+      }
+    } catch (_) {
+      // A slow or broken cache must never stop the live data.
+    }
+  }
+
+  /// Write the newest snapshot to the local cache. Fire and forget.
+  Future<void> _cache(List<Habit> habits) async {
+    try {
+      await _db.replaceAll(habits).timeout(const Duration(seconds: 6));
+    } catch (_) {
+      // The cache is a convenience; ignore a write failure.
+    }
   }
 
   /// Pull to refresh / Try again: re-read the cache and reconnect the stream.
