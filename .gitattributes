@@ -1,0 +1,7 @@
+# Keep GitHub's language badge honest: this is a Flutter app written in Dart,
+# and the vendored web/sqflite_sw.js would otherwise outweigh lib/.
+*.dart linguist-detectable=true
+lib/** linguist-detectable=true
+web/** linguist-detectable=false
+web/sqflite_sw.js linguist-vendored
+* text=auto

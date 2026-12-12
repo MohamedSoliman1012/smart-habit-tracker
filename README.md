@@ -50,7 +50,7 @@ The course guidelines make Firebase mandatory, so the app is built on it:
 | Lecture topic | Where |
 |---|---|
 | Widgets, layout, ListView, GridView, Table, TabBar | `lib/screens/home_screen.dart`, `lib/widgets/` |
-| Navigation, forms, validation | `lib/screens/habit_form_screen.dart`, `onboarding_screen.dart` |
+| Navigation, forms, validation | `lib/screens/habit_form_screen.dart`, `lib/screens/sign_up_screen.dart` |
 | State management (Provider, ChangeNotifier) | `lib/providers/` |
 | REST API + JSON to Dart model | `lib/services/quote_service.dart`, `lib/models/quote.dart` |
 | SharedPreferences | `lib/services/settings_service.dart`, `daily_log_service.dart` |
@@ -94,4 +94,4 @@ The profile and the habits live in the user's own Cloud Firestore tree, readable
 ## Docs
 - `docs/Smart_Habit_Tracker_Study_Guide.pdf`: the study guide for the team. Architecture and flow diagrams, real screenshots, the code tree drawn as boxes, the requirement table, then every file and every block in plain words with a "why it matters" note.
 - `docs/DOCUMENTATION.md`: short technical summary.
-- `docs/UI_UX_Walkthrough.pdf`, `docs/Smart_Habit_Tracker.pptx`: UI walkthrough and slides.
+- `docs/Smart_Habit_Tracker_Presentation.pptx`, `docs/Smart_Habit_Tracker_Documentation.pdf`, `docs/Smart_Habit_Tracker_Study_Guide.pdf`: slides, documentation and the study guide.
