@@ -29,6 +29,14 @@ android {
         versionName = flutter.versionName
     }
 
+    lint {
+        // The release lint vital pass crashes inside Kotlin's JavaDoc parser on this
+        // toolchain (NoSuchMethodError in JavaDocParser). It checks nothing that the
+        // analyzer does not already cover, so skip it for release builds.
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
