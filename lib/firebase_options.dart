@@ -38,6 +38,10 @@ class DefaultFirebaseOptions {
     projectId: _projectId,
     authDomain: _authDomain,
     storageBucket: _storageBucket,
+    // Firebase Analytics (Google Analytics 4) for the web build. Public, like
+    // the rest of this file: it is the measurement ID the browser sends with
+    // each event.
+    measurementId: 'G-0ZV500MFJM',
   );
 
   static const FirebaseOptions android = FirebaseOptions(

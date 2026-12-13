@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/habit_database.dart';
 import '../models/habit.dart';
+import '../services/analytics_service.dart';
 import '../services/habit_repository.dart';
 
 /// Shared app state for habits (Lecture 7: ChangeNotifier + Provider).
@@ -225,6 +226,7 @@ class HabitProvider extends ChangeNotifier {
     if (uid == null) return false;
     try {
       await _repo.add(uid, habit);
+      Analytics.instance.habitCreated(habit.category);
       return true;
     } catch (e) {
       _error = 'Could not save "${habit.title}". Check your connection.';
@@ -274,6 +276,7 @@ class HabitProvider extends ChangeNotifier {
     }
     try {
       await _repo.delete(uid, id);
+      Analytics.instance.habitDeleted();
       return true;
     } catch (e) {
       if (previous != null) {
@@ -313,6 +316,9 @@ class HabitProvider extends ChangeNotifier {
     _notify();
     try {
       await _repo.setDone(uid, id, day, done);
+      if (done) {
+        Analytics.instance.habitCompleted(previous.category, previous.frequency);
+      }
       return true;
     } catch (e) {
       _habits[index] = previous;

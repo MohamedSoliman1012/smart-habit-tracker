@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../demo_accounts.dart';
+import '../services/analytics_service.dart';
 import '../services/auth_service.dart';
 import '../services/sound.dart';
 import '../widgets/glass_card.dart';
@@ -46,6 +47,7 @@ class _SignInScreenState extends State<SignInScreen> {
       await _auth
           .signIn(_email.text, _password.text)
           .timeout(const Duration(seconds: 20));
+      Analytics.instance.login();
       tapFeedback();
       // AuthGate rebuilds to the dashboard; nothing to do here.
     } on TimeoutException {
@@ -57,6 +59,7 @@ class _SignInScreenState extends State<SignInScreen> {
         return;
       }
       authRefreshTick.value++;
+      Analytics.instance.login();
       tapFeedback();
     } catch (e) {
       setState(() => _error = AuthService.message(e));

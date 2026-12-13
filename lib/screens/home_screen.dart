@@ -5,6 +5,7 @@ import '../models/habit.dart';
 import '../providers/habit_provider.dart';
 import '../providers/quote_provider.dart';
 import '../providers/settings_provider.dart';
+import '../services/analytics_service.dart';
 import '../services/sound.dart';
 import '../widgets/habit_tile.dart';
 import '../widgets/progress_card.dart';
@@ -35,6 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _addHabit() async {
     // Lecture 6: push a form, wait for the returned result with pop(result).
+    Analytics.instance.screen('new_habit');
     final habit = await Navigator.push<Habit>(
       context,
       MaterialPageRoute(builder: (_) => const HabitFormScreen()),
@@ -64,14 +66,21 @@ class _HomeScreenState extends State<HomeScreen> {
             IconButton(
               tooltip: 'Settings',
               icon: const Icon(Icons.settings),
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-              ),
+              onPressed: () {
+                Analytics.instance.screen('settings');
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                      builder: (_) => const SettingsScreen()),
+                );
+              },
             ),
           ],
           bottom: TabBar(
-            onTap: (_) => tapFeedback(),
+            onTap: (index) {
+              tapFeedback();
+              Analytics.instance.screen(index == 0 ? 'today' : 'categories');
+            },
             tabs: const [
               Tab(icon: Icon(Icons.today), text: 'Today'),
               Tab(icon: Icon(Icons.grid_view), text: 'Categories'),
@@ -93,11 +102,14 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               // Tapping a category opens its own screen with its own tool.
                   CategoriesTab(
-                    onSelect: (category) => Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                          builder: (_) => CategoryScreen(category: category)),
-                    ),
+                    onSelect: (category) {
+                      Analytics.instance.screen('category');
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                            builder: (_) => CategoryScreen(category: category)),
+                      );
+                    },
                     ),
                   ],
                 ),
@@ -365,12 +377,15 @@ class _DismissibleHabit extends StatelessWidget {
       },
       child: HabitTile(
         habit: habit,
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute<void>(
-            builder: (_) => HabitDetailsScreen(habitId: habit.id!),
-          ),
-        ),
+        onTap: () {
+          Analytics.instance.screen('habit_details');
+          Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => HabitDetailsScreen(habitId: habit.id!),
+            ),
+          );
+        },
       ),
     );
   }

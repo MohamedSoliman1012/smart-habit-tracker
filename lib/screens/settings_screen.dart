@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/habit_provider.dart';
 import '../providers/settings_provider.dart';
+import '../services/analytics_service.dart';
 import '../services/auth_service.dart';
 import '../widgets/glass_app_bar.dart';
 
@@ -168,6 +169,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final navigator = Navigator.of(context);
     await habits.stop();
     await settings.clearLocal();
+    Analytics.instance.logout();
     await AuthService().signOut();
     if (mounted) navigator.popUntil((route) => route.isFirst);
   }

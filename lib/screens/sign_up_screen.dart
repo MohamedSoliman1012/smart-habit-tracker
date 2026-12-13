@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../models/habit.dart';
 import '../models/user_profile.dart';
+import '../services/analytics_service.dart';
 import '../services/auth_service.dart';
 import '../services/habit_repository.dart';
 import '../services/photo_service.dart';
@@ -194,6 +195,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       if (starterHabits.isNotEmpty) {
         await _habits.addAll(created.uid, starterHabits);
       }
+      Analytics.instance.signUp();
       tapFeedback();
       // AuthGate now shows the dashboard; this screen goes away with it.
     } on TimeoutException {
@@ -202,6 +204,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       final live = _auth.currentUser;
       if (live != null) {
         authRefreshTick.value++;
+        Analytics.instance.signUp();
         return;
       }
       setState(() {

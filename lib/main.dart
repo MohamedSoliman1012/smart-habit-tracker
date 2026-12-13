@@ -11,6 +11,7 @@ import 'firebase_options.dart';
 import 'providers/habit_provider.dart';
 import 'providers/quote_provider.dart';
 import 'providers/settings_provider.dart';
+import 'services/analytics_service.dart';
 import 'services/auth_service.dart';
 import 'screens/home_screen.dart';
 import 'screens/sign_in_screen.dart';
@@ -20,6 +21,10 @@ Future<void> main() async {
   // Firebase is initialised once, before any widget asks for a service
   // (Firebase Authentication, Cloud Firestore).
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Usage events (sign in, sign up, habits, screen views). Started in the
+  // background on purpose: analytics may be blocked or unavailable, and the
+  // first frame must never wait for it or fail because of it.
+  Analytics.instance.start();
   // On mobile Firestore keeps its own disk cache. On the web, IndexedDB
   // persistence keeps failing to take exclusive access ("Failed to obtain
   // exclusive access to the persistence layer"), which silently downgrades to
