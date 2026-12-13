@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -9,6 +11,7 @@ import 'firebase_options.dart';
 import 'providers/habit_provider.dart';
 import 'providers/quote_provider.dart';
 import 'providers/settings_provider.dart';
+import 'services/auth_service.dart';
 import 'screens/home_screen.dart';
 import 'screens/sign_in_screen.dart';
 
@@ -102,23 +105,60 @@ class MyApp extends StatelessWidget {
 
 /// Decides what the user sees from the Firebase Authentication session:
 /// signed out -> the sign-in screen, signed in -> their dashboard.
-class AuthGate extends StatelessWidget {
+class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
 
   @override
+  State<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<AuthGate> {
+  User? _user;
+  bool _settled = false;
+  StreamSubscription<User?>? _sub;
+
+  @override
+  void initState() {
+    super.initState();
+    // The session Firebase already restored, if any, decides the first frame.
+    _user = FirebaseAuth.instance.currentUser;
+    _settled = _user != null;
+    _sub = FirebaseAuth.instance.authStateChanges().listen((user) {
+      if (!mounted) return;
+      setState(() {
+        _user = user;
+        _settled = true;
+      });
+    });
+    // A sign-in that finished without the stream saying so still gets through.
+    authRefreshTick.addListener(_rereadUser);
+  }
+
+  void _rereadUser() {
+    if (!mounted) return;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    setState(() {
+      _user = user;
+      _settled = true;
+    });
+  }
+
+  @override
+  void dispose() {
+    authRefreshTick.removeListener(_rereadUser);
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(),
-      initialData: FirebaseAuth.instance.currentUser,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const SplashScreen(message: 'Loading your account...');
-        }
-        final user = snapshot.data;
-        if (user == null) return const SignInScreen();
-        return SessionScope(uid: user.uid, child: const ProfileGate());
-      },
-    );
+    if (!_settled) {
+      return const SplashScreen(message: 'Loading your account...');
+    }
+    final user = _user;
+    if (user == null) return const SignInScreen();
+    return SessionScope(uid: user.uid, child: const ProfileGate());
   }
 }
 

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../demo_accounts.dart';
@@ -41,9 +43,21 @@ class _SignInScreenState extends State<SignInScreen> {
       _error = null;
     });
     try {
-      await _auth.signIn(_email.text, _password.text);
+      await _auth
+          .signIn(_email.text, _password.text)
+          .timeout(const Duration(seconds: 20));
       tapFeedback();
       // AuthGate rebuilds to the dashboard; nothing to do here.
+    } on TimeoutException {
+      // On the web the SDK can finish the session without ever resolving this
+      // call, which used to leave a dead "Signing in..." button on screen.
+      if (_auth.currentUser == null) {
+        setState(() => _error =
+            'Sign-in is taking too long. Check your connection and try again.');
+        return;
+      }
+      authRefreshTick.value++;
+      tapFeedback();
     } catch (e) {
       setState(() => _error = AuthService.message(e));
     } finally {

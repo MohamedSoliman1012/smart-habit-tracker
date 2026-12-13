@@ -67,6 +67,8 @@ class HabitProvider extends ChangeNotifier {
   /// Follow one user's habits. Called when a session starts.
   Future<void> start(String uid) async {
     if (_uid == uid && _sub != null) return;
+    final previous = _sub;
+    _sub = null;
     _uid = uid;
     _loading = true;
     _error = null;
@@ -76,11 +78,24 @@ class HabitProvider extends ChangeNotifier {
     //    nothing local may be allowed to delay it: on web the SQLite cache
     //    lives in a worker, and a stuck worker used to block this method
     //    before the listener was even attached, leaving the UI spinning.
-    await _sub?.cancel();
+    //
+    //    The old listener is torn down in the background. Awaiting its
+    //    cancel() here was the wedge: on the web that future can wait on a
+    //    socket that never settles, so start() never attached a new listener
+    //    and the guard below was never armed. Signing out and back in left the
+    //    dashboard spinning forever.
+    if (previous != null) {
+      unawaited(previous.cancel().catchError((Object _) {}));
+    }
+    // 2. Arm the guard before anything that can wait, so the UI can never
+    //    spin forever even if the stream never delivers a snapshot.
     _loadTimer?.cancel();
     _loadTimer = Timer(const Duration(seconds: 8), () {
       if (!_loading) return;
       _loading = false;
+      if (_habits.isEmpty) {
+        _error = 'Still waiting for the server. Pull down to try again.';
+      }
       _notify();
     });
     _sub = _repo.watch(uid).listen(
@@ -142,24 +157,38 @@ class HabitProvider extends ChangeNotifier {
       _notify();
       return;
     }
-    await _sub?.cancel();
+    final previous = _sub;
     _sub = null;
+    if (previous != null) {
+      unawaited(previous.cancel().catchError((Object _) {}));
+    }
     await start(uid);
   }
 
   /// Called when the user signs out.
   Future<void> stop() async {
     _loadTimer?.cancel();
-    await _sub?.cancel();
+    final previous = _sub;
     _sub = null;
     _uid = null;
     _habits = [];
     _cached = [];
     _logs = {};
-    _loading = true;
+    // Signed out is not "loading": nothing is on its way, so the next screen
+    // must never wait on this provider.
+    _loading = false;
     _offline = false;
     _error = null;
     _notify();
+    if (previous != null) {
+      unawaited(previous.cancel().catchError((Object _) {}));
+    }
+    // Never leave one account's habits on the device for the next session.
+    try {
+      await _db.clear().timeout(const Duration(seconds: 6));
+    } catch (_) {
+      // The cache is a convenience; a failed clear must not block sign-out.
+    }
   }
 
   void _apply(List<Habit> habits) {

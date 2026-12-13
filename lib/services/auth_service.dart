@@ -1,4 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
+
+/// Bumped when a sign-in finished but the auth stream never announced it.
+///
+/// On the web the Firebase SDK can resolve a session (the credential is stored
+/// and a reload finds the user) while `signInWithEmailAndPassword`'s future and
+/// `authStateChanges()` never settle, which used to leave the sign-in button
+/// spinning on a screen the user had already left. The gate listens to this and
+/// re-reads `currentUser` when a screen nudges it.
+final ValueNotifier<int> authRefreshTick = ValueNotifier<int>(0);
 
 /// Firebase Authentication (the brief: "implement Firebase Authentication for
 /// secure user sign-in/sign-up"). Accounts are real Firebase accounts; the

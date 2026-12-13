@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -162,7 +163,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final chosen = _chosen.where((key) => _categories.contains(key.split('|').first));
     User? created;
     try {
-      final credential = await _auth.signUp(_email.text, _password.text);
+      final credential = await _auth
+          .signUp(_email.text, _password.text)
+          .timeout(const Duration(seconds: 25));
       created = credential.user;
       if (created == null) throw StateError('No user returned');
 
@@ -193,6 +196,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
       }
       tapFeedback();
       // AuthGate now shows the dashboard; this screen goes away with it.
+    } on TimeoutException {
+      // Same web quirk as sign-in: the account can exist while the call hangs.
+      if (!mounted) return;
+      final live = _auth.currentUser;
+      if (live != null) {
+        authRefreshTick.value++;
+        return;
+      }
+      setState(() {
+        _saving = false;
+        _error = 'Creating the account is taking too long. Try again.';
+      });
     } catch (e) {
       // Do not leave a half-made account behind.
       try {
