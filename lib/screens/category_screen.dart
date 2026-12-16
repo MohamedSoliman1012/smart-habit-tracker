@@ -1,14 +1,10 @@
-import 'dart:async';
-
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:pedometer/pedometer.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/habit_provider.dart';
 import '../providers/settings_provider.dart';
 import '../services/daily_log_service.dart';
+import '../services/step_service.dart';
 import '../widgets/habit_tile.dart';
 import 'habit_details_screen.dart';
 import '../widgets/glass_card.dart';
@@ -272,87 +268,22 @@ class _NoteToolState extends State<_NoteTool> {
   }
 }
 
-/// Step counter. On a real phone it reads the hardware step sensor with the
-/// pedometer package. The sensor reports steps since the phone booted, so we
-/// save the first reading of the day and subtract it. On the web (or if the
-/// permission is refused) it falls back to manual +/- buttons.
-class _StepTool extends StatefulWidget {
+/// Step counter. The number comes from [StepService], which listens to the
+/// hardware step sensor for the whole life of the app, so steps taken on other
+/// screens still count. When the device has no sensor, or the permission is
+/// refused, the tool says so and offers a hand counter instead of showing a
+/// number nobody measured.
+class _StepTool extends StatelessWidget {
   const _StepTool({required this.goal});
-  final int goal;
-
-  @override
-  State<_StepTool> createState() => _StepToolState();
-}
-
-class _StepToolState extends State<_StepTool> {
-  final _log = DailyLogService();
-  StreamSubscription<StepCount>? _sub;
-  int _steps = 0;
-  bool _sensor = false; // true when the real sensor is delivering data
-  String _status = 'Checking step sensor...';
-
-  @override
-  void initState() {
-    super.initState();
-    _start();
-  }
-
-  Future<void> _start() async {
-    _steps = await _log.getCount('steps');
-    if (mounted) setState(() {});
-    if (kIsWeb) {
-      _setStatus('Manual mode: browsers have no step sensor');
-      return;
-    }
-    try {
-      final status = await Permission.activityRecognition.request();
-      if (!status.isGranted) {
-        _setStatus('Permission refused: manual mode');
-        return;
-      }
-      _sub = Pedometer.stepCountStream.listen(_onStep, onError: (_) {
-        _setStatus('No step sensor on this device: manual mode');
-      });
-    } catch (_) {
-      _setStatus('Step sensor not available: manual mode');
-    }
-  }
-
-  void _setStatus(String text) {
-    if (mounted) setState(() => _status = text);
-  }
-
-  Future<void> _onStep(StepCount event) async {
-    // Baseline = sensor total at the first reading today.
-    var base = await _log.getCount('stepBase');
-    if (base == 0 || event.steps < base) {
-      base = event.steps;
-      await _log.setCount('stepBase', base);
-    }
-    final today = event.steps - base;
-    await _log.setCount('steps', today);
-    if (!mounted) return;
-    setState(() {
-      _steps = today;
-      _sensor = true;
-      _status = 'Live from your phone sensor';
-    });
-  }
-
-  void _change(int delta) {
-    setState(() => _steps = (_steps + delta).clamp(0, 1000000));
-    _log.setCount('steps', _steps);
-  }
-
-  @override
-  void dispose() {
-    _sub?.cancel();
-    super.dispose();
-  }
+  final int goal;                                           // The daily goal from the profile.
 
   @override
   Widget build(BuildContext context) {
-    final progress = (_steps / widget.goal).clamp(0.0, 1.0);
+    final stepService = context.watch<StepService>();       // Redraws on every reading.
+    final safeGoal = goal <= 0 ? 1 : goal;                  // Never divide by zero.
+    final progress = stepService.hasCount
+        ? (stepService.steps / safeGoal).clamp(0.0, 1.0)    // The filled part of the bar.
+        : 0.0;                                              // Nothing counted yet, so nothing filled.
     return GlassCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -365,26 +296,30 @@ class _StepToolState extends State<_StepTool> {
                 child: Text('Steps today',
                     style: Theme.of(context).textTheme.titleMedium),
               ),
-              Text('$_steps / ${widget.goal}'),
+              // A dash, not a number, until something real has been counted.
+              Text(stepService.hasCount
+                  ? '${stepService.steps} / $safeGoal'
+                  : '— / $safeGoal'),
             ]),
             const SizedBox(height: 12),
             LinearProgressIndicator(value: progress, minHeight: 10),
             const SizedBox(height: 8),
-            Text(_status, style: Theme.of(context).textTheme.bodySmall),
-            if (!_sensor)
+            Text(stepService.status,
+                style: Theme.of(context).textTheme.bodySmall),
+            if (!stepService.hasSensor)
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   IconButton.outlined(
                     tooltip: 'Remove 500',
                     icon: const Icon(Icons.remove),
-                    onPressed: () => _change(-500),
+                    onPressed: () => stepService.addManually(-500),
                   ),
                   const SizedBox(width: 16),
                   IconButton.filled(
                     tooltip: 'Add 500',
                     icon: const Icon(Icons.add),
-                    onPressed: () => _change(500),
+                    onPressed: () => stepService.addManually(500),
                   ),
                 ],
               ),

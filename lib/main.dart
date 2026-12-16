@@ -13,6 +13,7 @@ import 'providers/quote_provider.dart';
 import 'providers/settings_provider.dart';
 import 'services/analytics_service.dart';
 import 'services/auth_service.dart';
+import 'services/step_service.dart';
 import 'screens/home_screen.dart';
 import 'screens/sign_in_screen.dart';
 
@@ -53,6 +54,9 @@ class HabitApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => HabitProvider()),
         ChangeNotifierProvider(create: (_) => SettingsProvider()..load()),
         ChangeNotifierProvider(create: (_) => QuoteProvider()..fetch()),
+        // The step sensor is read for the whole life of the app, so the
+        // dashboard card and the Sports tool always show the same count.
+        ChangeNotifierProvider(create: (_) => StepService()..start()),
       ],
       child: const MyApp(),
     );

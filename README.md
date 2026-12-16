@@ -32,7 +32,7 @@ The course guidelines make Firebase mandatory, so the app is built on it:
 
 ## Features
 - Sign up with an email and password, then the profile (first and last name, phone or email, weight, height, activity level, daily step goal, optional profile photo) and the starter habits, all written to Firestore. Sign in later from any device and the habits are there.
-- Dashboard: greeting with photo, progress bar, BMI / step goal / activity cards, daily quote from a REST API, habit list.
+- Dashboard: greeting with photo, progress bar, BMI / today's steps / activity cards, daily quote from a REST API, habit list. The step card shows what the phone's step sensor measured, or a dash when the device has no sensor; it never shows a made-up number.
 - Habits: add, edit, delete (swipe or button), mark Done / Not Done, daily or weekly, filter by category, search and sort.
 - Category tools: Religion (5 daily prayers), Sports (step counter), Health (water glasses), Food (meal counter), custom categories (daily note).
 - Settings: dark mode, name, daily quote on/off, and sign out behind a confirmation. Signing out ends the Firebase session and removes the copy of the profile and the photo stored on that device; the profile and the habits stay in Cloud Firestore and come back when the account signs in again.
